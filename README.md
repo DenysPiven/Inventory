@@ -2,13 +2,13 @@
 
 My personal archive in sections, in Ukrainian and English:
 
-- **[Films](https://denyspiven.github.io/Inventory/)**: every film, series and anime I have watched, with dates, ratings, yearly stats and new seasons to catch up on.
+- **[Movies](https://denyspiven.github.io/Inventory/)**: every movie, series and anime I have watched, with dates, ratings, yearly stats and new seasons to catch up on.
 - **[Books](https://denyspiven.github.io/Inventory/books/)**: covers on a shelf, or spines as thick as the books, with my notes.
 - **[Board games](https://denyspiven.github.io/Inventory/games/)**: everything I have played, own or want, with prices and BoardGameGeek ratings.
 - **[Video games](https://denyspiven.github.io/Inventory/videogames/)**: hours and achievements, and a wall with a pixel for every game in the library.
 - **[Music](https://denyspiven.github.io/Inventory/music/)**: my favourite songs as records in their sleeves.
 
-Films, books and board games follow public Telegram channels. Everything updates itself once a week.
+Movies, books and board games follow public Telegram channels. Everything updates itself once a week.
 
 Every section has its own page, but the menu swaps them in place (`js/main.js`), without reloading.
 
@@ -34,7 +34,7 @@ Every section has its own page, but the menu swaps them in place (`js/main.js`),
 - A board game post needs a BoardGameGeek link or a `Жанр:` line. Which games are owned, played or wanted is read from the colours of a Google Sheet (green is yes, red is no); the script never writes to it. Prices in hryvnias come from the same sheet. A game without a BoardGameGeek page keeps the photo from its post. `aliases` in `data/games.json` links sheet titles that are spelled differently.
 - `scripts/books.mjs` uses Goodreads, `scripts/games.mjs` uses BoardGameGeek. Neither needs a key.
 
-## Films
+## Movies
 
 ### Adding a title
 
@@ -49,7 +49,7 @@ Severance (2022) S1-2 *
 > A note in English || Нотатка українською
 ```
 
-Use the original or English title and the release year. The full syntax (partial seasons, favourites, own ratings, plans) is described at the top of the file. If the wrong film is found, add its IMDb id: `Circle (2015) tt3118452`.
+Use the original or English title and the release year. The full syntax (partial seasons, favourites, own ratings, plans) is described at the top of the file. If the wrong movie is found, add its IMDb id: `Circle (2015) tt3118452`.
 
 ### How it works
 
