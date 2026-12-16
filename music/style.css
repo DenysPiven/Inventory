@@ -56,3 +56,5 @@ button.player { padding: 0; border: 0; background: none; cursor: pointer; }
 @media (min-width: 760px) { .selects { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 34px; padding-right: 20px; } .player { margin-left: 28px; } }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .video { display: block; width: calc(100% - 2 * var(--pad)); aspect-ratio: 16/9; margin: 64px var(--pad) 0; border: 0; border-radius: 3px; background: #1c1405; }
+/* The player keeps the smallest size it is allowed to have; the click goes to the sleeve. */
+.clip { position: absolute; z-index: 2; top: 50%; translate: 0 -50%; width: 240px; height: 200px; border: 0; border-radius: 3px; background: #1c1405; pointer-events: none; }

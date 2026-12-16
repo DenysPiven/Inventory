@@ -73,6 +73,7 @@ function stop() {
   clearTimeout(timer);
   waiting = undefined;
   wanted = undefined;
+  $('.clip')?.remove();
   audio.pause();
 }
 // Deezer signs its addresses for a quarter of an hour, and only a script tag may ask for them.
@@ -107,6 +108,26 @@ async function play(song) {
     // Browsers keep a page silent until the first click on it.
     if (err.name === 'NotAllowedError' && $('#hint')) $('#hint').textContent = t().tap;
   }
+}
+
+const video = (s, name, start = 0) => `<iframe class="${name}" src="https://www.youtube-nocookie.com/embed/${s.id}?autoplay=1&playsinline=1&start=${start}" title="${esc(s.title)}" allow="autoplay; encrypted-media; fullscreen"></iframe>`;
+// A song without a preview plays in a small official player over its sleeve.
+function hover(song, el) {
+  if (hasPreview(song)) {
+    play(song);
+    return;
+  }
+  if (!song.id) return;
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {
+    $('#hint').textContent = t().tap;
+    return;
+  }
+  const poster = $('.poster', el);
+  poster.insertAdjacentHTML('beforeend', video(song, 'clip', song.length > 120 ? 30 : 0));
+  const clip = $('.clip', poster);
+  const box = poster.getBoundingClientRect();
+  const left = box.left + (box.width - clip.offsetWidth) / 2;
+  clip.style.left = `${Math.max(8, Math.min(left, document.documentElement.clientWidth - clip.offsetWidth - 8)) - box.left}px`;
 }
 
 const sleeve = (s) => `<a class="tile record${isOn(s) ? ' playing' : ''}" href="#${s.slug}" data-song="${s.slug}">
@@ -183,7 +204,7 @@ export async function start() {
     if (waiting === song) return;
     stop();
     waiting = song;
-    timer = setTimeout(play, 200, song);
+    timer = setTimeout(hover, 200, song, el);
   });
   on('pointerout', (e) => {
     const el = e.pointerType === 'mouse' && e.target.closest('.record');
@@ -196,6 +217,7 @@ export async function start() {
     const song = bySlug(e.target.closest('main a[href^="#"]')?.getAttribute('href').slice(1));
     if (song && state.sound) {
       clearTimeout(timer);
+      $('.clip')?.remove();
       play(song);
     }
     const b = e.target.closest('button');
@@ -203,7 +225,7 @@ export async function start() {
     if (b.matches('.player')) {
       const own = bySlug(b.dataset.song);
       // A song without a preview plays in the official player, in place of the record.
-      if (!hasPreview(own)) b.outerHTML = `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${own.id}?autoplay=1&playsinline=1" title="${esc(own.title)}" allow="autoplay; encrypted-media; fullscreen"></iframe>`;
+      if (!hasPreview(own)) b.outerHTML = video(own, 'video');
       else if (isOn(own)) stop();
       else play(own);
     } else if ('sound' in b.dataset) {
