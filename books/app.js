@@ -2,7 +2,7 @@ import { $, LOCALES, esc, fold, load, num, on, one, plural, renderSections, rows
 
 const STRINGS = {
   uk: {
-    brand: 'Книжкова полиця', search: 'Назва або автор', year: 'За роками', author: 'За авторами', kind: 'За типом', none: 'Нічого не знайдено.',
+    brand: 'Книжки', search: 'Назва або автор', year: 'За роками', author: 'За авторами', kind: 'За типом', none: 'Нічого не знайдено.',
     plan: 'Ще прочитаю', many: 'Інші автори', read: 'Прочитано', again: 'Перечитано', books: 'Книжки', comics: 'Комікси', close: 'Закрити', link: 'Відкрити на Goodreads', unsure: 'Назва була неоднозначна, тож це може бути інша книжка.',
     favourite: 'Улюблене', myRating: 'Моя оцінка', published: 'перше видання', bc: 'до н. е.', figures: 'У цифрах', stack: (m) => `Якщо скласти все в одну стопку, вийде приблизно ${m} м.`,
     authors: 'Автори за сторінками', longest: 'Найдовші книжки', best: 'Найвищий рейтинг Goodreads', oldest: 'Найдавніші', average: 'Середній Goodreads', people: 'Автори',
@@ -10,7 +10,7 @@ const STRINGS = {
     book: { one: 'книжка', few: 'книжки', many: 'книжок', other: 'книжки' }, comic: { one: 'комікс', few: 'комікси', many: 'коміксів', other: 'коміксу' }, page: { one: 'сторінка', few: 'сторінки', many: 'сторінок', other: 'сторінки' },
   },
   en: {
-    brand: 'Bookshelf', search: 'Title or author', year: 'By year', author: 'By author', kind: 'By type', none: 'Nothing found.',
+    brand: 'Books', search: 'Title or author', year: 'By year', author: 'By author', kind: 'By type', none: 'Nothing found.',
     plan: 'Still to read', many: 'Other authors', read: 'Read', again: 'Read again', books: 'Books', comics: 'Comics', close: 'Close', link: 'Open on Goodreads', unsure: 'The title was ambiguous, so this may be a different book.',
     favourite: 'Favourite', myRating: 'My rating', published: 'first published', bc: 'BC', figures: 'In numbers', stack: (m) => `Stacked up, they would stand about ${m} m tall.`,
     authors: 'Authors by pages', longest: 'Longest books', best: 'Highest on Goodreads', oldest: 'Oldest', average: 'Average Goodreads', people: 'Authors',

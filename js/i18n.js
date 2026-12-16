@@ -1,6 +1,6 @@
 export const STRINGS = {
   en: {
-    brand: 'Kinoteka',
+    brand: 'Films',
     library: 'Library', top: 'Top 100', topHint: 'Ranked by what I marked as a favourite, how often I rewatched it, series I watched to the end, and then the IMDb rating.', marked: 'favourite', finished: (n) => `all ${n}`, next: 'What’s next', stats: 'Stats',
     search: 'Search by title', all: 'All', films: 'Films', series: 'Series', cartoons: 'Cartoons', anime: 'Anime',
     anyYear: 'All years', anyGenre: 'All genres', year: 'Year watched', genre: 'Genre', sort: 'Order',
@@ -24,7 +24,7 @@ export const STRINGS = {
     units: { film: { one: 'film', other: 'films' }, series: { one: 'series', other: 'series' }, hour: { one: 'hour', other: 'hours' }, day: { one: 'day', other: 'days' }, season: { one: 'season', other: 'seasons' }, part: { one: 'episode', other: 'episodes' }, episode: { one: 'new episode', other: 'new episodes' }, time: { one: 'time', other: 'times' } },
   },
   uk: {
-    brand: 'Кінотека',
+    brand: 'Фільми',
     library: 'Бібліотека', top: 'Топ 100', topHint: 'За позначками улюбленого, кількістю повторних переглядів, додивленими до кінця серіалами, а далі за рейтингом IMDb.', marked: 'улюблене', finished: (n) => `усі ${n}`, next: 'Що далі', stats: 'Статистика',
     search: 'Пошук за назвою', all: 'Усе', films: 'Фільми', series: 'Серіали', cartoons: 'Мультики', anime: 'Аніме',
     anyYear: 'Усі роки', anyGenre: 'Усі жанри', year: 'Рік перегляду', genre: 'Жанр', sort: 'Порядок',

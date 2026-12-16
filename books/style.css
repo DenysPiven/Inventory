@@ -9,7 +9,7 @@
   --row: 236px;
 }
 .hero { padding-bottom: 14px; }
-h1 { font-size: clamp(40px, 12.4vw, 150px); text-shadow: none; padding-top: 22px; text-wrap: balance; }
+h1 { text-shadow: none; padding-top: 22px; text-wrap: balance; }
 #tagline { text-shadow: none; }
 main { padding-top: 8px; }
 .filters { grid-template-columns: 1fr; margin-bottom: 10px; }
@@ -57,4 +57,4 @@ main { padding-top: 8px; }
 dialog::backdrop { background: #050c1ad9; }
 dialog > img { aspect-ratio: auto; }
 .rows i { background: var(--shelf); }
-@media (min-width: 760px) { :root { --row: 250px; } h1 { font-size: clamp(60px, 8.4vw, 124px); } .filters { grid-template-columns: 1fr 1fr; } .shelf { gap: 0 4px; } .covers { --row: 250px; gap: 0 14px; } .covers .book { width: 150px; } }
+@media (min-width: 760px) { :root { --row: 250px; } .filters { grid-template-columns: 1fr 1fr; } .shelf { gap: 0 4px; } .covers { --row: 250px; gap: 0 14px; } .covers .book { width: 150px; } }
