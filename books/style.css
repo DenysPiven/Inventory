@@ -30,7 +30,7 @@ main { padding-top: 8px; }
   width: var(--w); height: var(--h); padding: 12px 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
   writing-mode: vertical-rl; border-radius: 3px 3px 0 0; background: var(--c); color: var(--t);
   box-shadow: inset 2px 0 #ffffff2e, inset -3px 0 #0000002e, inset 0 8px var(--c), inset 0 10px color-mix(in srgb, var(--t) 60%, transparent);
-  font: 800 17px/1.02 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: .02em; transition: transform .3s;
+  font: 800 17px/1.02 'Fira Sans Extra Condensed', sans-serif; letter-spacing: .02em; transition: transform .3s;
 }
 /* Keeps long titles to two balanced lines. */
 .spine span { text-align: center; text-wrap: balance; max-height: 100%; max-width: calc(var(--w) - 5px); overflow: hidden; }

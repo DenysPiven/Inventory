@@ -110,6 +110,7 @@ export async function wikidataIds(name, matches) {
 export async function fetchWikidata(ids) {
   const ukTitles = {};
   const next = {};
+  const origin = {};
   for (let i = 0; i < ids.length; i += 150) {
     const values = ids.slice(i, i + 150).map((id) => `"${id}"`).join(' ');
     for (const r of await sparql(`SELECT ?imdb ?uk WHERE { VALUES ?imdb { ${values} } ?item wdt:P345 ?imdb; rdfs:label ?uk. FILTER(lang(?uk) = "uk") }`)) {
@@ -118,6 +119,9 @@ export async function fetchWikidata(ids) {
     for (const r of await sparql(`SELECT DISTINCT ?imdb ?nextId WHERE { VALUES ?imdb { ${values} } ?item wdt:P345 ?imdb. { ?item wdt:P156 ?n } UNION { ?n wdt:P155 ?item } ?n wdt:P345 ?nextId. }`)) {
       (next[r.imdb] ??= []).push(r.nextId);
     }
+    for (const r of await sparql(`SELECT ?imdb (GROUP_CONCAT(DISTINCT ?c) AS ?countries) (GROUP_CONCAT(DISTINCT ?l) AS ?languages) WHERE { VALUES ?imdb { ${values} } ?item wdt:P345 ?imdb. OPTIONAL { ?item wdt:P495/wdt:P297 ?c } OPTIONAL { ?item wdt:P364/wdt:P424 ?l } } GROUP BY ?imdb`)) {
+      origin[r.imdb] = { countries: r.countries ?? '', languages: r.languages ?? '' };
+    }
   }
-  return { ukTitles, next };
+  return { ukTitles, next, origin };
 }

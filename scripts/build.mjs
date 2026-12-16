@@ -52,7 +52,7 @@ const loadMeta = (list) => pool(list, 6, async ([id, series]) => {
   else console.warn(`NO META   ${id} ${titles.get(id)?.name ?? ''}`);
 });
 await loadMeta([...titles.values()].map((t) => [t.id, t.series]));
-const { ukTitles, next } = await fetchWikidata([...titles.keys()]);
+const { ukTitles, next, origin } = await fetchWikidata([...titles.keys()]);
 const overrides = await readJson('overrides.json', {});
 const today = new Date().toISOString().slice(0, 10);
 
@@ -76,6 +76,13 @@ function covered(entry, seasons) {
 
 // Wikidata labels sometimes carry a disambiguation suffix such as "(фільм)".
 const cleanLabel = (label) => label?.replace(/ \([^)]*(фільм|серіал|аніме)[^)]*\)$/, '');
+
+// Anime is animation made in Japan in Japanese. IMDb also names Japan for many Hollywood cartoons.
+function isAnime(id, m) {
+  const { countries, languages } = origin[id] ?? {};
+  if (!countries) return /^Japan/.test(m.country ?? '');
+  return /JP/.test(countries) && (!languages || /\bja\b/.test(languages));
+}
 
 function build(t) {
   const m = meta.get(t.id) ?? {};
@@ -132,7 +139,7 @@ function build(t) {
     rating: m.rating ?? old.rating,
     runtime: o.runtime ?? m.runtime ?? old.runtime,
     genres: m.genres?.length ? m.genres : old.genres ?? [],
-    anime: (/Japan/.test(m.country ?? '') && m.genres?.includes('Animation')) || undefined,
+    anime: (o.anime ?? (m.genres ? m.genres.includes('Animation') && isAnime(t.id, m) : old.anime)) || undefined,
     favourite: t.log.some((e) => e.favourite) || undefined,
     myRating: t.log.find((e) => e.myRating !== undefined)?.myRating,
     unsure: t.log.some((e) => e.unsure) || undefined,

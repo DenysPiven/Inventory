@@ -71,7 +71,8 @@ const sortKey = (v) => (v.date === 'undated' ? '' : v.date);
 const runtime = (x) => x.runtime ?? (x.series ? 24 : 100);
 const minutes = (x, v) => runtime(x) * (v.first ?? 0);
 const hoursOf = (pairs) => Math.round(pairs.reduce((sum, [x, v]) => sum + minutes(x, v), 0) / 60);
-const isType = (x, type) => type === 'all' || (type === 'anime' ? x.anime : type === 'series' ? x.series : !x.series);
+const typeOf = (x) => (x.anime ? 'anime' : x.genres.includes('Animation') ? 'cartoons' : x.series ? 'series' : 'films');
+const isType = (x, type) => type === 'all' || typeOf(x) === type;
 const years = () => [...new Set(seen().flatMap((x) => x.views.map((v) => v.date.slice(0, 4))))].filter((y) => /^\d/.test(y)).sort().reverse();
 
 function selection() {
@@ -136,7 +137,7 @@ function renderLibrary() {
   const genres = [...new Set(seen().flatMap((x) => x.genres))].map((g) => [g, genreName(g, state.lang)]).sort((a, b) => a[1].localeCompare(b[1], state.lang));
   $('#main').innerHTML = `<form class="filters" id="filters">
       <input type="search" name="q" value="${esc(state.q)}" placeholder="${s.search}" aria-label="${s.search}" autocomplete="off" enterkeyhint="search">
-      <div class="types" role="group">${['all', 'films', 'series', 'anime']
+      <div class="types" role="group">${['all', 'films', 'series', 'cartoons', 'anime']
         .map((type) => `<button type="button" data-type="${type}" aria-pressed="${state.type === type}">${s[type]}</button>`).join('')}</div>
       <div class="selects">
         ${select('year', s.year, [['', s.anyYear], ...years().map((y) => [y, y])])}

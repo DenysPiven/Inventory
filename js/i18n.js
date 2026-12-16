@@ -2,7 +2,7 @@ export const STRINGS = {
   en: {
     brand: 'Kinoteka',
     library: 'Library', top: 'Top 100', topHint: 'Ranked by what I marked as a favourite, how often I rewatched it, series I watched to the end, and then the IMDb rating.', marked: 'favourite', finished: (n) => `all ${n}`, next: 'What’s next', stats: 'Stats',
-    search: 'Search by title', all: 'All', films: 'Films', series: 'Series', anime: 'Anime',
+    search: 'Search by title', all: 'All', films: 'Films', series: 'Series', cartoons: 'Cartoons', anime: 'Anime',
     anyYear: 'All years', anyGenre: 'All genres', year: 'Year watched', genre: 'Genre', sort: 'Order',
     sorts: { recent: 'Recently watched', rating: 'IMDb rating', times: 'Most rewatched', newest: 'Newest releases', oldest: 'Oldest releases', title: 'By title' },
     nothing: 'Nothing found. Try another spelling or clear the filters.', clear: 'Clear filters', byMonth: 'By month',
@@ -26,7 +26,7 @@ export const STRINGS = {
   uk: {
     brand: 'Кінотека',
     library: 'Бібліотека', top: 'Топ 100', topHint: 'За позначками улюбленого, кількістю повторних переглядів, додивленими до кінця серіалами, а далі за рейтингом IMDb.', marked: 'улюблене', finished: (n) => `усі ${n}`, next: 'Що далі', stats: 'Статистика',
-    search: 'Пошук за назвою', all: 'Усе', films: 'Фільми', series: 'Серіали', anime: 'Аніме',
+    search: 'Пошук за назвою', all: 'Усе', films: 'Фільми', series: 'Серіали', cartoons: 'Мультики', anime: 'Аніме',
     anyYear: 'Усі роки', anyGenre: 'Усі жанри', year: 'Рік перегляду', genre: 'Жанр', sort: 'Порядок',
     sorts: { recent: 'Нещодавно переглянуті', rating: 'Рейтинг IMDb', times: 'Найчастіше переглянуті', newest: 'Спершу новинки', oldest: 'Спершу старі', title: 'За назвою' },
     nothing: 'Нічого не знайдено. Спробуй інше написання або скинь фільтри.', clear: 'Скинути фільтри', byMonth: 'За місяцями',
