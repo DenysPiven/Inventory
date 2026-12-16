@@ -16,8 +16,8 @@ export function parsePage(html) {
   }).filter((m) => m.id && m.time);
 }
 
-// Every post of the channel, oldest first.
-export async function fetchPosts(channel) {
+// Posts newer than lastId, oldest first.
+export async function fetchPosts(channel, lastId = 0) {
   const posts = new Map();
   for (let before = '', page = 0; page < 200; page++) {
     const res = await fetch(`https://t.me/s/${channel}${before && `?before=${before}`}`, { redirect: 'manual', signal: AbortSignal.timeout(30000) });
@@ -26,10 +26,10 @@ export async function fetchPosts(channel) {
     if (!found.length) break;
     for (const p of found) posts.set(p.id, p);
     const oldest = Math.min(...found.map((p) => p.id));
-    if (oldest <= 1 || oldest === before) break;
+    if (oldest <= lastId + 1 || oldest === before) break;
     before = oldest;
   }
-  return [...posts.values()].sort((a, b) => a.id - b.id);
+  return [...posts.values()].filter((p) => p.id > lastId).sort((a, b) => a.id - b.id);
 }
 
 const SEASON = /сезон|season/i;

@@ -10,16 +10,16 @@ if (!state.channel) {
   process.exit(0);
 }
 
-let all;
+let posts;
 try {
-  all = await fetchPosts(state.channel);
+  posts = await fetchPosts(state.channel, state.lastId);
 } catch (err) {
   // The site should still be rebuilt when Telegram is unavailable.
   console.log(`::warning::Telegram import skipped: ${err.message}`);
   process.exit(0);
 }
 
-const posts = all.filter((p) => p.id > state.lastId);
+const reactions = JSON.parse(await readFile(path('reactions.json'), 'utf8'));
 const { titles: library } = JSON.parse(await readFile(path('library.json'), 'utf8'));
 const kyivDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' });
 const groups = new Map();
@@ -50,7 +50,8 @@ for (const post of posts) {
       groups.get(day).push(line);
       added++;
     }
-    if (ids.length) state.posts[post.id] = ids;
+    // A reaction is read once, together with its post; the latest one wins.
+    if (post.reactions.length) for (const id of ids) reactions[id] = post.reactions;
     state.lastId = post.id;
   } catch (err) {
     // Stop here: this post and the later ones are retried on the next run.
@@ -62,13 +63,7 @@ for (const post of posts) {
 
 if (groups.size) await appendFile(path('log.txt'), [...groups].map(([day, lines]) => `# ${day}\n${lines.join('\n')}\n`).join(''));
 
-// Reactions are read again every time, because they can be added to old posts.
-const reactions = {};
-for (const post of all) for (const id of post.reactions.length ? state.posts[post.id] ?? [] : []) {
-  reactions[id] = [...new Set([...(reactions[id] ?? []), ...post.reactions])];
-}
-if (Object.keys(reactions).length) await writeFile(path('reactions.json'), JSON.stringify(reactions, null, 1) + '\n');
-const list = Object.entries(state.posts).map(([id, ids]) => `    "${id}": ${JSON.stringify(ids)}`).join(',\n');
-await writeFile(path('telegram.json'), `{\n  "channel": "${state.channel}",\n  "lastId": ${state.lastId},\n  "posts": {\n${list}\n  }\n}\n`);
+await writeFile(path('reactions.json'), JSON.stringify(reactions, null, 1) + '\n');
+await writeFile(path('telegram.json'), JSON.stringify(state, null, 2) + '\n');
 if (review.length && process.env.REVIEW_FILE) await writeFile(process.env.REVIEW_FILE, review.join('\n') + '\n');
 console.log(`${posts.length} new posts, ${added} titles added, ${review.length} to check${failed ? ', stopped early' : ''}`);
