@@ -34,15 +34,27 @@ main { padding-top: 8px; }
 }
 /* Keeps long titles to two balanced lines. */
 .spine span { text-align: center; text-wrap: balance; max-height: 100%; max-width: calc(var(--w) - 5px); overflow: hidden; }
-.front img { height: 208px; width: auto; max-width: 150px; object-fit: cover; border-radius: 3px 3px 0 0; transition: transform .3s; }
+.book img { object-fit: cover; border-radius: 3px 3px 0 0; transition: transform .3s; }
+.covers { --row: 198px; gap: 0 8px; }
+.covers .book { width: calc((100% - 16px) / 3); }
+.covers img { width: 100%; height: auto; max-height: calc(var(--row) - 22px); }
+.covers .spine { width: 100%; writing-mode: horizontal-tb; padding: 18px 8px 8px; }
+.covers .spine span { max-width: 100%; }
+/* In the spine view a cover opens over its spine on hover. */
+.spines .book { position: relative; }
+.spines img { display: none; position: absolute; bottom: 0; z-index: 2; width: 150px; max-width: none; height: auto; max-height: 100%; pointer-events: none; box-shadow: 0 0 0 4px var(--velvet-deep); }
 .plan .spine { background: none; color: var(--muted); box-shadow: inset 0 0 0 2px var(--line); }
 .dim { opacity: .13; }
 .book:focus-visible .spine, .book:focus-visible img { outline: 3px solid var(--subtitle); }
-@media (hover: hover) { .book:hover .spine, .book:hover img { transform: translateY(-9px); } }
+@media (hover: hover) {
+  .book:hover .spine, .covers .book:hover img { transform: translateY(-9px); }
+  .spines .book:hover img { display: block; animation: open .25s ease-out; }
+}
+@keyframes open { from { transform: scaleX(.3); opacity: .4; } }
 
 .figures { margin-top: 56px; }
 .figures .hint { max-width: 60ch; }
 dialog::backdrop { background: #050c1ad9; }
 dialog > img { aspect-ratio: auto; }
 .rows i { background: var(--shelf); }
-@media (min-width: 760px) { :root { --row: 250px; } h1 { font-size: clamp(60px, 8.4vw, 124px); } .filters { grid-template-columns: 1fr 1fr; } .shelf { gap: 0 4px; } }
+@media (min-width: 760px) { :root { --row: 250px; } h1 { font-size: clamp(60px, 8.4vw, 124px); } .filters { grid-template-columns: 1fr 1fr; } .shelf { gap: 0 4px; } .covers { --row: 250px; gap: 0 14px; } .covers .book { width: 150px; } }

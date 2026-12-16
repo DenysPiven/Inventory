@@ -6,7 +6,7 @@ const STRINGS = {
     plan: 'Ще прочитаю', many: 'Інші автори', read: 'Прочитано', again: 'Перечитано', books: 'Книжки', comics: 'Комікси', close: 'Закрити', link: 'Відкрити на Goodreads', unsure: 'Назва була неоднозначна, тож це може бути інша книжка.',
     favourite: 'Улюблене', myRating: 'Моя оцінка', published: 'перше видання', bc: 'до н. е.', figures: 'У цифрах', stack: (m) => `Якщо скласти все в одну стопку, вийде приблизно ${m} м.`,
     authors: 'Автори за сторінками', longest: 'Найтовщі', best: 'Найвищий рейтинг Goodreads', oldest: 'Найдавніші', average: 'Середній Goodreads', people: 'Автори',
-    hint: 'Товщина корінця відповідає кількості сторінок. Торкнися книжки, щоб відкрити її.', updated: 'Рейтинги оновлено', data: 'Обкладинки, сторінки й рейтинги: Goodreads.', failed: 'Полиця не завантажилася. Онови сторінку.',
+    spines: 'Корінці', hint: 'Товщина корінця відповідає кількості сторінок.', updated: 'Рейтинги оновлено', data: 'Обкладинки, сторінки й рейтинги: Goodreads.', failed: 'Полиця не завантажилася. Онови сторінку.',
     book: { one: 'книжка', few: 'книжки', many: 'книжок', other: 'книжки' }, comic: { one: 'комікс', few: 'комікси', many: 'коміксів', other: 'коміксу' }, page: { one: 'сторінка', few: 'сторінки', many: 'сторінок', other: 'сторінки' },
   },
   en: {
@@ -14,14 +14,14 @@ const STRINGS = {
     plan: 'Still to read', many: 'Other authors', read: 'Read', again: 'Read again', books: 'Books', comics: 'Comics', close: 'Close', link: 'Open on Goodreads', unsure: 'The title was ambiguous, so this may be a different book.',
     favourite: 'Favourite', myRating: 'My rating', published: 'first published', bc: 'BC', figures: 'In numbers', stack: (m) => `Stacked up, they would stand about ${m} m tall.`,
     authors: 'Authors by pages', longest: 'Thickest', best: 'Highest on Goodreads', oldest: 'Oldest', average: 'Average Goodreads', people: 'Authors',
-    hint: 'The thickness of a spine follows the number of pages. Tap a book to open it.', updated: 'Ratings updated', data: 'Covers, pages and ratings: Goodreads.', failed: 'The shelf did not load. Reload the page.',
+    spines: 'Spines', hint: 'The thickness of a spine follows the number of pages.', updated: 'Ratings updated', data: 'Covers, pages and ratings: Goodreads.', failed: 'The shelf did not load. Reload the page.',
     book: { one: 'book', other: 'books' }, comic: { one: 'comic', other: 'comics' }, page: { one: 'page', other: 'pages' },
   },
 };
 // Cloth colours of the spines with a readable text colour each.
 const CLOTH = [['#a8322f', '#fff3e0'], ['#e0b04a', '#2a1c05'], ['#2f7f79', '#ffffff'], ['#e9dfc7', '#33261a'], ['#6d4a86', '#ffffff'], ['#c9612f', '#1d0c04'], ['#5b7a3a', '#ffffff'], ['#8fb4d6', '#10233c'], ['#3d4f66', '#ffffff']];
 
-const state = { lang: savedLang(), group: 'year', q: '' };
+const state = { lang: savedLang(), group: 'year', q: '', spines: false };
 let data;
 const t = () => STRINGS[state.lang];
 const n = (value) => num(value, state.lang);
@@ -39,14 +39,15 @@ const counts = (list) => {
 };
 const date = (d) => (d.length === 4 ? d : new Intl.DateTimeFormat(LOCALES[state.lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`)).replace(/ р\.$/, ''));
 
-function book(b, front) {
+function book(b) {
   const label = `${title(b)}, ${author(b)}`;
   const attrs = `href="#${esc(b.id)}" data-id="${esc(b.id)}" aria-label="${esc(label)}" title="${esc(label)}"`;
-  if (front && b.cover) return `<a class="book front" ${attrs}><img src="${esc(cover(b, 318))}" alt="" loading="lazy"></a>`;
+  const img = b.cover ? `<img src="${esc(cover(b, 318))}" alt="" loading="lazy">` : '';
+  if (img && !state.spines) return `<a class="book" ${attrs}>${img}</a>`;
   const [c, ink] = CLOTH[hash(b.by ?? b.en) % CLOTH.length];
   const w = Math.round(Math.min(130, 40 + Math.max(0, (b.pages ?? 150) - 100) / 22));
   const h = b.kind === 'comic' ? 100 - (hash(b.id) % 4) : 88 + (hash(b.id) % 9);
-  return `<a class="book${b.planned ? ' plan' : ''}" ${attrs}><span class="spine" style="--w:${w}px;--h:${h}%;--c:${c};--t:${ink}${title(b).length > 30 ? ';font-size:15px' : ''}"><span>${esc(title(b))}</span></span></a>`;
+  return `<a class="book${b.planned ? ' plan' : ''}" ${attrs}><span class="spine" style="--w:${w}px;--h:${h}%;--c:${c};--t:${ink}${title(b).length > 30 ? ';font-size:15px' : ''}"><span>${esc(title(b))}</span></span>${img}</a>`;
 }
 
 function shelves() {
@@ -68,7 +69,7 @@ function shelves() {
   const plans = data.books.filter((b) => b.planned);
   if (plans.length) out.splice(state.group === 'year' ? 1 : out.length, 0, [s.plan, counts(plans), plans]);
   return out.map(([key, info, items]) => `<section class="case"><h2>${esc(key)} <small>${info}</small></h2>
-    <div class="shelf">${items.map((b, i) => book(b, !b.planned && (i === 0 || b.favourite || b.pages > 1500))).join('')}</div></section>`).join('');
+    <div class="shelf ${state.spines ? 'spines' : 'covers'}">${items.map(book).join('')}</div></section>`).join('');
 }
 
 function search() {
@@ -132,7 +133,7 @@ function render() {
   $('#tagline').textContent = `${counts(done())}, ${count(pages(done()), 'page')}`;
   $('#main').innerHTML = `<form class="filters" id="filters"><input type="search" name="q" value="${esc(state.q)}" placeholder="${s.search}" aria-label="${s.search}" autocomplete="off" enterkeyhint="search">
       <div class="group" role="group">${['year', 'author', 'kind'].map((g) => `<button type="button" data-group="${g}" aria-pressed="${state.group === g}">${s[g]}</button>`).join('')}</div></form>
-    <p class="hint">${s.hint}</p><p class="empty" id="none" hidden>${s.none}</p>
+    <div class="total"><span id="hint">${state.spines ? s.hint : ''}</span><button type="button" class="check" data-spines aria-pressed="${state.spines}">${s.spines}</button></div><p class="empty" id="none" hidden>${s.none}</p>
     <div id="shelves">${shelves()}</div>${figures()}`;
   search();
   $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p>`;
@@ -144,12 +145,28 @@ document.addEventListener('click', (e) => {
     state.lang = b.dataset.lang;
     saveLang(state.lang);
     render();
+  } else if (b && 'spines' in b.dataset) {
+    state.spines = !state.spines;
+    b.setAttribute('aria-pressed', state.spines);
+    $('#hint').textContent = state.spines ? t().hint : '';
+    $('#shelves').innerHTML = shelves();
+    search();
   } else if (b?.dataset.group) {
     state.group = b.dataset.group;
     for (const el of document.querySelectorAll('[data-group]')) el.setAttribute('aria-pressed', el === b);
     $('#shelves').innerHTML = shelves();
     search();
   }
+});
+// Keeps the cover that opens over a spine inside the shelf.
+document.addEventListener('mouseover', (e) => {
+  const el = e.target.closest('.spines .book');
+  const img = el?.querySelector('img');
+  if (!img) return;
+  const spine = el.getBoundingClientRect();
+  const shelf = el.parentElement.getBoundingClientRect();
+  const left = spine.left + spine.width / 2 - 75;
+  img.style.left = `${Math.max(shelf.left, Math.min(left, shelf.right - 150)) - spine.left}px`;
 });
 document.addEventListener('input', (e) => {
   if (e.target.name !== 'q') return;

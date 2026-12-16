@@ -3,7 +3,7 @@
 My personal archive in three sections, in Ukrainian and English:
 
 - **[Films](https://denyspiven.github.io/Inventory/)**: every film, series and anime I have watched, with dates, ratings, yearly stats and new seasons to catch up on.
-- **[Books](https://denyspiven.github.io/Inventory/books/)**: a shelf of spines as thick as the books, with my notes.
+- **[Books](https://denyspiven.github.io/Inventory/books/)**: covers on a shelf, or spines as thick as the books, with my notes.
 - **[Board games](https://denyspiven.github.io/Inventory/games/)**: pick the number of players and see what can be played at home.
 
 Each section follows a public Telegram channel and updates itself once a week.
