@@ -1,0 +1,1316 @@
+// Watch log. This is the only file to edit by hand.
+//
+//   # 2026-12-16            date header: YYYY, YYYY-MM-DD, "undated" or "planned"
+//   Title (year)            a film
+//   Title (year) S1-3       a series, seasons 1 to 3 (also S2 or S1,3)
+//   Title (year) S4E1-16    part of a season
+//   Title (year) E1-728     episodes counted from the very first one
+//   Title (year) tt1234567  optional IMDb id when the title alone is ambiguous
+//   *                       favourite
+//   =7                      my rating out of 10
+//   ~                       a recap, not counted in hours
+//   ?                       not sure this is the right title
+//   > english || українська note for the line above
+
+# 2017
+Sphere (1998)
+Flight Crew (2016)
+9 (2009) tt0472033
+Finding Dory (2016)
+Kingsman: The Golden Circle (2017)
+Megamind (2010) *
+Spider-Man: Homecoming (2017)
+Memento (2000)
+Valerian and the City of a Thousand Planets (2017)
+Deja Vu (2006)
+Catch Me If You Can (2002)
+Gangs of New York (2002)
+I, Robot (2004)
+Source Code (2011)
+The Jacket (2005)
+Seven Pounds (2008) *
+The Time Traveler's Wife (2009)
+Looper (2012)
+Time Lapse (2014) tt2669336
+Black Lightning (2009)
+The Ledge (2011) tt1535970
+Hancock (2008)
+The Man from Earth (2007)
+Momentum (2015) tt3181776
+Focus (2015)
+The Hangover (2009)
+The Hangover Part II (2011)
+The Hangover Part III (2013)
+Limitless (2011)
+Timecop (1994)
+Predestination (2014)
+The Nines (2007)
+The I Inside (2004) tt0325596
+Sherlock (2010) S1-4
+Gifted (2017) tt4481414
+Flatliners (2017)
+
+# 2018
+The Theory of Everything (2014)
+Gamer (2009)
+Geostorm (2017)
+The Da Vinci Code (2006)
+Bruce Almighty (2003)
+Angels & Demons (2009)
+Inferno (2016)
+Eternal Sunshine of the Spotless Mind (2004) *
+Jumanji: Welcome to the Jungle (2017)
+Wall Street: Money Never Sleeps (2010)
+3 Days to Kill (2014)
+The Great Gatsby (2013)
+House (2004) S1
+The Next Three Days (2010)
+House (2004) S2-5
+Gravity Falls (2012) S1-2 *
+Rick and Morty (2013) S1-3 *
+The Flash (2014) S1-3
+Lemony Snicket's A Series of Unfortunate Events (2004)
+Bridge to Terabithia (2007) *
+Aladdin (1992)
+The Return of Jafar (1994)
+Aladdin and the King of Thieves (1996)
+Steve Jobs (2015)
+Jobs (2013)
+Brickleberry (2012) S1-3
+Black Mirror (2011) S1-4
+The Place (2017) tt7063210
+Legion (2017) S1
+Guardians of the Galaxy (2014)
+Guardians of the Galaxy Vol. 2 (2017)
+South Park (1997) S1
+Coco (2017)
+South Park (1997) S2
+South Park (1997) S3
+Treasure Planet (2002)
+Doctor Strange (2016) *
+House (2004) S6
+Arrival (2016) *
+Black Panther (2018)
+Game Night (2018)
+Avengers: Infinity War (2018)
+The Wolf of Wall Street (2013)
+Interstellar (2014)
+Batman Begins (2005)
+The Dark Knight (2008)
+The Dark Knight Rises (2012)
+Man of Steel (2013)
+Batman v Superman: Dawn of Justice (2016)
+Wonder Woman (2017)
+Justice League (2017)
+21 (2008)
+House (2004) S7
+A Knight's Tale (2001) ?
+Watchmen (2009)
+Fahrenheit 451 (2018)
+The Flash (2014) S4
+Groundhog Day (1993) *
+The Book of Henry (2017)
+House (2004) S8
+iZombie (2015) S1-3
+I, Robot (2004)
+iZombie (2015) S4
+How to Train Your Dragon (2010) *
+How to Train Your Dragon 2 (2014) *
+Burnt (2015)
+Despicable Me (2010)
+Despicable Me 2 (2013)
+Despicable Me 3 (2017)
+Minions (2015)
+Coraline (2009) *
+Toy Story (1995)
+Toy Story 2 (1999)
+Toy Story 3 (2010)
+Back to the Future (1985)
+Back to the Future Part II (1989)
+Back to the Future Part III (1990)
+Escape Plan (2013)
+Hotel Transylvania (2012)
+Hotel Transylvania 2 (2015)
+John Wick (2014)
+John Wick: Chapter 2 (2017)
+Legion (2017) S2
+The 10th Kingdom (2000) S1
+The Butterfly Effect (2004)
+Incredibles 2 (2018)
+Doctor Who (2005) S1-10
+Game of Thrones (2011) S1
+Ready Player One (2018)
+The Man Who Knew Infinity (2015)
+Game of Thrones (2011) S2
+Passengers (2016)
+Game of Thrones (2011) S3-7
+Ruby Red (2013)
+Sapphire Blue (2014)
+Emerald Green (2016)
+Patrick Melrose (2018) S1
+The Maze Runner (2014)
+Maze Runner: The Scorch Trials (2015)
+Maze Runner: The Death Cure (2018)
+The Terminator (1984)
+Terminator 2: Judgment Day (1991)
+Terminator 3: Rise of the Machines (2003)
+Terminator Salvation (2009)
+Terminator Genisys (2015)
+Prison Break (2005) S1-3
+Cloudy with a Chance of Meatballs (2009)
+Cloudy with a Chance of Meatballs 2 (2013)
+Miss Sloane (2016)
+The Con Is On (2018) tt4685806
+Kung Fu Panda (2008)
+Kung Fu Panda 2 (2011)
+Kung Fu Panda 3 (2016)
+Megamind (2010)
+Just a Breath Away (2018)
+Lost (2004) S1
+Siren (2018) S1
+Shrek (2001)
+13 Reasons Why (2017) S1
+Deadpool 2 (2018)
+The Social Network (2010)
+Shrek 2 (2004)
+Shrek the Third (2007)
+Shrek Forever After (2010)
+Annabelle: Creation (2017)
+Skyscraper (2018)
+Cube (1997)
+Murder on the Orient Express (2017)
+The Bucket List (2007)
+The Hitman's Bodyguard (2017)
+Due Date (2010)
+House (2004) S1
+A Beautiful Mind (2001)
+Gifted (2017) tt4481414
+House (2004) S2
+Ant-Man and the Wasp (2018)
+Unbreakable (2000)
+Split (2016)
+Young Sheldon (2017) S1
+The Babadook (2014)
+The Orphanage (2007)
+Collateral Beauty (2016)
+One Missed Call (2008) tt0479968 ?
+The Hole (2001) tt0242527
+Side Effects (2013)
+Coraline (2009)
+The Accountant (2016)
+Young Sheldon (2017) S2
+Ocean's Eight (2018)
+Bright (2017)
+Chicken Little (2005)
+American Gangster (2007)
+Venom (2018)
+The Flash (2014) S5
+Peter Rabbit (2018)
+Doctor Who (2005) S11
+I Still See You (2018) tt2160105
+The Awakening (2011) tt1687901
+Cloud Atlas (2012)
+Upgrade (2018)
+Servant of the People (2015) S1-2
+Harry Potter and the Sorcerer's Stone (2001)
+Harry Potter and the Chamber of Secrets (2002)
+Mowgli: Legend of the Jungle (2018)
+Harry Potter and the Prisoner of Azkaban (2004)
+Rise of the Guardians (2012)
+The Princess Switch (2018)
+Bird Box (2018)
+Harry Potter and the Goblet of Fire (2005)
+Hunter Killer (2018)
+
+# 2019
+A Star Is Born (2018)
+Escape Plan 2: Hades (2018)
+My Neighbor Totoro (1988)
+Isle of Dogs (2018)
+Fight Club (1999)
+Fantastic Beasts: The Crimes of Grindelwald (2018)
+The Lego Movie (2014)
+Supernatural (2005) S1-2
+Ralph Breaks the Internet (2018)
+Aquaman (2018)
+Bohemian Rhapsody (2018)
+Supernatural (2005) S3-4
+Servant of the People (2015) S3
+Spider-Man: Into the Spider-Verse (2018)
+Supernatural (2005) S5
+Mortal Engines (2018)
+Supernatural (2005) S6
+How to Train Your Dragon: The Hidden World (2019)
+Avengers: Endgame (2019)
+Supernatural (2005) S7-9
+Sherlock (2010) S1E1
+Supernatural (2005) S10-11
+Captain Marvel (2019)
+Game of Thrones (2011) S8
+Chernobyl (2019) S1
+Glass (2019)
+Green Book (2018)
+Pokémon Detective Pikachu (2019)
+Shazam! (2019)
+The Imitation Game (2014)
+Supernatural (2005) S12-13
+Supernatural (2005) S14
+Good Omens (2019) S1
+Hidden Figures (2016)
+Sleepy Hollow (1999)
+True Detective (2014) S1
+The Secret Life of Walter Mitty (2013)
+Dumbo (2019)
+Hellboy (2019)
+True Detective (2014) S2
+The Greatest Showman (2017)
+Christine (2016) tt4666726 ?
+Shaft (2019)
+Alita: Battle Angel (2019)
+South Park (1997) S4-7
+South Park: Bigger, Longer & Uncut (1999)
+South Park (1997) S8-22
+True Detective (2014) S3
+The Number 23 (2007)
+Oculus (2013)
+Once Upon a Time in Hollywood (2019)
+Serenity (2019) ?
+Happy Death Day 2U (2019)
+Once Upon a Time (2011) S1-2
+Men in Black: International (2019)
+Once Upon a Time (2011) S3-5
+Spider-Man: Far from Home (2019)
+Once Upon a Time (2011) S6
+Friends (1994) S1
+Law Abiding Citizen (2009)
+The Big Short (2015)
+Friends (1994) S2
+Joker (2019)
+Friends (1994) S3-5
+Dark Phoenix (2019)
+Friends (1994) S6-8
+Angel Has Fallen (2019)
+Marvel Knights: Eternals (2014) tt4058600 S1
+Friends (1994) S9-10
+Billions (2016) S1-4
+Papik (2019) tt11755114 S1
+How I Met Your Mother (2005) S1-5
+The Professor (2018)
+The Witcher (2019) S1
+How I Met Your Mother (2005) S6-7
+The Addams Family (2019)
+How I Met Your Mother (2005) S8-9
+
+# 2020
+Star Wars: Episode I - The Phantom Menace (1999)
+Star Wars: Episode II - Attack of the Clones (2002)
+Star Wars: Episode III - Revenge of the Sith (2005)
+Star Wars: Episode IV - A New Hope (1977)
+Star Wars: Episode V - The Empire Strikes Back (1980)
+Star Wars: Episode VI - Return of the Jedi (1983)
+Klaus (2019)
+The Rain Children (2003) tt0296619
+Over the Garden Wall (2014) S1
+Death Note (2006) S1
+Daria (1997) S1-5
+Next (2007) tt0435705
+Cells at Work! (2018) S1
+The Amazing World of Gumball (2011) S1E1-5
+Doctor Who (2005) S6E1-2
+Miracle Workers (2019) S1
+The OA (2016) S1-2
+Terminator: Dark Fate (2019)
+Shaman King (2001) S1-2
+Color Out of Space (2019)
+Spies in Disguise (2019)
+House (2004) S1-2
+Mune: Guardian of the Moon (2014)
+The Judge (2014)
+The Intern (2015)
+House (2004) S3
+The Gentlemen (2019)
+House (2004) S4-5
+Parasite (2019)
+Jojo Rabbit (2019)
+Trolls World Tour (2020)
+House (2004) S6
+Sonic the Hedgehog (2020)
+Dolittle (2020)
+Onward (2020)
+House (2004) S7-8
+Once Upon a Time (2011) S7
+Frozen II (2019)
+The Call of the Wild (2020)
+13 Reasons Why (2017) S2
+Miracle Workers (2019) S2
+American Gods (2017) S1-2
+Misfits (2009) S1-5
+The Invisible Man (2020)
+Rick and Morty (2013) S4
+Real Steel (2011)
+Astro Boy (2009)
+In Bruges (2008)
+One Punch Man (2015) S1-2
+Happy! (2017) S1-2
+Fleabag (2016) S1-2
+Idiocracy (2006)
+Dead in a Week (Or Your Money Back) (2018) tt3525168
+The Adjustment Bureau (2011)
+The Platform (2019)
+OtherLife (2017) ?
+The Invisible Guest (2016)
+Sex and the City (1998) S1-6
+Sex and the City (2008)
+Sex and the City 2 (2010)
+Unforgettable (2011) tt1842530 S1-4
+Election Day (2007)
+> A Soviet-style comedy, for fans of the genre only. || Комедія в радянському дусі, лише для любителів.
+Faster Than Rabbits (2014)
+> Psychedelic humour and a strange message. Not recommended. || Психоделічний гумор і дивний посил, не рекомендую.
+Re: Zero, Starting Life in Another World (2016) S1-2
+> Too much is left unfinished, which kills the excitement. || Багато незавершеного, і це зводить увесь запал нанівець.
+The Queen's Gambit (2020) S1
+> A stunning approach to making a series, confident acting. Loved it. || Приголомшливий підхід до створення серіалу, впевнена акторська гра. Сподобалося.
+Supernatural (2005) S15
+> It should have ended long ago. || Давно пора було закінчувати.
+Wonder Woman 1984 (2020)
+> Bland. || Прісно.
+
+# 2021
+Tenet (2020)
+> Not better than Inception, but not bad either. || Не краще за «Початок», але теж непогано.
+Sweeney Todd: The Demon Barber of Fleet Street (2007)
+> There was a barber and his wife, and she was beautiful. || Жив собі цирульник з дружиною, і була вона прекрасна.
+Soul (2020)
+> Another masterpiece from Pixar. || Черговий шедевр від Pixar.
+Loving Vincent (2017)
+> Very calm. || Дуже спокійно.
+Stranger Things (2016) S1-3
+> Gripping. || Захопливо.
+Early Swallows (2019) tt11632488 S1-2
+> Brings up sharp social issues, though the main villain is revealed halfway through season one. In season two the best part is the faculty lecturer. Great music. || Розкриваються гострі теми суспільства, але про головного злодія дізнаєшся в половині першого сезону. У другому сезоні найкраща роль у викладачки на факультеті. Музика класна.
+Young Sheldon (2017) S3
+Yes Man (2008)
+Pirates of the Caribbean: The Curse of the Black Pearl (2003)
+Pirates of the Caribbean: Dead Man's Chest (2006)
+Pirates of the Caribbean: At World's End (2007)
+Pirates of the Caribbean: On Stranger Tides (2011)
+Pirates of the Caribbean: Dead Men Tell No Tales (2017)
+Ginger's Tale (2020) tt12354874
+The Wolf of Wall Street (2013)
+The Prince of Egypt (1998)
+Who Am I (2014)
+WandaVision (2021) S1
+Detachment (2011)
+You Should Have Left (2020) =0
+The Sun Is Also a Star (2019) =1
+Stalk (2019) tt10133370 S1
+Invincible (2021) S1
+Major Grom: Plague Doctor (2021)
+Disenchantment (2018) S1-3
+Westworld (2016) S1-3
+Demon Slayer: Kimetsu no Yaiba (2019) S1
+Breaking Bad (2008) S1-5
+Gretel & Hansel (2020)
+Attack on Titan (2013) S1-3,4E1-16
+The Falcon and the Winter Soldier (2021) S1
+The Tomorrow War (2021)
+Fullmetal Alchemist: Brotherhood (2009) S1
+Loki (2021) S1
+Black Widow (2021)
+Tokyo Ghoul (2014) S1-4
+Odd Taxi (2021) S1
+A Destructive God Sits Next to Me (2020) tt11296252 S1
+Mob Psycho 100 (2016) S1-2
+Kaguya-sama: Love Is War (2019) S1-2
+Bofuri: I Don't Want to Get Hurt, So I'll Max Out My Defense. (2020) S1
+Infinite (2021)
+Yesterday (2019)
+Gringo (2018) tt3721964
+The Suicide Squad (2021)
+Cruella (2021)
+What If...? (2021) S1
+Squid Game (2021) S1
+The Office (2005) S1-9
+Scorpion (2014) S1-4
+Foundation (2021) S1
+Venom: Let There Be Carnage (2021)
+Your Name. (2016)
+Raya and the Last Dragon (2021)
+Shang-Chi and the Legend of the Ten Rings (2021)
+Monsters, Inc. (2001)
+Spider-Man: No Way Home (2021)
+Inside Job (2021) S1
+The Witcher (2019) S2
+
+# 2022
+Arcane (2021) S1
+Ghostbusters: Afterlife (2021)
+Bo Burnham: Inside (2021)
+The Good Doctor (2017) S1-4
+Free Guy (2021)
+The Matrix Resurrections (2021)
+Ron's Gone Wrong (2021)
+The Addams Family 2 (2021)
+The Mitchells vs. the Machines (2021)
+Dune: Part One (2021)
+Radioactive (2019)
+Eternals (2021)
+Neon Genesis Evangelion (1995) S1
+Evangelion: Death and Rebirth (1997)
+The End of Evangelion (1997)
+Evangelion: 1.0 You Are (Not) Alone (2007)
+Evangelion: 2.0 You Can (Not) Advance (2009)
+Evangelion: 3.0 You Can (Not) Redo (2012)
+Evangelion: 3.0+1.0 Thrice Upon a Time (2021)
+Euphoria (2019) S1
+Stalk (2019) tt10133370 S1-2
+Kamisama Kiss (2012) S1-2
+Noragami (2014) S1-2
+Hawkeye (2021) S1
+Encanto (2021)
+Peacemaker (2022) S1
+Demon Slayer: Kimetsu no Yaiba (2019) S2-3
+Rascal Does Not Dream of Bunny Girl Senpai (2018) S1
+The Cuphead Show! (2022) S1
+The Pursuit of Happyness (2006) *
+500 Days of Summer (2009) *
+The World Champion (2021) tt13930782
+The King's Speech (2010) *
+The Grand Budapest Hotel (2014)
+Moonrise Kingdom (2012)
+Turning Red (2022)
+The Boy in the Striped Pajamas (2008)
+Gladiator (2000)
+Deepwater Horizon (2016)
+The Lost Room (2006) S1
+X-Men Origins: Wolverine (2009)
+Unbreakable (2000) ?
+The Adam Project (2022)
+Euphoria (2019) S2
+Sonic the Hedgehog 2 (2022)
+Better Call Saul (2015) S1-6
+Everything Everywhere All at Once (2022)
+The Boys (2019) S1-2
+Stranger Things (2016) S4
+The Boys (2019) S3
+The Boys Presents: Diabolical (2022) S1
+Love, Death & Robots (2019) S1-3
+Doctor Strange in the Multiverse of Madness (2022)
+Fantastic Beasts and Where to Find Them (2016)
+Fantastic Beasts: The Crimes of Grindelwald (2018)
+Fantastic Beasts: The Secrets of Dumbledore (2022)
+Ruby Sparks (2012)
+Morbius (2022)
+BoJack Horseman (2014) S1-6
+Hitch (2005)
+Boruto: Naruto Next Generations (2017) E1-268
+The Umbrella Academy (2019) S1-3
+DC League of Super-Pets (2022)
+Seven Pounds (2008)
+The Invention of Lying (2009) tt1058017
+Filth (2013)
+Good Luck to You, Leo Grande (2022) tt13352968
+Rogue Agent (2022) tt9731386
+Bandit (2022)
+Bullet Train (2022)
+Emily the Criminal (2022)
+The Guilty (2021) ?
+Fury (2014)
+Westworld (2016) S3
+Thor: Love and Thunder (2022)
+She-Hulk: Attorney at Law (2022) S1
+Naruto the Movie: Ninja Clash in the Land of Snow (2004)
+Don't Look Deeper (2020) tt10488234 S1
+Tag (2018)
+Wednesday (2022) S1
+
+# 2022-12-09
+The End of the F***ing World (2017) S1-2
+# 2022-12-14
+Suits (2011) S1-7
+# 2022-12-26
+Rick and Morty (2013) S1-6
+The Guardians of the Galaxy Holiday Special (2022)
+Glass Onion (2022)
+# 2022-12-27
+Spirited (2022)
+# 2022-12-29
+Black Adam (2022)
+# 2023-01-01
+Natural Born Liar (2022) tt12754776
+# 2023-01-02
+Truth or Dare (2018)
+Fun with Dick and Jane (2005)
+# 2023-01-03
+The Incredible Burt Wonderstone (2013)
+# 2023-01-05
+To Your Eternity (2021) S1
+# 2023-01-07
+House of the Dragon (2022) S1
+# 2023-01-10
+The Menu (2022)
+Transcendence (2014)
+# 2023-01-13
+The Bad Guys (2022)
+# 2023-01-14
+Uncharted (2022)
+The Batman (2022)
+# 2023-01-15
+The Visitor from the Future (2022) tt9155512
+# 2023-01-29
+The Gray Man (2022)
+# 2023-02-15
+The Rookie (2018) S1-5
+# 2023-02-18
+Knives Out (2019)
+# 2023-02-19
+Three Billboards Outside Ebbing, Missouri (2017)
+# 2023-02-20
+The House That Jack Built (2018)
+# 2023-02-21
+The Vault (2021) tt9742794
+# 2023-02-23
+Sharper (2023) tt12573454
+The Big Short (2015)
+# 2023-02-24
+Seven Psychopaths (2012)
+# 2023-03-02
+The Intouchables (2011)
+# 2023-03-03
+Ender's Game (2013)
+# 2023-03-04
+Dual (2022) tt9005184
+# 2023-03-05
+Extraordinary (2023) S1
+# 2023-03-07
+Anon (2018)
+Tau (2018)
+# 2023-03-08
+Bird Box (2018)
+# 2023-03-10
+Cyberpunk: Edgerunners (2022) S1
+# 2023-03-13
+Pawn Sacrifice (2014)
+Mavka: The Forest Song (2023)
+# 2023-03-14
+Experimenter (2015)
+I Origins (2014)
+# 2023-03-16
+Triangle (2009)
+Playing God (2021) tt8371236
+# 2023-03-18
+Tulsa King (2022) S1
+# 2023-03-19
+The Banshees of Inisherin (2022)
+# 2023-03-20
+Babylon (2022)
+# 2023-03-21
+No Game, No Life (2014) S1
+No Game, No Life: Zero (2017)
+# 2023-03-23
+Boss Level (2020)
+# 2023-03-27
+Jerry and Marge Go Large (2022)
+# 2023-03-28
+We Have a Ghost (2023)
+# 2023-04-08
+Dungeons & Dragons: Honor Among Thieves (2023)
+# 2023-04-10
+The Martian (2015)
+# 2023-04-22
+Barbarian (2022)
+# 2023-05-02
+JoJo's Bizarre Adventure (2012) tt2359704 S1-6
+# 2023-05-12
+The Mysterious Benedict Society (2021) S1-2
+# 2023-05-18
+Black Panther: Wakanda Forever (2022)
+Ant-Man and the Wasp: Quantumania (2023)
+# 2023-05-21
+Upload (2020) S1-2
+# 2023-05-22
+Guardians of the Galaxy Vol. 3 (2023)
+# 2023-05-27
+The Good Place (2016) S1-4
+# 2023-05-29
+Ms. Marvel (2022) S1
+Werewolf by Night (2022)
+# 2023-06-02
+Chaos Walking (2021)
+# 2023-06-04
+Legion of Super-Heroes (2022)
+# 2023-06-10
+Kaleidoscope (2023) S1
+# 2023-06-11
+Hancock (2008)
+# 2023-06-12
+The Super Mario Bros. Movie (2023)
+# 2023-06-16
+Men in Black (1997)
+Men in Black II (2002)
+Men in Black 3 (2012)
+Men in Black: International (2019)
+# 2023-06-17
+Seven Pounds (2008)
+# 2023-06-24
+Black Mirror (2011) S6
+# 2023-06-25
+How to Train Your Dragon: Homecoming (2019)
+# 2023-07-04
+Limitless (2015) S1
+# 2023-07-07
+Final Space (2018) S1-3
+# 2023-07-11
+Insidious: Chapter 3 (2015)
+Portrait of a Lady on Fire (2019)
+# 2023-07-18
+Philip K. Dick's Electric Dreams (2017) S1
+# 2023-07-22
+Barbie (2023)
+# 2023-07-24
+S.W.A.T.: Firefight (2011)
+# 2023-07-25
+Oppenheimer (2023)
+# 2023-08-09
+The Good Fight (2017) S1-4
+# 2023-08-18
+Elemental (2023)
+# 2023-08-24
+I'm a Virgo (2023) S1
+# 2023-08-30
+Flight (2012)
+# 2023-08-31
+Sully (2016)
+# 2023-09-11
+Avatar: The Last Airbender (2005) S1-3
+# 2023-09-12
+Downsizing (2017) tt1389072
+# 2023-09-13
+Lupin III: The First (2019)
+# 2023-09-15
+Palm Springs (2020)
+# 2023-09-18
+The Terminal (2004)
+# 2023-09-24
+Houdini (2014) tt3132738 S1
+# 2023-09-26
+What Women Want (2000)
+# 2023-09-27
+Awakenings (1990) tt0099077
+# 2023-09-28
+The Creator (2023)
+# 2023-10-01
+Coherence (2013)
+# 2023-10-02
+Hellboy (2004)
+Hellboy II: The Golden Army (2008)
+# 2023-10-07
+Hustle (2022) tt8009428
+# 2023-10-08
+Interstate 60 (2002)
+# 2023-10-09
+Mr. & Mrs. Smith (2005)
+Don't Look Up (2021)
+# 2023-10-10
+Whiplash (2014)
+# 2023-10-11
+The Pianist (2002)
+# 2023-10-16
+57 Seconds (2023)
+Sky High (2005) tt0405325
+# 2023-10-17
+The Professor and the Madman (2019)
+# 2023-10-19
+The Darkest Minds (2018)
+The Mill (2023) tt26569323
+# 2023-10-20
+Brewster's Millions (1985)
+# 2023-10-21
+Good Omens (2019) S1-2
+# 2023-10-23
+Blade Runner 2049 (2017)
+# 2023-10-24
+The Amazing Digital Circus (2023) S1E1
+Oldboy (2003) =0
+# 2023-10-25
+Mashle: Magic and Muscles (2023) S1
+# 2023-10-26
+Lamborghini: The Man Behind the Legend (2022)
+# 2023-11-05
+Five Nights at Freddy's (2023)
+# 2023-11-12
+Loki (2021) S2
+# 2023-11-13
+Ghost Town (2008)
+# 2023-11-14
+Heart and Souls (1993)
+# 2023-11-17
+Hotel Transylvania (2012)
+# 2023-11-19
+Hotel Transylvania 2 (2015)
+# 2023-11-20
+Hotel Transylvania 3: Summer Vacation (2018)
+Hotel Transylvania: Transformania (2022)
+# 2023-11-24
+Pantheon (2022) S1-2
+# 2023-12-01
+Invincible (2021) S2E1-4
+# 2023-12-04
+Rick and Morty (2013) S7
+# 2023-12-26
+Scavengers Reign (2023) S1
+# 2024-01-01
+Scott Pilgrim Takes Off (2023) S1
+# 2024-01-18
+Shameless (2011) S1-11
+# 2024-01-31
+Anyone But You (2023) tt26047818
+# 2024-02-03
+Cars (2006)
+# 2024-02-26
+How to Train Your Dragon (2010)
+How to Train Your Dragon 2 (2014)
+How to Train Your Dragon: The Hidden World (2019)
+# 2024-03-03
+The Founder (2016)
+# 2024-03-08
+Good Will Hunting (1997)
+# 2024-03-10
+Watchmen (2009)
+> The Ultimate Cut. || Максимальна версія.
+# 2024-03-11
+Stranger Than Fiction (2006)
+No Hard Feelings (2023) tt15671028
+# 2024-03-19
+The Hunger Games (2012)
+The Hunger Games: Catching Fire (2013)
+The Hunger Games: Mockingjay - Part 1 (2014)
+The Hunger Games: Mockingjay - Part 2 (2015)
+The Hunger Games: The Ballad of Songbirds & Snakes (2023)
+# 2024-03-21
+The Ballad of Buster Scruggs (2018)
+# 2024-03-30
+The Walk (2015)
+# 2024-04-01
+3 Body Problem (2024) S1
+Dune: Part Two (2024)
+# 2024-04-05
+American Psycho (2000)
+# 2024-04-07
+Perfume: The Story of a Murderer (2006)
+# 2024-04-11
+Cast Away (2000)
+# 2024-04-17
+Fallout (2024) S1
+# 2024-05-13
+Futurama (1999) S11
+# 2024-05-20
+Molly's Game (2017)
+# 2024-06-02
+Krapopolis (2023) S1
+Tomodachi Game (2022) tt15830678 S1
+# 2024-06-04
+WeCrashed (2022) tt12005128 S1
+# 2024-06-05
+Under the Silver Lake (2018)
+# 2024-06-07
+The 8 Show (2024) tt30423279 S1
+Exam (2009) tt1258197
+Circle (2015) tt3118452
+# 2024-06-08
+The Devil's Advocate (1997)
+# 2024-07-15
+Peaky Blinders (2013) S1-2
+Rick and Morty (2013) S1-7
+Miss Sloane (2016)
+Inside Out 2 (2024)
+# 2024-07-20
+Jujutsu Kaisen (2020) S1-2
+> Plus the manga, chapters 138–264. || Плюс манґа, розділи 138–264.
+Jujutsu Kaisen 0: The Movie (2021)
+# 2024-07-23
+Inside Man (2022) tt10948716 S1 ?
+# 2024-07-25
+The Boys (2019) S4
+# 2024-07-30
+Solar Opposites (2020) S1-4
+# 2024-08-05
+Demon Slayer: Kimetsu no Yaiba (2019) S2-5
+> Plus the manga, chapters 140–206. || Плюс манґа, розділи 140–206.
+# 2024-08-07
+Amélie (2001)
+# 2024-08-08
+Léon: The Professional (1994)
+# 2024-08-12
+Silicon Valley (2014) S1-6
+# 2024-08-20
+Star Trek: Lower Decks (2020) S1-4
+# 2024-08-27
+Love and Monsters (2020)
+# 2024-08-28
+Extinction (2018) tt3201640
+# 2024-09-01
+Peaky Blinders (2013) S3-6
+# 2024-10-14
+Back to the Future (1985)
+# 2024-10-15
+North Country (2005)
+Exploding Kittens (2024) S1
+# 2024-10-31
+Deadpool & Wolverine (2024)
+# 2024-11-26
+One Piece (1999) tt0388629 E1-728
+One Piece: The Movie (2000)
+One Piece: Clockwork Island Adventure (2001)
+One Piece: Chopper's Kingdom on the Island of Strange Animals (2002)
+One Piece: Dead End Adventure (2003)
+One Piece: The Cursed Holy Sword (2004)
+One Piece: Baron Omatsuri and the Secret Island (2005)
+One Piece Fan Letter (2024)
+One Piece (2023) tt11737520 S1
+# 2024-11-28
+Sweetpea (2024) tt11218290 S1
+# 2024-11-29
+Dan Da Dan (2024) S1
+The Time Machine (2002)
+American History X (1998)
+# 2024-11-30
+Villainess Level 99: I May Be the Hidden Boss But I'm Not the Demon Lord (2024) S1
+# 2024-12-03
+Fracture (2007)
+# 2024-12-04
+The Peripheral (2022) tt8291284 S1
+# 2024-12-06
+The Daily Life of the Immortal King (2020) S1-4
+# 2024-12-12
+Go! Go! Loser Ranger! (2024) tt28082379 S1
+Buffaloed (2019) tt8647310 ?
+# 2024-12-21
+Infinity Train (2019) S1-4
+# 2024-12-25
+Alice in Borderland (2020) S1-2
+# 2024-12-26
+G.I. Joe: The Rise of Cobra (2009)
+G.I. Joe: Retaliation (2013)
+# 2025-01-03
+Squid Game (2021) S2
+# 2025-01-07
+What If...? (2021) S2-3
+# 2025-01-08
+Zombie Land Saga (2018) S1-2
+# 2025-01-12
+Arcane (2021) S1-2
+# 2025-01-13
+Cunk on Earth (2022) S1
+Cunk on Life (2024)
+# 2025-01-15
+Squid Game: The Challenge (2023) S1
+# 2025-02-07
+Code Geass: Lelouch of the Rebellion (2006) S1-3
+Moana 2 (2024)
+# 2025-03-02
+House (2004) S1-8
+# 2025-03-06
+Common Side Effects (2025) S1
+# 2025-03-07
+Years and Years (2019) tt8694364 S1
+# 2025-03-08
+Blue Eye Samurai (2023) S1
+# 2025-03-22
+Frieren: Beyond Journey's End (2023) S1
+# 2025-03-24
+Solo Leveling (2024) S1-2
+> Plus the manga, volumes 1–3. || Плюс манґа, томи 1–3.
+# 2025-04-04
+Severance (2022) S1-2
+# 2025-04-12
+Your Lie in April (2014) S1
+# 2025-04-14
+One Hundred Years of Solitude (2024) S1
+# 2025-04-19
+The Day of the Jackal (1973)
+# 2025-04-22
+Black Mirror (2011) S7
+# 2025-04-28
+Heretic (2024)
+# 2025-05-17
+Love, Death & Robots (2019) S4
+# 2025-05-27
+Heroes (2006) S1-4
+Heroes Reborn (2015) S1
+# 2025-06-16
+You (2018) S1-5
+# 2025-06-26
+Hunter x Hunter (2011) E1-148
+> Plus the manga, 364 of 410 chapters. || Плюс манґа, 364 з 410 розділів.
+Hunter x Hunter: Phantom Rouge (2013)
+Hunter x Hunter: The Last Mission (2013)
+# 2025-07-06
+F1: The Movie (2025)
+# 2025-07-13
+Psycho-Pass (2012) S1-3
+# 2025-07-17
+Squid Game (2021) S3
+# 2025-07-23
+The Apothecary Diaries (2023) S1-2
+# 2025-08-17
+Breaking Bad (2008) S1-5
+Attack on Titan (2013) S1-4 ~
+The Flash (2014) S1-9 ~
+# 2025-08-29
+Vinland Saga (2019) S1-2
+# 2025-09-01
+Us (2019)
+# 2025-09-03
+Dr. Stone (2019) S1-4
+# 2025-09-05
+Rick and Morty (2013) S8
+# 2025-09-08
+Wednesday (2022) S2
+# 2025-09-09
+Murderbot (2025) S1
+Exit 8 (2025)
+Novocaine (2025)
+Locked (2025) tt26671996
+Mickey 17 (2025)
+# 2025-09-10
+Daredevil: Born Again (2025) S1
+Rick and Morty: The Anime (2024) S1
+# 2025-09-17
+Mushoku Tensei: Jobless Reincarnation (2021) S1-2
+# 2025-09-23
+Invincible (2021) S1-3
+# 2025-09-29
+Foundation (2021) S1-3
+# 2025-10-04
+White Collar (2009) S1-6
+5 Centimeters per Second (2007)
+# 2025-10-05
+The Girl Who Leapt Through Time (2006)
+A Silent Voice (2016) tt5323662
+Erased (2016) S1
+# 2025-10-06
+ReLIFE (2016) S1
+# 2025-10-07
+The Promised Neverland (2019) S1-2
+# 2025-10-13
+Steins;Gate (2011) S1
+Steins;Gate 0 (2018) S1
+Steins;Gate: The Movie - Load Region of Déjà Vu (2013)
+# 2025-10-19
+Akame ga Kill! (2014) S1
+# 2025-10-21
+The Future Diary (2011) S1
+# 2025-10-27
+Gurren Lagann (2007) S1
+# 2025-10-28
+The Fantastic Four: First Steps (2025)
+# 2025-11-13
+Fracture (2007)
+The 33 (2015)
+# 2025-11-14
+Dexter (2006) S1-8
+Dexter: Early Cuts (2009) S1-3
+Dexter: New Blood (2021) S1
+Dexter: Original Sin (2024) S1
+Dexter: Resurrection (2025) S1
+# 2025-12-03
+The Good Doctor (2017) S1-7
+# 2025-12-05
+The Amazing Digital Circus (2023) S1E1-7
+Pluribus (2025) S1
+The Island (2005)
+# 2025-12-07
+A Man on the Inside (2024) S1-2
+# 2025-12-09
+The Wonderful Story of Henry Sugar (2023)
+Ballad of a Small Player (2025)
+# 2025-12-10
+Billionaires' Bunker (2025) tt31173096 S1
+# 2025-12-20
+Dororo (2019) S1
+# 2025-12-21
+Now You See Me: Now You Don't (2025)
+# 2025-12-28
+Chilling Adventures of Sabrina (2018) S1-4
+# 2025-12-31
+Pain Hustlers (2023) tt15257160
+The Fall Guy (2024)
+# 2026-01-03
+Most Dangerous Game (2020) S1-2
+# 2026-01-05
+Hazbin Hotel (2019) tt7216636 S1-2
+# 2026-01-11
+Stranger Things (2016) S1-5
+# 2026-01-12
+Great Teacher Onizuka (1999) S1
+# 2026-01-13
+Dracula (2020) S1
+Chainsaw Man (2022) S1
+Enola Holmes (2020)
+Enola Holmes 2 (2022)
+# 2026-01-14
+Queenpins (2021)
+Catch Me If You Can (2002)
+# 2026-01-15
+Paradise (2023)
+# 2026-01-16
+Pulp Fiction (1994)
+# 2026-01-17
+The Beast in Me (2025) S1
+# 2026-01-19
+Dave Made a Maze (2017)
+Avalon (2001)
+# 2026-01-21
+Altered Carbon (2018) S1-2
+# 2026-01-25
+Travelers (2016) S1-3
+# 2026-01-26
+Beef (2023) S1
+Spiderhead (2022)
+# 2026-01-28
+Inglourious Basterds (2009)
+Cowboy Bebop (1998) S1
+# 2026-01-30
+The Bear (2022) S1-4
+# 2026-01-31
+Avicii - I'm Tim (2024)
+# 2026-02-05
+Sex Education (2019) S1-4
+# 2026-02-06
+Kaos (2024) S1
+U Are the Universe (2024)
+# 2026-02-11
+The Thursday Murder Club (2025)
+# 2026-02-20
+The Big Fake (2025) tt36741457
+# 2026-02-23
+The Social Dilemma (2020)
+# 2026-02-27
+Soul (2020)
+Cashback (2006)
+Eternity (2025) tt24950660
+# 2026-03-05
+Black Mirror (2011) S1-7
+A Knight of the Seven Kingdoms (2026) S1
+# 2026-03-06
+Hell's Paradise (2023) S1-2
+# 2026-03-10
+Jujutsu Kaisen (2020) S1-2,3E1-12
+# 2026-03-13
+After School Dice Club (2019) S1 ?
+# 2026-03-14
+Dark Matter (2024) S1
+# 2026-03-20
+The Amazing Digital Circus (2023) S1E1-9
+Inception (2010)
+# 2026-03-30
+Young Sherlock (2026) S1
+# 2026-03-31
+The Lord of the Rings: The Fellowship of the Ring (2001)
+The Lord of the Rings: The Two Towers (2002)
+The Lord of the Rings: The Return of the King (2003)
+The Hobbit: An Unexpected Journey (2012)
+The Hobbit: The Desolation of Smaug (2013)
+The Hobbit: The Battle of the Five Armies (2014)
+Tolkien (2019)
+The Lord of the Rings: The Rings of Power (2022) S1-2
+# 2026-04-01
+The Beauty (2026) tt33517752 S1
+# 2026-04-02
+Kevin Can F**k Himself (2021) S1-2
+# 2026-04-03
+Afraid (2024)
+# 2026-04-04
+Bad Seeds (2018)
+The Bad Seed (2018)
+The Bad Seed Returns (2022)
+Up in the Air (2009)
+# 2026-04-06
+The Proposal (2009)
+# 2026-04-07
+The Illusionist (2010)
+# 2026-04-08
+Renaissance (2006)
+Mars Express (2023)
+# 2026-04-11
+Finding Harry: The Craft Behind the Magic (2026)
+# 2026-04-27
+The Legend of Aang: The Last Airbender (2026)
+# 2026-05-02
+The Good Wife (2009) S1-7
+The Good Fight (2017) S1-6
+Elsbeth (2024) S1-3
+# 2026-05-12
+Project Hail Mary (2026)
+# 2026-05-25
+The Legend of Korra (2012) S1-4
+# 2026-05-27
+Gen V (2023) S1-2
+The Boys (2019) S5
+# 2026-05-28
+Invincible (2021) S4
+# 2026-05-29
+Jupiter's Legacy (2021) S1
+I Want to Eat Your Pancreas (2018)
+# 2026-06-02
+Spy x Family (2022) S1-3
+Uncle from Another World (2022) S1
+# 2026-06-03
+Spice and Wolf (2008) S1-2
+# 2026-06-22
+A Silent Voice (2016) tt5323662
+# 2026-06-27
+Mercy (2026) tt31050594
+# 2026-06-28
+The Kid Who Would Be King (2019)
+# 2026-06-30
+Obsession (2025) tt37287335
+# 2026-07-21
+The Odyssey (2026)
+# 2026-08-03
+A Series of Unfortunate Events (2017) S1-3
+# 2026-08-07
+Spider-Man: Brand New Day (2026)
+# 2026-08-09
+Promising Young Woman (2020)
+# 2026-08-17
+Bungo Stray Dogs (2016) S1-5
+# 2026-08-22
+Euphoria (2019) S1-3
+Django Unchained (2012)
+# 2026-08-24
+La La Land (2016)
+# 2026-08-25
+The Pianist (2002)
+# 2026-09-07
+The Departed (2006)
+No Country for Old Men (2007)
+# 2026-09-10
+Carry-On (2024)
+# 2026-09-14
+American Made (2017)
+# 2026-09-15
+Atlas (2024)
+# 2026-09-16
+The Spiderwick Chronicles (2008)
+# 2026-09-27
+Ozark (2017) S1-4
+# 2026-09-28
+The Platform 2 (2024)
+All You Need Is Kill (2025)
+# 2026-10-04
+Heart of the Beast (2026) tt7526136
+# 2026-10-08
+Gate (2015) S1-2
+# 2026-10-09
+Suzume (2022)
+# 2026-10-10
+Pantheon (2022) S1-2
+# 2026-10-12
+Akira (1988)
+Grave of the Fireflies (1988)
+# 2026-10-13
+Parasyte: The Maxim (2014) S1
+# 2026-10-14
+Vivy: Fluorite Eye's Song (2021) S1
+# 2026-10-16
+Made in Abyss (2017) S1-2
+Made in Abyss: Journey's Dawn (2019)
+Made in Abyss: Dawn of the Deep Soul (2020)
+# 2026-10-30
+Vinland Saga (2019) S1-2
+# 2026-11-05
+No Game, No Life (2014) S1
+# 2026-11-07
+Solo Leveling (2024) S1-2
+> Plus the fan-made season 3 and the manga to the end. || Плюс фанатський 3 сезон і манґа до кінця.
+# 2026-11-08
+Avatar: Seven Havens (2026) S1
+# 2026-11-12
+The Eminence in Shadow (2022) S1-2
+# 2026-11-13
+Heavenly Delusion (2023) S1
+# 2026-11-15
+Suppose a Kid from the Last Dungeon Boonies Moved to a Starter Town (2021) S1
+# 2026-11-16
+I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too (2023) S1
+Am I Actually the Strongest? (2023) S1
+# 2026-11-17
+Wise Man's Grandchild (2019) S1
+# 2026-11-20
+Skeleton Knight in Another World (2022) S1-2
+# 2026-11-21
+The Reincarnation of the Strongest Exorcist in Another World (2023) S1
+# 2026-11-29
+21 (2008)
+
+// Seen, but the exact date is unknown (from checklists posted in August 2026).
+// A title that also has a dated entry above is not counted again.
+# undated
+Iron Man (2008)
+The Incredible Hulk (2008)
+Iron Man 2 (2010)
+Thor (2011)
+Captain America: The First Avenger (2011)
+The Avengers (2012)
+Iron Man 3 (2013)
+Thor: The Dark World (2013)
+Captain America: The Winter Soldier (2014)
+Avengers: Age of Ultron (2015)
+Ant-Man (2015)
+Captain America: Civil War (2016)
+Thor: Ragnarok (2017)
+Moon Knight (2022) S1
+I Am Groot (2022) S1
+Secret Invasion (2023) S1
+The Marvels (2023)
+Echo (2024) S1
+Agatha All Along (2024) S1
+Captain America: Brave New World (2025)
+Thunderbolts* (2025)
+Ironheart (2025) S1
+Eyes of Wakanda (2025) S1
+Marvel Zombies (2025) S1
+Your Friendly Neighborhood Spider-Man (2025) S1
+Wonder Man (2026) S1
+Daredevil (2015) S1-3
+X-Men (2000)
+X2 (2003)
+X-Men: The Last Stand (2006)
+X-Men: First Class (2011)
+The Wolverine (2013)
+X-Men: Days of Future Past (2014)
+Deadpool (2016)
+X-Men: Apocalypse (2016)
+Logan (2017)
+Spider-Man (2002)
+Spider-Man 2 (2004)
+Spider-Man 3 (2007)
+The Amazing Spider-Man (2012)
+The Amazing Spider-Man 2 (2014)
+Venom: The Last Dance (2024)
+The Witcher: Sirens of the Deep (2025)
+The Witcher: Nightmare of the Wolf (2021)
+
+# planned
+The Hexer (2001)
+The Witcher (2019) S3-4
+The Witcher: Blood Origin (2022) S1
+The Rats: A Witcher Tale (2025)
+Agents of S.H.I.E.L.D. (2013) S1-7
+Agent Carter (2015) S1-2
+Jessica Jones (2015) S1-3
+Luke Cage (2016) S1-2
+Iron Fist (2017) S1-2
+The Defenders (2017) S1
+The Punisher (2017) S1-2
+Runaways (2017) S1-3
+Cloak & Dagger (2018) S1-2
+Inhumans (2017) S1
+The New Mutants (2020)
+X-Men '97 (2024) S1
+Spider-Man: Across the Spider-Verse (2023)
+Madame Web (2024)
+Kraven the Hunter (2024)

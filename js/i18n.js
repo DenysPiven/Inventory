@@ -1,0 +1,61 @@
+export const LOCALES = { uk: 'uk-UA', en: 'en-GB' };
+
+export const STRINGS = {
+  en: {
+    brand: 'Kinoteka',
+    tagline: (t, h) => `${t}, ${h} in front of a screen`,
+    library: 'Library', next: 'What’s next', stats: 'Stats',
+    search: 'Search by title', all: 'All', films: 'Films', series: 'Series', anime: 'Anime',
+    anyYear: 'All years', anyGenre: 'All genres', year: 'Year watched', genre: 'Genre', sort: 'Order',
+    sorts: { recent: 'Recently watched', rating: 'IMDb rating', times: 'Most rewatched', newest: 'Newest releases', oldest: 'Oldest releases', title: 'By title' },
+    nothing: 'Nothing found. Try another spelling or clear the filters.', clear: 'Clear filters',
+    undated: 'Date unknown', season: 'Season', seasons: 'Seasons', ep: 'ep.',
+    watched: 'Watched', onImdb: 'Open on IMDb', close: 'Close', unsure: 'The title in my notes was ambiguous, so this may be a different film.',
+    favourite: 'Favourite', myRating: 'My rating', recap: 'recap', upTo: (n) => `episodes 1–${n}`,
+    out: 'New seasons are out', outHint: 'Episodes released after the last one I watched.',
+    sequels: 'Films with a sequel I haven’t seen', after: 'After', soon: 'Coming soon', planned: 'On the watchlist', empty: 'All caught up.',
+    newEpisodes: (s, n) => `Season ${s}: ${n}`, premieres: (s, d) => `Season ${s}: ${d}`,
+    perYear: 'Watched per year', perYearHint: 'Choose a year to see its details.', perMonth: 'By month',
+    noMonths: 'For this year only the year itself was recorded, so there is no monthly breakdown.',
+    partMonths: 'Entries from before 9 December 2022 have no month and are not shown here.',
+    allTime: 'All time', hours: 'Hours', averageImdb: 'Average IMDb', rewatches: 'Rewatches', titles: 'Titles',
+    genres: 'Genres', most: 'Most rewatched', best: 'Highest on IMDb', longest: 'Longest series', decades: 'By release decade', busiest: 'Busiest day',
+    updated: 'Ratings and seasons updated', source: 'Source code', edit: 'Edit the list', table: 'Show as a table',
+    ratings: 'Ratings and posters: IMDb, Cinemeta. Titles: Wikidata.',
+    failed: 'The library did not load. Check the connection and reload the page.',
+    units: { title: { one: 'title', other: 'titles' }, hour: { one: 'hour', other: 'hours' }, episode: { one: 'new episode', other: 'new episodes' }, time: { one: 'time', other: 'times' } },
+  },
+  uk: {
+    brand: 'Кінотека',
+    tagline: (t, h) => `${t}, ${h} перед екраном`,
+    library: 'Бібліотека', next: 'Що далі', stats: 'Статистика',
+    search: 'Пошук за назвою', all: 'Усе', films: 'Фільми', series: 'Серіали', anime: 'Аніме',
+    anyYear: 'Усі роки', anyGenre: 'Усі жанри', year: 'Рік перегляду', genre: 'Жанр', sort: 'Порядок',
+    sorts: { recent: 'Нещодавно переглянуті', rating: 'Рейтинг IMDb', times: 'Найчастіше переглянуті', newest: 'Спершу новинки', oldest: 'Спершу старі', title: 'За назвою' },
+    nothing: 'Нічого не знайдено. Спробуй інше написання або скинь фільтри.', clear: 'Скинути фільтри',
+    undated: 'Дата невідома', season: 'Сезон', seasons: 'Сезони', ep: 'сер.',
+    watched: 'Переглянуто', onImdb: 'Відкрити на IMDb', close: 'Закрити', unsure: 'Назва в нотатках була неоднозначна, тож це може бути інший фільм.',
+    favourite: 'Улюблене', myRating: 'Моя оцінка', recap: 'переказ', upTo: (n) => `серії 1–${n}`,
+    out: 'Вийшли нові сезони', outHint: 'Серії, які вийшли після останньої переглянутої.',
+    sequels: 'Фільми з непереглянутим продовженням', after: 'Після', soon: 'Скоро вийде', planned: 'У планах', empty: 'Усе переглянуто.',
+    newEpisodes: (s, n) => `${s} сезон: ${n}`, premieres: (s, d) => `${s} сезон: ${d}`,
+    perYear: 'Переглянуто за роками', perYearHint: 'Вибери рік, щоб побачити деталі.', perMonth: 'За місяцями',
+    noMonths: 'За цей рік записано лише сам рік, тому розбивки за місяцями немає.',
+    partMonths: 'Записи до 9 грудня 2022 не мають місяця, тут їх не показано.',
+    allTime: 'За весь час', hours: 'Години', averageImdb: 'Середній IMDb', rewatches: 'Повторні перегляди', titles: 'Назви',
+    genres: 'Жанри', most: 'Найчастіше переглянуті', best: 'Найвищий рейтинг IMDb', longest: 'Найдовші серіали', decades: 'За десятиліттям виходу', busiest: 'Найнасиченіший день',
+    updated: 'Рейтинги й сезони оновлено', source: 'Код', edit: 'Редагувати список', table: 'Показати таблицею',
+    ratings: 'Рейтинги й постери: IMDb, Cinemeta. Назви: Wikidata.',
+    failed: 'Бібліотека не завантажилася. Перевір з’єднання та онови сторінку.',
+    units: { title: { one: 'назва', few: 'назви', many: 'назв', other: 'назви' }, hour: { one: 'година', few: 'години', many: 'годин', other: 'години' }, episode: { one: 'нова серія', few: 'нові серії', many: 'нових серій', other: 'нової серії' }, time: { one: 'раз', few: 'рази', many: 'разів', other: 'раза' } },
+  },
+};
+
+const GENRES_UK = {
+  Action: 'Бойовик', Adventure: 'Пригоди', Animation: 'Анімація', Biography: 'Біографія', Comedy: 'Комедія', Crime: 'Кримінал',
+  Documentary: 'Документальний', Drama: 'Драма', Family: 'Сімейний', Fantasy: 'Фентезі', History: 'Історія', Horror: 'Жахи', Music: 'Музика',
+  Musical: 'Мюзикл', Mystery: 'Детектив', Romance: 'Мелодрама', 'Sci-Fi': 'Фантастика', Short: 'Короткометражка', Sport: 'Спорт',
+  Thriller: 'Трилер', War: 'Воєнний', Western: 'Вестерн', 'Game-Show': 'Телегра', 'Reality-TV': 'Реаліті', 'Talk-Show': 'Ток-шоу', News: 'Новини',
+};
+
+export const genreName = (g, lang) => (lang === 'uk' ? GENRES_UK[g] ?? g : g);

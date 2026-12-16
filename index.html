@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kinoteka</title>
+  <meta name="description" content="Every film, series and anime I have watched, with dates, ratings and IMDb links.">
+  <meta name="theme-color" content="#4a0b17">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="curtain" aria-hidden="true"></div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="uk">УКР</button>
+      <button type="button" data-lang="en">ENG</button>
+    </div>
+    <h1 id="brand"></h1>
+    <p id="tagline"></p>
+    <div class="reel" id="reel"></div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer id="footer"></footer>
+
+  <dialog id="card"></dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
