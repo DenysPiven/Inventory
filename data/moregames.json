@@ -33,4 +33,4 @@
 {"id":"ps5-the-witness","platform":"ps5","name":"The Witness","hours":0,"done":0,"of":14,"last":"2022","year":2016,"steam":"210970","cover":"library_600x900.jpg?t=1720810823","liked":85},
 {"id":"ps5-hollow-knight","platform":"ps5","name":"Hollow Knight","hours":0,"done":0,"of":35,"last":"2022","year":2017,"steam":"367520","cover":"1eebc7e077ee345f126df35cd99c124273c4e4e3/library_capsule.jpg?t=1776125684","liked":96},
 {"id":"ps5-horizon-zero-dawn","platform":"ps5","name":"Horizon Zero Dawn","hours":61,"year":2017,"steam":"1151640","cover":"library_600x900.jpg?t=1776465788","liked":87},
-{"id":"bnet-hearthstone","platform":"bnet","name":"Hearthstone","hours":3439,"year":2014,"image":"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/73/b6/4a73b6b4-59f1-0e36-a577-396a9cab3332/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg"}]}
+{"id":"bnet-hearthstone","platform":"bnet","name":"Hearthstone","hours":3439,"last":"2026-05-18","year":2014,"image":"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/73/b6/4a73b6b4-59f1-0e36-a577-396a9cab3332/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg"}]}
