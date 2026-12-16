@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 40
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.pages.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,4 +63,12 @@ jobs:
         with:
           path: _site
       - id: pages
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # The uploaded artifact is sometimes not visible yet, so try once more.
+      - name: Wait before the second attempt
+        if: steps.pages.outcome == 'failure'
+        run: sleep 60
+      - id: retry
+        if: steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@v4

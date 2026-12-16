@@ -51,9 +51,10 @@ async function create(item, post) {
   const hit = await findBook(item);
   const book = { id: hit?.id ?? `post-${post.id}-${added}`, uk: item.title, en: item.title, by: item.by, byUk: item.by, year: item.year };
   if (hit) {
-    const own = await fetchBook(hit.id);
-    const main = own.main && String(own.main) !== hit.id ? await fetchBook(own.main) : own;
-    Object.assign(book, { en: main.title.replace(/\s*\([^)]*#[^)]*\)$/, ''), by: main.author ?? item.by, byUk: item.by ?? own.author, year: item.year ?? own.year, kind: own.kind });
+    // Without the book page the search result is enough; the rest is filled in on a later run.
+    const own = await fetchBook(hit.id).catch(() => hit);
+    const main = own.main && String(own.main) !== hit.id ? await fetchBook(own.main).catch(() => own) : own;
+    Object.assign(book, { en: main.title.replace(/\s*\([^)]*#[^)]*\)$/, ''), by: main.author ?? item.by, byUk: item.by ?? own.author, year: item.year ?? own.year, kind: own.kind, pages: own.pages, rating: own.rating, cover: own.cover });
     if (!hasCyrillic(item.title)) book.uk = hasCyrillic(own.title) ? own.title : item.title;
     if (!hit.sure) {
       book.unsure = true;
@@ -117,6 +118,7 @@ try {
 
 // "fixed" lists the fields set by hand.
 let failed = 0;
+let inRow = 0;
 for (const book of books) {
   if (!/^\d+$/.test(book.id)) continue;
   try {
@@ -125,12 +127,14 @@ for (const book of books) {
       if (book.fixed?.includes(key) || (key === 'year' && book.year) || (key === 'kind' && book.kind)) continue;
       if (info[key] !== undefined) book[key] = info[key];
     }
+    inRow = 0;
   } catch (err) {
     failed++;
+    inRow++;
     console.log(`::warning::${err.message}`);
-    if (failed === 5) break; // Goodreads is down, the saved data stays
+    if (inRow === 3) break; // Goodreads is down, the saved data stays
   }
-  await new Promise((done) => setTimeout(done, 300));
+  await new Promise((done) => setTimeout(done, 1500));
 }
 
 if (!failed) state.updated = today;

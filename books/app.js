@@ -6,7 +6,7 @@ const STRINGS = {
     plan: 'Ще прочитаю', many: 'Інші автори', read: 'Прочитано', again: 'Перечитано', books: 'Книжки', comics: 'Комікси', close: 'Закрити', link: 'Відкрити на Goodreads', unsure: 'Назва була неоднозначна, тож це може бути інша книжка.',
     favourite: 'Улюблене', myRating: 'Моя оцінка', published: 'перше видання', bc: 'до н. е.', figures: 'У цифрах', stack: (m) => `Якщо скласти все в одну стопку, вийде приблизно ${m} м.`,
     authors: 'Автори за сторінками', longest: 'Найтовщі', best: 'Найвищий рейтинг Goodreads', oldest: 'Найдавніші', average: 'Середній Goodreads', people: 'Автори',
-    hint: 'Товщина корінця відповідає кількості сторінок. Торкнися книжки, щоб відкрити її.', updated: 'Рейтинги оновлено', data: 'Обкладинки, сторінки й рейтинги: Goodreads.', source: 'Код', failed: 'Полиця не завантажилася. Онови сторінку.',
+    hint: 'Товщина корінця відповідає кількості сторінок. Торкнися книжки, щоб відкрити її.', updated: 'Рейтинги оновлено', data: 'Обкладинки, сторінки й рейтинги: Goodreads.', failed: 'Полиця не завантажилася. Онови сторінку.',
     book: { one: 'книжка', few: 'книжки', many: 'книжок', other: 'книжки' }, comic: { one: 'комікс', few: 'комікси', many: 'коміксів', other: 'коміксу' }, page: { one: 'сторінка', few: 'сторінки', many: 'сторінок', other: 'сторінки' },
   },
   en: {
@@ -14,7 +14,7 @@ const STRINGS = {
     plan: 'Still to read', many: 'Other authors', read: 'Read', again: 'Read again', books: 'Books', comics: 'Comics', close: 'Close', link: 'Open on Goodreads', unsure: 'The title was ambiguous, so this may be a different book.',
     favourite: 'Favourite', myRating: 'My rating', published: 'first published', bc: 'BC', figures: 'In numbers', stack: (m) => `Stacked up, they would stand about ${m} m tall.`,
     authors: 'Authors by pages', longest: 'Thickest', best: 'Highest on Goodreads', oldest: 'Oldest', average: 'Average Goodreads', people: 'Authors',
-    hint: 'The thickness of a spine follows the number of pages. Tap a book to open it.', updated: 'Ratings updated', data: 'Covers, pages and ratings: Goodreads.', source: 'Source code', failed: 'The shelf did not load. Reload the page.',
+    hint: 'The thickness of a spine follows the number of pages. Tap a book to open it.', updated: 'Ratings updated', data: 'Covers, pages and ratings: Goodreads.', failed: 'The shelf did not load. Reload the page.',
     book: { one: 'book', other: 'books' }, comic: { one: 'comic', other: 'comics' }, page: { one: 'page', other: 'pages' },
   },
 };
@@ -135,7 +135,7 @@ function render() {
     <p class="hint">${s.hint}</p><p class="empty" id="none" hidden>${s.none}</p>
     <div id="shelves">${shelves()}</div>${figures()}`;
   search();
-  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p><p><a href="https://github.com/DenysPiven/Kinoteka">${s.source}</a></p>`;
+  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p>`;
 }
 
 document.addEventListener('click', (e) => {

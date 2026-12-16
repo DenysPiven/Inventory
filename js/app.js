@@ -1,9 +1,8 @@
 import { STRINGS, genreName } from './i18n.js';
 import { $, LOCALES, esc, fold, renderSections, savedLang, saveLang } from './common.js';
 
-const REPO = 'https://github.com/DenysPiven/Kinoteka';
 
-const FILTERS = { q: '', type: 'all', year: '', genre: '', sort: 'recent' };
+const FILTERS = { q: '', type: 'all', year: '', genre: '', sort: 'recent', months: false };
 const state = { lang: savedLang(), tab: 'library', statsYear: '', ...FILTERS };
 let data;
 let byId;
@@ -29,6 +28,7 @@ function date(d, short) {
   if (d.length === 4) return d;
   return noSuffix(new Intl.DateTimeFormat(LOCALES[state.lang], { day: 'numeric', month: short ? 'short' : 'long', year: short ? undefined : 'numeric' }).format(parseDay(d)));
 }
+const dayYear = (d) => noSuffix(new Intl.DateTimeFormat(LOCALES[state.lang], { day: 'numeric', month: 'short', year: 'numeric' }).format(parseDay(d)));
 const noSuffix = (s) => s.replace(/ р\.$/, '');
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
 const month = (d) => (d.length === 4 ? d : capital(noSuffix(new Intl.DateTimeFormat(LOCALES[state.lang], { month: 'long', year: 'numeric' }).format(parseDay(d)))));
@@ -123,8 +123,7 @@ function renderShell() {
   $('#reel').innerHTML = recent.map((x) => `<a href="#${x.id}" aria-label="${esc(title(x))}"><img src="${esc(poster(x, 400) ?? '')}" alt="" width="200" height="300"></a>`).join('');
   $('#tabs').innerHTML = ['library', 'top', 'next', 'stats']
     .map((id) => `<a href="#${id}"${state.tab === id ? ' aria-current="page"' : ''}>${s[id]}</a>`).join('');
-  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.ratings}</p>
-    <p><a href="${REPO}">${s.source}</a><a href="${REPO}/edit/main/data/log.txt">${s.edit}</a></p>`;
+  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.ratings}</p>`;
 }
 
 function select(name, label, options) {
@@ -159,11 +158,11 @@ function renderResults() {
   const badge = (x) => (x.favourite ? '<i class="fav" aria-hidden="true">♥</i>' : '') + (x.times > 1 ? `<i class="times">×${x.times}</i>` : '');
   const make = (x) => {
     const when = latest(x, state.year).date;
-    const left = state.sort === 'newest' || state.sort === 'oldest' ? x.year : when.length === 10 ? (state.sort === 'recent' ? date(when, true) : when.slice(0, 4)) : when === 'undated' ? x.year : when;
+    const left = state.sort === 'newest' || state.sort === 'oldest' ? x.year : when.length === 10 ? (state.sort !== 'recent' ? when.slice(0, 4) : state.months ? date(when, true) : dayYear(when)) : when === 'undated' ? x.year : when;
     return tile(x, `<span>${left}</span>${star(x.rating)}<span class="size">${size(x)}</span>`, badge(x));
   };
-  let html = `<p class="total">${countTitles(list)}</p>`;
-  if (state.sort === 'recent') {
+  let html = `<div class="total"><span>${countTitles(list)}</span>${state.sort === 'recent' ? `<button type="button" class="check" data-months aria-pressed="${state.months}">${s.byMonth}</button>` : ''}</div>`;
+  if (state.sort === 'recent' && state.months) {
     const groups = new Map();
     for (const x of list) {
       const d = latest(x, state.year).date;
@@ -396,6 +395,9 @@ document.addEventListener('click', (e) => {
   } else if (b.dataset.type) {
     state.type = b.dataset.type;
     for (const el of document.querySelectorAll('[data-type]')) el.setAttribute('aria-pressed', el === b);
+    renderResults();
+  } else if ('months' in b.dataset) {
+    state.months = !state.months;
     renderResults();
   } else if ('clear' in b.dataset) {
     Object.assign(state, FILTERS);

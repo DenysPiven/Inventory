@@ -10,7 +10,7 @@ const STRINGS = {
     min: 'хв', people: 'гравців', bestFor: 'найкраще', weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', genre: 'Жанр', added: 'У списку з', bc: 'до н. е.',
     isOwn: 'Є вдома', isPlayed: 'вже грав', notPlayed: 'ще не грав', wished: (n) => `хочу, ${n} з 10`, close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру',
     hundred: 'Зіграно з топ-100 BGG', average: 'Середній рейтинг BGG', byType: 'За типом', heavy: 'Найскладніші, у які грав', best: 'Найвищий рейтинг BGG', old: 'Найдавніші',
-    updated: 'Оновлено', data: 'Рейтинги, коробки й правила: BoardGameGeek.', source: 'Код', failed: 'Список не завантажився. Онови сторінку.', homeBadge: 'удома',
+    updated: 'Оновлено', data: 'Рейтинги, коробки й правила: BoardGameGeek.', failed: 'Список не завантажився. Онови сторінку.', homeBadge: 'удома',
     game: { one: 'гра', few: 'гри', many: 'ігор', other: 'гри' },
   },
   en: {
@@ -22,7 +22,7 @@ const STRINGS = {
     min: 'min', people: 'players', bestFor: 'best with', weight: 'Complexity', of5: 'of 5', rank: 'BGG rank', year: 'Year', genre: 'Genre', added: 'On the list since', bc: 'BC',
     isOwn: 'At home', isPlayed: 'played', notPlayed: 'not played yet', wished: (n) => `wanted, ${n} of 10`, close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game',
     hundred: 'Played from the BGG top 100', average: 'Average BGG rating', byType: 'By type', heavy: 'Most complex I have played', best: 'Highest on BGG', old: 'Oldest',
-    updated: 'Updated', data: 'Ratings, boxes and rules: BoardGameGeek.', source: 'Source code', failed: 'The list did not load. Reload the page.', homeBadge: 'at home',
+    updated: 'Updated', data: 'Ratings, boxes and rules: BoardGameGeek.', failed: 'The list did not load. Reload the page.', homeBadge: 'at home',
     game: { one: 'game', other: 'games' },
   },
 };
@@ -125,7 +125,7 @@ function render() {
     <section class="best"><h2>${s.top}</h2><div class="podium">${data.top.map((id, i) => tile(data.games.find((g) => g.id === id), `<i class="rank">${i + 1}</i>`)).join('')}</div></section>
     ${figures()}`;
   results();
-  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p><p><a href="https://github.com/DenysPiven/Kinoteka">${s.source}</a><a href="https://t.me/${data.channel}">Telegram</a></p>`;
+  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p>`;
 }
 
 document.addEventListener('click', (e) => {
