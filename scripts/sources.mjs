@@ -29,7 +29,7 @@ const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().rep
 const SERIES = ['tvSeries', 'tvMiniSeries'];
 const FILMS = ['movie', 'tvMovie', 'video', 'tvSpecial', 'short', 'tvShort'];
 
-const suggest = async (q) =>
+export const suggest = async (q) =>
   ((await getJson(`https://v3.sg.media-imdb.com/suggestion/x/${encodeURIComponent(q)}.json`))?.d ?? []).filter((x) => x.id.startsWith('tt'));
 
 function score(hit, entry) {
@@ -88,6 +88,22 @@ async function sparql(query) {
   const headers = { Accept: 'application/json', 'User-Agent': 'watch-library-build/1.0' };
   const data = await getJson('https://query.wikidata.org/sparql', { method: 'POST', body, headers });
   return data.results.bindings.map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])));
+}
+
+// IMDb ids of Wikidata items whose Ukrainian or Russian name passes the check.
+export async function wikidataIds(name, matches) {
+  const api = 'https://www.wikidata.org/w/api.php?format=json&';
+  const headers = { 'User-Agent': 'watch-library-build/1.0' };
+  const items = new Set();
+  for (const language of ['uk', 'ru']) {
+    const params = new URLSearchParams({ action: 'wbsearchentities', search: name, language, uselang: language, type: 'item', limit: '20' });
+    for (const x of (await getJson(api + params, { headers })).search ?? []) if (matches(x.match.text)) items.add(x.id);
+  }
+  if (!items.size) return [];
+  const params = new URLSearchParams({ action: 'wbgetentities', ids: [...items].slice(0, 50).join('|'), props: 'claims' });
+  const { entities } = await getJson(api + params, { headers });
+  const ids = Object.values(entities).flatMap((e) => (e.claims?.P345 ?? []).map((c) => c.mainsnak.datavalue?.value));
+  return [...new Set(ids)].filter((id) => /^tt\d+$/.test(id));
 }
 
 // Returns { ukTitles: { imdbId: title }, next: { imdbId: [imdbId, ...] } }

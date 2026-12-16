@@ -86,6 +86,20 @@ function build(t) {
   let seen = t.log.filter((e) => !isPlan(e));
   if (seen.some((e) => e.date !== 'undated')) seen = seen.filter((e) => e.date !== 'undated');
 
+  // Every episode counts towards the watching time only once, at its first viewing.
+  const counted = {};
+  const byDate = (d) => (d === 'undated' ? '' : d);
+  const fresh = new Map([...seen].sort((a, b) => byDate(a.date).localeCompare(byDate(b.date)) || a.order - b.order).map((e, i) => {
+    if (!e.series) return [e, i === 0 ? 1 : 0];
+    if (e.recap) return [e, 0];
+    let added = 0;
+    for (const [n, c] of Object.entries(covered(e, seasons))) {
+      added += Math.max(0, c - (counted[n] ?? 0));
+      counted[n] = Math.max(counted[n] ?? 0, c);
+    }
+    return [e, added];
+  }));
+
   const views = seen.map((e) => {
     const v = { date: e.date, order: e.order };
     if (e.recap) v.recap = true;
@@ -98,6 +112,7 @@ function build(t) {
       if (cut.length) v.cut = Object.fromEntries(cut);
       if (e.absolute) v.upTo = e.absolute;
     }
+    v.first = fresh.get(e);
     if (e.note) v.note = e.note;
     return v;
   });
@@ -124,23 +139,27 @@ function build(t) {
     times,
     views,
   };
+  if (t.series) {
+    const aired = Object.values(seasons).map((s) => s.dates.filter((d) => d && d <= today).length).filter(Boolean);
+    if (aired.length) out.total = { seasons: aired.length, episodes: aired.reduce((a, b) => a + b, 0) };
+  }
   if (t.log.some(isPlan)) out.planned = t.log.filter(isPlan).flatMap((e) => e.seasons ?? []);
 
   if (t.series && views.length) {
     const best = {};
     for (const e of seen) for (const [n, c] of Object.entries(covered(e, seasons))) best[n] = Math.max(best[n] ?? 0, c);
     const last = Math.max(0, ...Object.keys(best).map(Number));
-    const fresh = [];
+    const news = [];
     for (const [n, s] of Object.entries(seasons)) {
       if (Number(n) < last || (o.ignoreSeasons ?? []).includes(Number(n))) continue;
       const aired = s.dates.filter((d) => d && d <= today).length;
       const left = aired - (best[n] ?? 0);
       const upcoming = s.dates.filter((d) => d > today).sort()[0];
       if (left > 0 && !(Number(n) === last && seen.some((e) => e.seasons?.includes(last)))) {
-        fresh.push({ season: Number(n), left, total: s.episodes, date: s.dates.filter((d) => d && d <= today).sort().at(-1) });
-      } else if (upcoming) fresh.push({ season: Number(n), soon: upcoming });
+        news.push({ season: Number(n), left, total: s.episodes, date: s.dates.filter((d) => d && d <= today).sort().at(-1) });
+      } else if (upcoming) news.push({ season: Number(n), soon: upcoming });
     }
-    if (fresh.length) out.fresh = fresh;
+    if (news.length) out.fresh = news;
     if (m.status === 'Ended') out.ended = true;
   }
   return out;

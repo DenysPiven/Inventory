@@ -14,7 +14,7 @@ function initialLang() {
     const saved = localStorage.getItem('lang');
     if (STRINGS[saved]) return saved;
   } catch { /* storage can be unavailable */ }
-  return /^(uk|ru)/.test(navigator.language) ? 'uk' : 'en';
+  return 'uk';
 }
 
 /* Formatting */
@@ -24,6 +24,11 @@ const num = (n) => new Intl.NumberFormat(LOCALES[state.lang]).format(n);
 const count = (n, unit) => {
   const forms = t().units[unit];
   return `${num(n)} ${forms[new Intl.PluralRules(LOCALES[state.lang]).select(n)] ?? forms.other}`;
+};
+const countTitles = (list) => {
+  const series = list.filter((x) => x.series).length;
+  const films = list.length - series;
+  return [films && count(films, 'film'), series && count(series, 'series')].filter(Boolean).join(', ');
 };
 const title = (x) => (state.lang === 'uk' && x.uk) || x.en;
 const otherTitle = (x) => (state.lang === 'uk' ? x.en : x.uk);
@@ -37,6 +42,15 @@ const noSuffix = (s) => s.replace(/ р\.$/, '');
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
 const month = (d) => (d.length === 4 ? d : capital(noSuffix(new Intl.DateTimeFormat(LOCALES[state.lang], { month: 'long', year: 'numeric' }).format(parseDay(d)))));
 const poster = (x, width) => x.poster?.replace(/\._V1_.*$/, `._V1_QL75_UX${width}_.jpg`);
+
+// Full length: "2 год 28 хв" for a film, "132 год" for a series.
+function length(x) {
+  const total = runtime(x) * (x.series ? x.total?.episodes ?? 0 : 1);
+  if (!total || (!x.series && !x.runtime)) return '';
+  const [h, m] = (x.series && total >= 60) ? [Math.round(total / 60), 0] : [Math.floor(total / 60), total % 60];
+  return [h && `${num(h)} ${t().h}`, m && `${m} ${t().min}`].filter(Boolean).join(' ');
+}
+const size = (x) => [x.series ? x.total && count(x.total.seasons, 'season') : '', length(x)].filter(Boolean).join(', ');
 
 function ranges(list) {
   const out = [];
@@ -63,7 +77,8 @@ function seasonText(v) {
 const seen = () => data.titles.filter((x) => x.views.length);
 const latest = (x, year) => x.views.filter((v) => !year || v.date.startsWith(year)).at(-1);
 const sortKey = (v) => (v.date === 'undated' ? '' : v.date);
-const minutes = (x, v) => (v.recap ? 0 : (x.runtime ?? (x.series ? 24 : 100)) * (x.series ? v.episodes ?? 0 : 1));
+const runtime = (x) => x.runtime ?? (x.series ? 24 : 100);
+const minutes = (x, v) => runtime(x) * (v.first ?? 0);
 const hoursOf = (pairs) => Math.round(pairs.reduce((sum, [x, v]) => sum + minutes(x, v), 0) / 60);
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const isType = (x, type) => type === 'all' || (type === 'anime' ? x.anime : type === 'series' ? x.series : !x.series);
@@ -113,11 +128,11 @@ function renderShell() {
   document.title = s.brand;
   $('#brand').textContent = s.brand;
   const pairs = seen().flatMap((x) => x.views.map((v) => [x, v]));
-  $('#tagline').textContent = s.tagline(count(seen().length, 'title'), count(hoursOf(pairs), 'hour'));
+  $('#tagline').textContent = `${countTitles(seen())}, ${count(hoursOf(pairs), 'hour')}`;
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang);
   const recent = seen().sort((a, b) => sortKey(latest(b)).localeCompare(sortKey(latest(a))) || latest(b).order - latest(a).order).slice(0, 14);
   $('#reel').innerHTML = recent.map((x) => `<a href="#${x.id}" aria-label="${esc(title(x))}"><img src="${esc(poster(x, 400) ?? '')}" alt="" width="200" height="300"></a>`).join('');
-  $('#tabs').innerHTML = ['library', 'next', 'stats']
+  $('#tabs').innerHTML = ['library', 'top', 'next', 'stats']
     .map((id) => `<a href="#${id}"${state.tab === id ? ' aria-current="page"' : ''}>${s[id]}</a>`).join('');
   $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.ratings}</p>
     <p><a href="${REPO}">${s.source}</a><a href="${REPO}/edit/main/data/log.txt">${s.edit}</a></p>`;
@@ -156,9 +171,9 @@ function renderResults() {
   const make = (x) => {
     const when = latest(x, state.year).date;
     const left = state.sort === 'newest' || state.sort === 'oldest' ? x.year : when.length === 10 ? (state.sort === 'recent' ? date(when, true) : when.slice(0, 4)) : when === 'undated' ? x.year : when;
-    return tile(x, `<span>${left}</span>${star(x.rating)}`, badge(x));
+    return tile(x, `<span>${left}</span>${star(x.rating)}<span class="size">${size(x)}</span>`, badge(x));
   };
-  let html = `<p class="total">${count(list.length, 'title')}</p>`;
+  let html = `<p class="total">${countTitles(list)}</p>`;
   if (state.sort === 'recent') {
     const groups = new Map();
     for (const x of list) {
@@ -170,6 +185,25 @@ function renderResults() {
     for (const [key, items] of groups) html += `<section><h2 class="when">${key} <small>${items.length}</small></h2>${grid(items.map(make))}</section>`;
   } else html += grid(list.map(make));
   $('#results').innerHTML = html;
+}
+
+// A personal score: marks and rewatches weigh most, the IMDb rating only settles the rest.
+function favourites() {
+  return seen().filter((x) => x.myRating === undefined || x.myRating >= 6).map((x) => {
+    const seasons = new Set(x.views.flatMap((v) => v.seasons ?? []));
+    const finished = x.series && x.total?.seasons > 2 && seasons.size >= x.total.seasons && !x.fresh?.some((f) => f.left);
+    const score = (x.favourite ? 4 : 0) + Math.min(x.times - 1, 3) * 2.5 + (finished ? 1.5 : 0) + ((x.rating ?? 6) - 7);
+    return { x, score, finished };
+  }).sort((a, b) => b.score - a.score || (b.x.rating ?? 0) - (a.x.rating ?? 0)).slice(0, 100);
+}
+
+function renderTop() {
+  const s = t();
+  $('#main').innerHTML = `<section class="block"><h2>${s.top}</h2><p class="hint">${s.topHint}</p>
+    <div class="grid ranked">${favourites().map(({ x, finished }, i) => {
+      const why = [x.favourite && `♥ ${s.marked}`, x.times > 1 && count(x.times, 'time'), finished && s.finished(count(x.total.seasons, 'season'))].filter(Boolean);
+      return tile(x, `<span>${why.join(', ') || x.year}</span>${star(x.rating)}`, `<i class="rank">${i + 1}</i>`);
+    }).join('')}</div></section>`;
 }
 
 function renderNext() {
@@ -209,19 +243,15 @@ function bars(rows, { selectable } = {}) {
   const max = Math.max(1, ...rows.map((r) => r.films + r.series));
   return `<div class="bars" style="--n:${rows.length}">${rows.map((r) => {
     const total = r.films + r.series;
-    const tip = `${r.full ?? r.label}: ${t().films} ${r.films}, ${t().series} ${r.series}`;
-    const inner = `<b>${total || ''}</b><span class="stack" style="height:calc((100% - 54px) * ${total / max})">${r.series ? `<i class="s" style="flex:${r.series}"></i>` : ''}${r.films ? `<i class="f" style="flex:${r.films}"></i>` : ''}</span><em>${r.label}</em>`;
+    const tip = `${r.full ?? r.label}: ${count(total, 'hour')}. ${t().films}: ${num(r.films)}, ${t().series}: ${num(r.series)}`;
+    const inner = `<b>${total ? num(total) : ''}</b><span class="stack" style="height:calc((100% - 54px) * ${total / max})">${r.series ? `<i class="s" style="flex:${r.series}"></i>` : ''}${r.films ? `<i class="f" style="flex:${r.films}"></i>` : ''}</span><em>${r.label}</em>`;
     return selectable
       ? `<button type="button" class="bar" data-stats-year="${r.key}" aria-pressed="${state.statsYear === r.key}" title="${tip}" aria-label="${tip}">${inner}</button>`
       : `<div class="bar" title="${tip}">${inner}</div>`;
   }).join('')}</div>`;
 }
 const legend = () => `<p class="legend"><span><i class="f"></i>${t().films}</span><span><i class="s"></i>${t().series}</span></p>`;
-const split = (pairs) => {
-  const unique = new Set(pairs.map(([x]) => x));
-  const series = [...unique].filter((x) => x.series).length;
-  return { films: unique.size - series, series };
-};
+const split = (pairs) => ({ films: hoursOf(pairs.filter(([x]) => !x.series)), series: hoursOf(pairs.filter(([x]) => x.series)) });
 const rows = (items) => {
   const max = Math.max(1, ...items.map((i) => i[1]));
   return `<ol class="rows">${items.map(([name, n, href, text]) =>
@@ -240,8 +270,6 @@ function renderStats() {
     for (const x of unique) for (const k of [pick(x)].flat()) m.set(k, (m.get(k) ?? 0) + 1);
     return [...m];
   };
-  const days = new Map();
-  for (const [, v] of pairs) if (v.date.length === 10) days.set(v.date, (days.get(v.date) ?? 0) + 1);
   const firstView = (x, v) => x.views[0] === v;
   const repeats = pairs.filter(([x, v]) => (x.series ? v.seasons?.some((n) => x.views.some((o) => o.order < v.order && o.seasons?.includes(n))) : !firstView(x, v))).length;
   const average = rated.length ? rated.reduce((a, x) => a + x.rating, 0) / rated.length : 0;
@@ -260,28 +288,33 @@ function renderStats() {
       };
     });
     months = `<section class="block"><h2>${s.perMonth}</h2>${dated.length
-      ? `${year === '2022' ? `<p class="hint">${s.partMonths}</p>` : ''}${bars(monthRows)}${legend()}`
+      ? `<p class="hint">${s.monthHint}${year === '2022' ? ` ${s.partMonths}` : ''}</p>${bars(monthRows)}${legend()}`
       : `<p class="hint">${s.noMonths}</p>`}</section>`;
   }
-  const facts = [
-    [num(unique.length), s.titles], [num(hoursOf(pairs)), s.hours], [num(repeats), s.rewatches],
-    [one(average), s.averageImdb],
-  ];
-  const busiest = [...days].sort((a, b) => b[1] - a[1])[0];
-  if (year && busiest?.[1] > 1) facts.push([date(busiest[0], true), `${s.busiest} (${busiest[1]})`]);
+  const time = split(pairs);
+  const hours = time.films + time.series;
+  const films = unique.filter((x) => !x.series).length;
+  const facts = [[num(films), s.films], [num(unique.length - films), s.series], [one(average), s.averageImdb], [num(repeats), s.rewatches]];
 
-  const series = unique.filter((x) => x.series).map((x) => [x, hoursOf(pairs.filter(([y]) => y === x))]).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const series = unique.filter((x) => x.series).map((x) => [x, hoursOf(pairs.filter(([y]) => y === x))]).sort((a, b) => b[1] - a[1]).filter(([, h]) => h).slice(0, 8);
   const repeated = unique.map((x) => [x, year ? pairs.filter(([y]) => y === x).length : x.times]).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const best = [...rated].sort((a, b) => b.rating - a.rating).slice(0, 8);
   const decades = tally((x) => Math.floor(x.year / 10) * 10).sort((a, b) => b[0] - a[0]);
   const list = (head, items) => (items.length ? `<section><h2>${head}</h2>${rows(items)}</section>` : '');
 
+  const share = hours ? (time.films / hours) * 100 : 0;
   $('#main').innerHTML = `
-    <section class="block"><h2>${s.perYear}</h2><p class="hint">${s.perYearHint}</p>${bars(yearRows, { selectable: true })}${legend()}
-      <details><summary>${s.table}</summary><table><tr><th>${s.year}</th><th>${s.films}</th><th>${s.series}</th></tr>${yearRows.map((r) => `<tr><td>${r.label}</td><td>${r.films}</td><td>${r.series}</td></tr>`).join('')}</table></details>
+    <section class="sum">
+      <div class="scope"><h2>${year || s.allTime}</h2>${year ? `<button type="button" class="button" data-stats-year="">${s.allTime}</button>` : ''}</div>
+      <p class="huge">${count(hours, 'hour')}</p>
+      <p class="hint">${s.around(count(Math.max(1, Math.round(hours / 24)), 'day'))}</p>
+      <div class="share" aria-hidden="true"><i class="f" style="flex:${share}"></i><i class="s" style="flex:${100 - share}"></i></div>
+      <p class="legend wide"><span><i class="f"></i><b>${num(time.films)} ${s.h}</b> ${s.filmTime}</span><span><i class="s"></i><b>${num(time.series)} ${s.h}</b> ${s.seriesTime}</span></p>
+      <dl class="facts">${facts.map(([n, label]) => `<div><dt>${label}</dt><dd>${n}</dd></div>`).join('')}</dl>
     </section>
-    <div class="scope"><h2 class="big">${year || s.allTime}</h2>${year ? `<button type="button" class="button" data-stats-year="">${s.allTime}</button>` : ''}</div>
-    <dl class="facts">${facts.map(([n, label]) => `<div><dt>${label}</dt><dd>${n}</dd></div>`).join('')}</dl>
+    <section class="block"><h2>${s.perYear}</h2><p class="hint">${s.perYearHint}</p>${bars(yearRows, { selectable: true })}${legend()}
+      <details><summary>${s.table}</summary><table><tr><th>${s.year}</th><th>${s.films}, ${s.h}</th><th>${s.series}, ${s.h}</th></tr>${yearRows.map((r) => `<tr><td>${r.label}</td><td>${num(r.films)}</td><td>${num(r.series)}</td></tr>`).join('')}</table></details>
+    </section>
     ${months}
     <div class="columns">
       ${list(s.genres, tally((x) => x.genres).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([g, n]) => [genreName(g, state.lang), n]))}
@@ -318,6 +351,7 @@ function renderCard(x) {
       <h2>${esc(title(x))}</h2>
       ${other && other !== title(x) ? `<p class="other">${esc(other)}</p>` : ''}
       <p class="other">${esc(facts)}</p>
+      ${x.genres ? `<p class="other">${x.series && x.total ? `${count(x.total.seasons, 'season')}, ${count(x.total.episodes, 'part')}, ${length(x)}` : length(x)}</p>` : ''}
       <p class="scores">${star(x.rating)}${x.myRating !== undefined ? `<span>${s.myRating}: ${x.myRating}/10</span>` : ''}${x.favourite ? `<span>♥ ${s.favourite}</span>` : ''}</p>
     </div>
     <div class="info">
@@ -331,7 +365,7 @@ function renderCard(x) {
 
 /* Routing and events */
 
-const VIEWS = { library: renderLibrary, next: renderNext, stats: renderStats };
+const VIEWS = { library: renderLibrary, top: renderTop, next: renderNext, stats: renderStats };
 
 function route() {
   const hash = location.hash.slice(1);

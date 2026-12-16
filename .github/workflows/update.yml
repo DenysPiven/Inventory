@@ -4,11 +4,12 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 5 * * 1,4'
+    - cron: '17 5 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -27,6 +28,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Import new Telegram posts
+        run: node scripts/import-telegram.mjs
+        env:
+          REVIEW_FILE: ${{ runner.temp }}/review.md
       - name: Rebuild the library
         run: node scripts/build.mjs
       - name: Save the refreshed data
@@ -38,6 +43,12 @@ jobs:
           git commit -m 'Refresh ratings and seasons'
           git pull --rebase
           git push
+      - name: Report titles that need a check
+        run: |
+          [ -f "$RUNNER_TEMP/review.md" ] || exit 0
+          gh issue create --title 'Titles to check' --body-file "$RUNNER_TEMP/review.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Collect the site
         run: mkdir _site && cp -r index.html assets css js _site/ && mkdir _site/data && cp data/library.json _site/data/
       - uses: actions/configure-pages@v5
