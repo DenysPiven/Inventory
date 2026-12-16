@@ -46,7 +46,7 @@ img { display: block; max-width: 100%; }
 .github:hover { opacity: 1; }
 .langs button { padding: 0 5px; min-width: 40px; min-height: 44px; border: 0; background: none; font-weight: 800; color: var(--ink); opacity: .8; cursor: pointer; }
 .langs [aria-pressed=true] { opacity: 1; color: var(--subtitle); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-h1 { font: 400 clamp(52px, 15.5vw, 190px)/1 var(--display); letter-spacing: -.02em; padding: 12px 8px 10px; text-shadow: 0 4px 0 #2f060e; }
+h1 { font: 400 clamp(52px, 15.5vw, 190px)/1 var(--display); letter-spacing: -.02em; padding: 12px 8px .22em; text-shadow: 0 4px 0 #2f060e; }
 #tagline { padding: 0 var(--pad); font-size: clamp(18px, 2.4vw, 26px); font-weight: 600; color: var(--subtitle); text-shadow: 0 2px 3px #1c0308; min-height: 1.4em; }
 .reel { display: flex; gap: 10px; margin-top: 24px; padding: 4px var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; min-height: 188px; }
 .reel::-webkit-scrollbar { display: none; }

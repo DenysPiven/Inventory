@@ -1,12 +1,18 @@
 # Inventory
 
-My personal archive in three sections, in Ukrainian and English:
+My personal archive in sections, in Ukrainian and English:
 
 - **[Films](https://denyspiven.github.io/Inventory/)**: every film, series and anime I have watched, with dates, ratings, yearly stats and new seasons to catch up on.
 - **[Books](https://denyspiven.github.io/Inventory/books/)**: covers on a shelf, or spines as thick as the books, with my notes.
 - **[Board games](https://denyspiven.github.io/Inventory/games/)**: everything I have played, own or want, with prices and BoardGameGeek ratings.
+- **[Video games](https://denyspiven.github.io/Inventory/videogames/)**: hours and achievements, and a wall with a pixel for every game in the library.
 
 Each section follows a public Telegram channel and updates itself once a week.
+
+## Video games
+
+- `data/videogames.json` holds the Steam library. A game counts as played when it has at least two achievements or a hundred hours, because many games were only left running. `mine` corrects the guess: `"<app id>": true` or `false`.
+- `scripts/steam.mjs` refreshes it. Hours come from the Steam Web API when the `STEAM_KEY` secret is set, or from the Steam client when the script runs on my computer.
 
 ## Books and board games
 

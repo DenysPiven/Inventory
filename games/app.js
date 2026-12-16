@@ -2,7 +2,7 @@ import { $, LOCALES, esc, fold, num, one, plural, renderSections, rows, savedLan
 
 const STRINGS = {
   uk: {
-    brand: 'Настолки', played: 'Грав', own: 'Маю', wish: 'Вішліст', all: 'Усі', search: 'Назва гри', sort: 'Порядок',
+    brand: 'Настілки', played: 'Грав', own: 'Маю', wish: 'Вішліст', all: 'Усі', search: 'Назва гри', sort: 'Порядок',
     sorts: { want: 'Найбажаніші', new: 'Спершу нові', rating: 'Рейтинг BGG', price: 'Спершу дорогі', cheap: 'Спершу дешеві', hard: 'Спершу складні', title: 'За назвою' },
     none: 'Такої гри в списку немає.', top: 'Мій топ 10', figures: 'У цифрах', min: 'хв', bestFor: 'найкраще',
     weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', added: 'У списку з', price: 'Ціна', time: 'Тривалість', players: 'Гравців', free: 'безкоштовно', bc: 'до н. е.',

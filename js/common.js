@@ -23,7 +23,8 @@ const ROOT = new URL('../', import.meta.url);
 const SECTIONS = [
   { id: 'films', path: '', uk: 'Фільми', en: 'Films' },
   { id: 'books', path: 'books/', uk: 'Книжки', en: 'Books' },
-  { id: 'games', path: 'games/', uk: 'Настолки', en: 'Games' },
+  { id: 'games', path: 'games/', uk: 'Настілки', en: 'Tabletop' },
+  { id: 'videogames', path: 'videogames/', uk: 'Ігри', en: 'Games' },
 ];
 export function renderSections(current, lang) {
   const menu = $('#sections');

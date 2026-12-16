@@ -1,0 +1,34 @@
+:root {
+  --velvet: #1c2129;
+  --velvet-deep: #101318;
+  --line: #3b4553;
+  --ink: #f1f4ee;
+  --muted: #a8b3c1;
+  --subtitle: #c6f24e;
+  --film: #c6f24e;
+  --off: #2a313c;
+}
+.hero { padding-bottom: 8px; background: none; }
+h1 { font-size: clamp(46px, 14vw, 170px); text-shadow: none; padding-top: 18px; }
+#tagline { text-shadow: none; }
+
+/* One pixel per game in the library: the lit ones were played. */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(8px, 1fr)); gap: 3px; margin: 6px 0 10px; }
+.wall i { aspect-ratio: 1; background: var(--off); border-radius: 1px; }
+.wall .on { background: color-mix(in srgb, var(--subtitle) var(--p), #5f7a1e); animation: lit .5s steps(3) backwards; animation-delay: var(--d); }
+@keyframes lit { from { background: var(--off); } 40% { background: #fff; } }
+.wall + .hint { margin-bottom: 26px; }
+
+.filters { grid-template-columns: 1fr; }
+.selects label:last-child { grid-column: auto; }
+.meta { justify-content: flex-start; gap: 0 10px; }
+.meta b { color: var(--ink); }
+.noposter { background: var(--velvet); color: var(--ink); font-weight: 600; }
+.quiet { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 12px 8px; }
+.quiet .name { font-size: 14px; }
+.quiet .poster img { filter: grayscale(.85) brightness(.75); transition: filter .3s; }
+@media (hover: hover) { .quiet .tile:hover img { filter: none; } }
+.figures { margin-top: 52px; }
+.columns { margin-top: 44px; }
+dialog::backdrop { background: #07090ce0; }
+@media (min-width: 760px) { .selects { grid-template-columns: 1fr 1fr; } .wall { grid-template-columns: repeat(auto-fill, minmax(13px, 1fr)); gap: 4px; } .quiet { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } }
