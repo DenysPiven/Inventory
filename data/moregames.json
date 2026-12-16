@@ -1,10 +1,8 @@
 {"games":[
-{"id":"ps5-ea-sports-fc-24","platform":"ps5","name":"EA SPORTS FC 24","hours":13,"done":1,"of":41,"last":"2026-12-01","year":2023,"steam":"2195250","cover":"library_600x900.jpg?t=1752167366","liked":58},
 {"id":"ps5-the-witcher-3-wild-hunt","platform":"ps5","name":"The Witcher 3: Wild Hunt","hours":131,"done":58,"of":79,"last":"2026-11-18","year":2015,"steam":"292030","cover":"dd1c19c4e41b120ddfa35734cc31f79254c25082/library_capsule.jpg?t=1797005586","liked":96},
 {"id":"ps5-grand-theft-auto-v","platform":"ps5","name":"Grand Theft Auto V","hours":1,"done":0,"of":78,"last":"2026-09","year":2013,"steam":"271590","cover":"library_600x900.jpg?t=1765387725","liked":88},
 {"id":"ps5-stardew-valley","platform":"ps5","name":"Stardew Valley","hours":5,"done":0,"of":50,"last":"2026-09","year":2016,"steam":"413150","cover":"library_600x900.jpg?t=1786554168","liked":98},
 {"id":"ps5-detroit-become-human","platform":"ps5","name":"Detroit: Become Human","hours":10,"done":28,"of":49,"last":"2026-07","year":2018,"steam":"1222140","cover":"library_600x900.jpg?t=1667468479","liked":96},
-{"id":"ps5-art-of-rally","platform":"ps5","name":"art of rally","hours":0,"done":2,"of":44,"last":"2026-07","year":2020,"steam":"550320","cover":"library_600x900.jpg?t=1794912738","liked":92},
 {"id":"ps5-dispatch","platform":"ps5","name":"Dispatch","hours":7,"done":15,"of":36,"last":"2026-07","year":2025,"steam":"2592160","cover":"6754ae9d2f555ee1cf37f9d44021d34554d9991d/library_600x900.jpg?t=1796288533","liked":97},
 {"id":"ps5-wall-e","platform":"ps5","name":"WALL-E","hours":0,"done":0,"of":21,"last":"2026-03","year":2008,"steam":"331750","cover":"ac6b813823cb735095804b898c0de972fde4af51/library_600x900.jpg?t=1741728406","liked":96},
 {"id":"ps5-stray","platform":"ps5","name":"Stray","hours":0,"done":11,"of":25,"last":"2025","year":2022,"steam":"1332010","cover":"9c1bae81b2603c25ccf2a8f4944b3b58227005d7/library_capsule.jpg?t=1785424330","liked":97},
