@@ -26,6 +26,12 @@ const SERIES = [
   [/^Hellboy/, ['#c9612f', '#1d0c04']], [/^Scott Pilgrim/, ['#e0b04a', '#2a1c05']], [/^Watchmen|^Rorschach/, ['#2f7f79', '#ffffff']], [/^1984/, ['#e9dfc7', '#33261a']],
 ];
 
+// Words for the search that are missing from the titles.
+const ALSO = [
+  [(b) => b.by === 'Andrzej Sapkowski', 'Відьмак The Witcher'], [(b) => /^Katara/.test(b.en), 'Аватар Avatar'], [(b) => /^Rorschach/.test(b.en), 'Вартові Watchmen'],
+];
+const words = (b) => fold([b.uk, b.en, b.by, b.byUk, ...ALSO.filter(([test]) => test(b)).map(([, also]) => also)].join(' '));
+
 const state = { lang: savedLang(), group: 'year', q: '', spines: false };
 let data;
 const t = () => STRINGS[state.lang];
@@ -83,7 +89,7 @@ function search() {
   let found = 0;
   for (const el of document.querySelectorAll('.book')) {
     const b = data.books.find((x) => x.id === el.dataset.id);
-    const hit = !q || fold(`${b.uk} ${b.en} ${b.by ?? ''} ${b.byUk ?? ''}`).includes(q);
+    const hit = !q || words(b).includes(q);
     el.classList.toggle('dim', !hit);
     found += hit;
   }
