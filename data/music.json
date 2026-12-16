@@ -1,4 +1,7 @@
 {
+ "hidden": [
+  "Creed - Take Me Down"
+ ],
  "songs": [
   {
    "key": "Арсен Мірзоян - Вінні-Пух",
@@ -895,16 +898,6 @@
    "cover": "https://yt3.googleusercontent.com/I7N7aaBK0qhf1WPucGBsYR3sOTZLeai5YNe9y2pRCMTsu3XQ8ELNRXkynrb_Mi3w8iebfxmsc05uWrjntg",
    "apple": 1122773680,
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/30/8e/a3308eed-d8b7-e0b3-f09d-5e1b0f4d660a/mzaf_8517946447501075134.plus.aac.p.m4a"
-  },
-  {
-   "key": "Creed - Take Me Down",
-   "artist": "Creed",
-   "title": "Take Me Down",
-   "length": 253,
-   "sure": false,
-   "skip": true,
-   "apple": null,
-   "deezer": null
   },
   {
    "key": "Cristin Milioti - La Vie En Rose",

@@ -137,7 +137,7 @@ if (folder) {
   const keys = files.map((f) => f.replace(/\.\w+$/, ''));
   state.songs = state.songs.filter((s) => keys.includes(s.key));
   for (const [i, key] of keys.entries()) {
-    if (state.songs.some((s) => s.key === key)) continue;
+    if (state.hidden?.includes(key) || state.songs.some((s) => s.key === key)) continue;
     const at = key.indexOf(' - ');
     const { stdout } = await run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', `${folder}/${files[i]}`]);
     state.songs.push({ key, artist: key.slice(0, at), title: key.slice(at + 3), length: Math.round(Number(stdout)) });
