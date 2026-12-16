@@ -1,4 +1,4 @@
-{"steamId":"76561198145169495","owned":1061,"mine":{"105600":true,"391540":true,"583950":true,"965580":true,"1046930":true,"1145350":true,"1255980":true,"1287920":true,"1690940":true,"1718910":true,"338050":false,"328500":false,"363970":false,"244930":false,"374670":false,"380360":false},"games":[
+{"steamId":"76561198145169495","owned":1061,"mine":{"105600":true,"391540":true,"583950":true,"965580":true,"1046930":true,"1145350":true,"1255980":true,"1287920":true,"1690940":true,"1718910":true,"338050":false,"328500":false,"363970":false,"244930":false,"374670":false,"380360":false,"329380":false,"386260":false,"340280":false},"games":[
 {"id":"730","hours":2999.9,"last":"2026-05-04","done":1,"of":1,"name":"Counter-Strike 2","cover":"library_600x900.jpg?t=1793054556","year":2012,"liked":85,"played":true},
 {"id":"570","hours":1441.3,"last":"2026-05-04","of":0,"name":"Dota 2","cover":"3840dc9a0398f9e8224be14d7c320bb53e22d169/library_capsule.jpg?t=1796860592","year":2013,"liked":80,"played":true},
 {"id":"286160","hours":119,"last":"2026-08-25","done":8,"of":26,"name":"Tabletop Simulator","cover":"49829f12707c94a3f64e38b083ac59e0dd3ff5ed/library_capsule.jpg?t=1797292067","year":2015,"liked":92,"played":true},
@@ -155,7 +155,7 @@
 {"id":"338530","hours":8.1,"last":"2017-07-04","done":0,"of":21,"name":"Trouble In The Manor","cover":"portrait.png?t=1575016237","year":2015,"liked":56},
 {"id":"613250","hours":8.1,"last":"2017-05-26","of":0},
 {"id":"1690940","hours":8.1,"last":"2021-09-26","of":0,"name":"DELTARUNE Demo","cover":"portrait.png?t=1732661135","year":2021,"liked":100,"played":true,"art":"1671210/library_600x900.jpg"},
-{"id":"329380","hours":8,"last":"2015-08-29","done":2,"of":12,"name":"Stealth Inc 2: A Game of Clones","cover":"library_600x900.jpg?t=1747738919","year":2015,"liked":74,"played":true},
+{"id":"329380","hours":8,"last":"2015-08-29","done":2,"of":12,"name":"Stealth Inc 2: A Game of Clones","cover":"library_600x900.jpg?t=1747738919","year":2015,"liked":74},
 {"id":"236110","hours":7.9,"last":"2017-07-30","done":0,"of":18,"name":"Dungeon Defenders II","cover":"library_600x900.jpg?t=1749075763","year":2017,"liked":77},
 {"id":"319180","hours":7.9,"last":"2015-10-09","of":0,"name":"Platypus II","cover":"portrait.png?t=1761057965","year":2014,"liked":60},
 {"id":"343280","hours":7.9,"last":"2016-04-10","done":0,"of":53,"name":"Zotrix","cover":"portrait.png?t=1501943268","year":2015,"liked":35},
@@ -498,7 +498,7 @@
 {"id":"1771180","hours":3.5,"last":"2025-04-27","done":3,"of":13,"name":"No Fair Play","cover":"library_600x900.jpg?t=1784379399","year":2022,"liked":90,"played":true},
 {"id":"339160","hours":3.4,"last":"2016-03-09","done":0,"of":16,"name":"Tales of the Orient: The Rising Sun","cover":"library_600x900.jpg?t=1739448313","year":2015,"liked":84},
 {"id":"375460","hours":3.4,"last":"2016-02-09","done":0,"of":16,"name":"16bit Trader","cover":"library_600x900.jpg?t=1775043164","year":2015,"liked":41},
-{"id":"386260","hours":3.4,"last":"2015-10-09","done":2,"of":12,"name":"Microcosmum: survival of cells","cover":"library_600x900.jpg?t=1760804067","year":2015,"liked":80,"played":true},
+{"id":"386260","hours":3.4,"last":"2015-10-09","done":2,"of":12,"name":"Microcosmum: survival of cells","cover":"library_600x900.jpg?t=1760804067","year":2015,"liked":80},
 {"id":"416020","hours":3.4,"last":"2017-01-06","of":0,"name":"Heavy Gear Assault","cover":"portrait.png?t=1655760554","year":2017,"liked":35},
 {"id":"431270","name":"GooCubelets: The Algoorithm","hours":3.4,"last":"2016-05-08","of":0},
 {"id":"485690","hours":3.4,"last":"2016-06-04","done":0,"of":30,"name":"Hope Lake","cover":"library_600x900.jpg?t=1657308419","year":2016,"liked":71},
@@ -606,7 +606,7 @@
 {"id":"308000","hours":2.7,"last":"2016-08-07","of":0,"name":"Gold Rush! Classic","cover":"library_600x900.jpg?t=1794693150","year":2014,"liked":87},
 {"id":"334300","hours":2.7,"last":"2016-09-06","done":0,"of":7,"name":"Fake Colours","cover":"portrait.png?t=1584774982","year":2015,"liked":88},
 {"id":"339000","hours":2.7,"last":"2016-03-07","done":0,"of":12,"name":"Ukrainian Ninja","cover":"portrait.png?t=1514502943","year":2014,"liked":76},
-{"id":"340280","hours":2.7,"last":"2015-05-07","done":3,"of":10,"name":"Cubot","cover":"portrait.png?t=1447366545","year":2015,"liked":88,"played":true},
+{"id":"340280","hours":2.7,"last":"2015-05-07","done":3,"of":10,"name":"Cubot","cover":"portrait.png?t=1447366545","year":2015,"liked":88},
 {"id":"344300","hours":2.7,"last":"2016-10-22","done":0,"of":46,"name":"Heckabomb","cover":"portrait.png?t=1447367672","year":2015,"liked":65},
 {"id":"368420","hours":2.7,"last":"2017-09-09","of":0},
 {"id":"368900","hours":2.7,"last":"2015-11-23","of":0},

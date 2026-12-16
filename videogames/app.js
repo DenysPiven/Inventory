@@ -2,7 +2,7 @@ import { $, LOCALES, esc, fold, load, num, on, one, plural, renderSections, rows
 
 const STRINGS = {
   uk: {
-    brand: 'Відеоігри', tagline: (games, hours) => `${games} зіграно, понад ${hours} годин`, played: 'Грав', rest: 'Не грав', all: 'Усі', search: 'Назва гри', sort: 'Порядок',
+    brand: 'Відеоігри', tagline: (games, hours) => `Зіграно: ${games}, понад ${hours} годин`, played: 'Грав', rest: 'Не грав', all: 'Усі', search: 'Назва гри', sort: 'Порядок',
     sorts: { hours: 'За годинами', last: 'Нещодавно запущені', liked: 'Відгуки в Steam', year: 'Спершу нові', title: 'За назвою' },
     wall: (all, on) => `Кожен піксель це гра в моїй бібліотеці Steam. Світяться ті ${on} із ${all}, у які я справді грав.`,
     none: 'Такої гри в списку немає.', figures: 'У цифрах', h: 'год', hours: 'Награно', last: 'Останній запуск', done: 'Досягнення', year: 'Рік', liked: 'Схвальні відгуки', more: 'Показати ще',
