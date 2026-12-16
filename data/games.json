@@ -28,7 +28,6 @@
    "id": "230802",
    "name": "Azul",
    "added": "2023-10-25",
-   "genre": "Стратегії, Для компанії, Логічні",
    "bgg": "Azul",
    "year": 2017,
    "players": [
@@ -43,22 +42,18 @@
    "rating": 7.7,
    "weight": 1.8,
    "rank": 101,
-   "types": [
-    "abstract",
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1500
   },
   {
    "id": "13",
    "name": "Catan",
    "added": "2023-10-25",
-   "genre": "Стратегії, Економіка",
    "bgg": "Catan",
    "year": 1995,
    "players": [
@@ -73,22 +68,18 @@
    "rating": 7.1,
    "weight": 2.3,
    "rank": 625,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1315
   },
   {
    "id": "224517",
    "name": "Brass: Birmingham",
    "added": "2023-10-25",
-   "genre": "Економічна",
    "bgg": "Brass: Birmingham",
    "year": 2018,
    "players": [
@@ -103,21 +94,18 @@
    "rating": 8.6,
    "weight": 3.9,
    "rank": 1,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 3000
   },
   {
    "id": "14996",
    "name": "Ticket to Ride",
    "added": "2023-10-25",
-   "genre": "Економічна",
    "bgg": "Ticket to Ride: Europe",
    "year": 2005,
    "players": [
@@ -132,21 +120,18 @@
    "rating": 7.5,
    "weight": 1.9,
    "rank": 182,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1900
   },
   {
    "id": "364405",
    "name": "Carcassonne (Big Box)",
    "added": "2023-10-25",
-   "genre": "Стратегія",
    "bgg": "Carcassonne Big Box 7",
    "year": 2021,
    "players": [
@@ -160,21 +145,18 @@
    "image": "https://cf.geekdo-images.com/X_b-m2T7YsfG3hY1E0bqvg__previewthumb/img/sET0K6g7tdlHQJRWmrwBRLxNfrc=/fit-in/300x320/filters:strip_icc()/pic6539643.png",
    "rating": 8.2,
    "weight": 2,
-   "types": [
-    "strategy"
-   ],
    "best": [
     2,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 850
   },
   {
    "id": "68448",
    "name": "7 Wonders",
    "added": "2023-10-25",
-   "genre": "Економічна",
    "bgg": "7 Wonders",
    "year": 2010,
    "players": [
@@ -189,22 +171,18 @@
    "rating": 7.7,
    "weight": 2.3,
    "rank": 118,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     4,
     5
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1800
   },
   {
    "id": "54043",
    "name": "Jaipur",
    "added": "2023-10-25",
-   "genre": "Торг",
    "bgg": "Jaipur",
    "year": 2009,
    "players": [
@@ -219,21 +197,18 @@
    "rating": 7.5,
    "weight": 1.5,
    "rank": 205,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "played": true,
+   "price": 800,
    "wish": 5
   },
   {
    "id": "3955",
    "name": "Bang",
    "added": "2023-10-25",
-   "genre": "Для компанії",
    "bgg": "BANG!",
    "year": 2002,
    "players": [
@@ -248,21 +223,18 @@
    "rating": 6.5,
    "weight": 1.6,
    "rank": 1839,
-   "types": [
-    "party"
-   ],
    "best": [
     7,
     7
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "271320",
    "name": "The Castles of Burgundy",
    "added": "2023-10-25",
-   "genre": "Стратегії",
    "bgg": "The Castles of Burgundy",
    "year": 2019,
    "players": [
@@ -276,21 +248,18 @@
    "image": "https://cf.geekdo-images.com/VrNrk7XVU1hN0j1ZFhjcjw__previewthumb/img/zcpUb_773llbZweOLc1B5F7cRpg=/fit-in/300x320/filters:strip_icc()/pic4934938.jpg",
    "rating": 8.5,
    "weight": 2.9,
-   "types": [
-    "strategy"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 2000
   },
   {
    "id": "172225",
    "name": "Exploding Kittens",
    "added": "2023-10-25",
-   "genre": "Карткова",
    "bgg": "Exploding Kittens",
    "year": 2015,
    "players": [
@@ -305,21 +274,18 @@
    "rating": 6.1,
    "weight": 1.1,
    "rank": 4085,
-   "types": [
-    "party"
-   ],
    "best": [
     4,
     5
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "244992",
    "name": "The Mind",
    "added": "2023-10-25",
-   "genre": "Кооператив",
    "bgg": "The Mind",
    "year": 2018,
    "players": [
@@ -334,22 +300,18 @@
    "rating": 6.7,
    "weight": 1.1,
    "rank": 1160,
-   "types": [
-    "party",
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "250780",
    "name": "Sherlock",
    "added": "2023-10-25",
-   "genre": "Карткова, Детектив",
    "bgg": "Sherlock: Last Call",
    "year": 2018,
    "players": [
@@ -364,22 +326,19 @@
    "rating": 6.7,
    "weight": 1.6,
    "rank": 3742,
-   "types": [
-    "thematic"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
    "played": true,
+   "price": 150,
    "wish": 1
   },
   {
    "id": "128882",
    "name": "The Resistance: Avalon",
    "added": "2023-10-25",
-   "genre": "Командна, Рольова, Дедукція",
    "bgg": "The Resistance: Avalon",
    "year": 2012,
    "players": [
@@ -394,21 +353,18 @@
    "rating": 7.5,
    "weight": 1.7,
    "rank": 241,
-   "types": [
-    "party"
-   ],
    "best": [
     7,
     8
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 760
   },
   {
    "id": "188834",
    "name": "Secret Hitler",
    "added": "2023-10-25",
-   "genre": "Командна, Рольова, Дедукція",
    "bgg": "Secret Hitler",
    "year": 2016,
    "players": [
@@ -423,21 +379,18 @@
    "rating": 7.5,
    "weight": 1.7,
    "rank": 272,
-   "types": [
-    "party"
-   ],
    "best": [
     8,
     8
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "158600",
    "name": "Hanamikoji",
    "added": "2023-10-25",
-   "genre": "Карткова",
    "bgg": "Hanamikoji",
    "year": 2013,
    "players": [
@@ -452,21 +405,18 @@
    "rating": 7.4,
    "weight": 1.7,
    "rank": 292,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 400
   },
   {
    "id": "194232",
    "name": "Rick and Morty: Total Rickall",
    "added": "2023-10-25",
-   "genre": "Карткова",
    "bgg": "Rick and Morty: Total Rickall Card Game",
    "year": 2016,
    "players": [
@@ -481,21 +431,18 @@
    "rating": 6.1,
    "weight": 1.5,
    "rank": 5644,
-   "types": [
-    "party"
-   ],
    "best": [
     5,
     5
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "19841",
    "name": "PentaGo",
    "added": "2023-10-25",
-   "genre": "Логіка",
    "bgg": "Pentago",
    "year": 2005,
    "players": [
@@ -510,21 +457,18 @@
    "rating": 6.4,
    "weight": 1.8,
    "rank": 3198,
-   "types": [
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 800
   },
   {
    "id": "158899",
    "name": "Colt Express",
    "added": "2023-10-25",
-   "genre": "Карткова",
    "bgg": "Colt Express",
    "year": 2014,
    "players": [
@@ -539,21 +483,18 @@
    "rating": 7.1,
    "weight": 1.8,
    "rank": 565,
-   "types": [
-    "family"
-   ],
    "best": [
     5,
     6
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1400
   },
   {
    "id": "12942",
    "name": "No Thanks!",
    "added": "2023-10-25",
-   "genre": "Карткова, Ставки",
    "bgg": "No Thanks!",
    "year": 2004,
    "players": [
@@ -568,21 +509,18 @@
    "rating": 7.1,
    "weight": 1.1,
    "rank": 564,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     5
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 350
   },
   {
    "id": "146021",
    "name": "Eldritch Horror",
    "added": "2023-10-25",
-   "genre": "Кооператив",
    "bgg": "Eldritch Horror",
    "year": 2013,
    "players": [
@@ -597,21 +535,18 @@
    "rating": 7.7,
    "weight": 3.3,
    "rank": 140,
-   "types": [
-    "thematic"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 2660,
    "wish": 8
   },
   {
    "id": "178900",
    "name": "CODENAMES",
    "added": "2023-10-25",
-   "genre": "Командна",
    "bgg": "Codenames",
    "year": 2015,
    "players": [
@@ -626,21 +561,18 @@
    "rating": 7.5,
    "weight": 1.3,
    "rank": 162,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     6
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 900
   },
   {
    "id": "39856",
    "name": "Dixit",
    "added": "2023-10-25",
-   "genre": "Творча",
    "bgg": "Dixit",
    "year": 2008,
    "players": [
@@ -655,21 +587,18 @@
    "rating": 7.2,
    "weight": 1.2,
    "rank": 446,
-   "types": [
-    "party"
-   ],
    "best": [
     5,
     6
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1300
   },
   {
    "id": "316412",
    "name": "The Loop",
    "added": "2023-10-25",
-   "genre": "Кооператив",
    "bgg": "The LOOP",
    "year": 2020,
    "players": [
@@ -684,20 +613,17 @@
    "rating": 7.7,
    "weight": 2.8,
    "rank": 508,
-   "types": [
-    "strategy"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 2000
   },
   {
    "id": "319329",
    "name": "B Movies",
    "added": "2023-10-25",
-   "genre": "Творча",
    "bgg": "B Movies",
    "year": 2021,
    "players": [
@@ -712,20 +638,17 @@
    "rating": 5.7,
    "weight": 1,
    "rank": 26206,
-   "types": [
-    "party"
-   ],
    "best": [
     5,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "92415",
    "name": "Skull",
    "added": "2023-10-25",
-   "genre": "Логічна",
    "bgg": "Skull",
    "year": 2011,
    "players": [
@@ -740,21 +663,18 @@
    "rating": 7.2,
    "weight": 1.1,
    "rank": 507,
-   "types": [
-    "party"
-   ],
    "best": [
     5,
     6
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 800
   },
   {
    "id": "193621",
    "name": "Joking Hazard",
    "added": "2023-10-25",
-   "genre": "Для компанії",
    "bgg": "Joking Hazard",
    "year": 2016,
    "players": [
@@ -769,20 +689,17 @@
    "rating": 6.2,
    "weight": 1,
    "rank": 3658,
-   "types": [
-    "party"
-   ],
    "best": [
     5,
     5
    ],
-   "played": true
+   "played": true,
+   "price": 600
   },
   {
    "id": "224272",
    "name": "Hellapagos",
    "added": "2023-10-25",
-   "genre": "Кооператив",
    "bgg": "Hellapagos",
    "year": 2017,
    "players": [
@@ -797,21 +714,18 @@
    "rating": 6.5,
    "weight": 1.3,
    "rank": 2638,
-   "types": [
-    "party"
-   ],
    "best": [
     7,
     9
    ],
    "played": true,
+   "price": 900,
    "wish": 6
   },
   {
    "id": "281259",
    "name": "The Isle of Cats",
    "added": "2023-10-25",
-   "genre": "Логічна",
    "bgg": "The Isle of Cats",
    "year": 2019,
    "players": [
@@ -826,22 +740,18 @@
    "rating": 7.6,
    "weight": 2.4,
    "rank": 214,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     3,
     3
    ],
    "played": true,
+   "price": 800,
    "wish": 3
   },
   {
    "id": "229902",
    "name": "Memology",
    "added": "2023-10-25",
-   "genre": "Для компанії",
    "bgg": "Meme: The Game",
    "year": 2017,
    "players": [
@@ -856,20 +766,17 @@
    "rating": 3.7,
    "weight": 1,
    "rank": 31420,
-   "types": [
-    "party"
-   ],
    "best": [
     4,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "3818",
    "name": "Alias",
    "added": "2023-10-25",
-   "genre": "Для компанії",
    "bgg": "Alias",
    "year": 1990,
    "players": [
@@ -884,20 +791,17 @@
    "rating": 6,
    "weight": 1.2,
    "rank": 8530,
-   "types": [
-    "party"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "526",
    "name": "Abalone",
    "added": "2023-10-25",
-   "genre": "Логіка",
    "bgg": "Abalone",
    "year": 1987,
    "players": [
@@ -912,20 +816,17 @@
    "rating": 6.5,
    "weight": 2.1,
    "rank": 2204,
-   "types": [
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "320962",
    "name": "Градус",
    "added": "2023-10-25",
-   "genre": "Для компанії",
    "bgg": "Градус",
    "year": 2020,
    "players": [
@@ -938,16 +839,13 @@
    ],
    "image": "https://cf.geekdo-images.com/pNTyuD2Ly2RdQqTdmMjMAw__previewthumb/img/gDZi8fa_QoRD6q68VZIHpSXlwcs=/fit-in/300x320/filters:strip_icc()/pic8838830.png",
    "rating": 6.2,
-   "types": [
-    "party"
-   ],
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "2223",
    "name": "Uno",
    "added": "2023-10-25",
-   "genre": "Карточна",
    "bgg": "UNO",
    "year": 1971,
    "players": [
@@ -962,21 +860,18 @@
    "rating": 5.5,
    "weight": 1.1,
    "rank": 31826,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     6
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "171",
    "name": "Chess",
    "added": "2023-10-25",
-   "genre": "Стратегія",
    "bgg": "Chess",
    "year": 1475,
    "players": [
@@ -987,21 +882,18 @@
    "rating": 7.2,
    "weight": 3.6,
    "rank": 468,
-   "types": [
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "188",
    "name": "Go",
    "added": "2023-10-25",
-   "genre": "Стратегія",
    "bgg": "Go",
    "year": -2200,
    "players": [
@@ -1016,20 +908,17 @@
    "rating": 7.7,
    "weight": 3.9,
    "rank": 242,
-   "types": [
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "118950",
    "name": "Mafia",
    "added": "2023-10-25",
-   "genre": "Рольова, Детектив",
    "bgg": "Mafia",
    "year": 2012,
    "players": [
@@ -1044,20 +933,17 @@
    "rating": 6.2,
    "weight": 1.9,
    "rank": 19283,
-   "types": [
-    "party"
-   ],
    "best": [
     7,
     8
    ],
-   "played": true
+   "played": true,
+   "price": 150
   },
   {
    "id": "46147",
    "name": "Svintus",
    "added": "2023-10-25",
-   "genre": "Карткова",
    "bgg": "Свинтус (Svintus)",
    "year": 2006,
    "players": [
@@ -1072,20 +958,17 @@
    "rating": 5.5,
    "weight": 1,
    "rank": 30316,
-   "types": [
-    "party"
-   ],
    "best": [
     5,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "2452",
    "name": "Jenga",
    "added": "2023-10-25",
-   "genre": "Фізична",
    "bgg": "Jenga",
    "year": 1983,
    "players": [
@@ -1100,21 +983,18 @@
    "rating": 5.7,
    "weight": 1.1,
    "rank": 10593,
-   "types": [
-    "party"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "9220",
    "name": "Saboteur",
    "added": "2023-10-25",
-   "genre": "Логічна",
    "bgg": "Saboteur",
    "year": 2004,
    "players": [
@@ -1129,22 +1009,18 @@
    "rating": 6.5,
    "weight": 1.3,
    "rank": 1585,
-   "types": [
-    "party",
-    "family"
-   ],
    "best": [
     7,
     8
    ],
    "played": true,
+   "price": 250,
    "wish": 6
   },
   {
    "id": "63268",
    "name": "Dobble",
    "added": "2023-10-25",
-   "genre": "Швидкість, увага",
    "bgg": "Spot it!",
    "year": 2009,
    "players": [
@@ -1159,21 +1035,18 @@
    "rating": 6.5,
    "weight": 1,
    "rank": 1738,
-   "types": [
-    "party"
-   ],
    "best": [
     4,
     5
    ],
    "played": true,
+   "price": 250,
    "wish": 1
   },
   {
    "id": "215311",
    "name": "Downforce",
    "added": "2023-10-25",
-   "genre": "Перегони",
    "bgg": "Downforce",
    "year": 2017,
    "players": [
@@ -1188,20 +1061,17 @@
    "rating": 7.2,
    "weight": 1.7,
    "rank": 531,
-   "types": [
-    "family"
-   ],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 1500
   },
   {
    "id": "320718",
    "name": "Hidden Leaders",
    "added": "2023-10-25",
-   "genre": "Фентезі",
    "bgg": "Hidden Leaders",
    "year": 2022,
    "players": [
@@ -1216,21 +1086,18 @@
    "rating": 6.7,
    "weight": 1.8,
    "rank": 2300,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 900
   },
   {
    "id": "113997",
    "name": "Mysterium",
    "added": "2023-10-25",
-   "genre": "Для компанії",
    "bgg": "Tajemnicze Domostwo",
    "year": 2013,
    "players": [
@@ -1245,22 +1112,18 @@
    "rating": 7.1,
    "weight": 1.8,
    "rank": 1178,
-   "types": [
-    "thematic",
-    "party"
-   ],
    "best": [
     4,
     5
    ],
    "played": true,
+   "price": 1200,
    "wish": 6
   },
   {
    "id": "166384",
    "name": "Spyfall",
    "added": "2023-10-25",
-   "genre": "Імпостер",
    "bgg": "Spyfall",
    "year": 2014,
    "players": [
@@ -1275,20 +1138,17 @@
    "rating": 6.7,
    "weight": 1.2,
    "rank": 1149,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 0
   },
   {
    "id": "624",
    "name": "Quoridor",
    "added": "2023-10-25",
-   "genre": "Лабіринт",
    "bgg": "Quoridor",
    "year": 1997,
    "players": [
@@ -1303,20 +1163,17 @@
    "rating": 6.6,
    "weight": 1.8,
    "rank": 1740,
-   "types": [
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
+   "price": 1500,
    "wish": 2
   },
   {
    "id": "1406",
    "name": "Monopoly",
    "added": "2023-10-25",
-   "genre": "Економіка",
    "bgg": "Monopoly",
    "year": 1935,
    "players": [
@@ -1331,21 +1188,18 @@
    "rating": 4.4,
    "weight": 1.6,
    "rank": 31969,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1500
   },
   {
    "id": "154597",
    "name": "Hive Pocket",
    "added": "2023-10-25",
-   "genre": "Логіка",
    "bgg": "Hive Pocket",
    "year": 2010,
    "players": [
@@ -1359,21 +1213,18 @@
    "image": "https://cf.geekdo-images.com/qxB2LU0536eKeByvNl3vcA__previewthumb/img/uFawNhHaQ-pDnNDrLORr8qW0JKM=/fit-in/300x320/filters:strip_icc()/pic8229329.jpg",
    "rating": 7.7,
    "weight": 2.2,
-   "types": [
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "2394",
    "name": "Dominoes",
    "added": "2023-10-25",
-   "genre": "Логіка",
    "bgg": "Dominoes",
    "year": 1500,
    "players": [
@@ -1388,20 +1239,17 @@
    "rating": 5.6,
    "weight": 1.4,
    "rank": 23773,
-   "types": [
-    "abstract"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 200
   },
   {
    "id": "2083",
    "name": "Checkers",
    "added": "2023-10-25",
-   "genre": "Логіка",
    "bgg": "Checkers",
    "year": 1150,
    "players": [
@@ -1416,21 +1264,18 @@
    "rating": 5,
    "weight": 1.7,
    "rank": 31946,
-   "types": [
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 200
   },
   {
    "id": "2397",
    "name": "Нарди (Nardshir)",
    "added": "2023-10-25",
-   "genre": "Логіка",
    "bgg": "Backgammon",
    "year": 1635,
    "players": [
@@ -1445,20 +1290,17 @@
    "rating": 6.6,
    "weight": 2,
    "rank": 1673,
-   "types": [
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 400
   },
   {
    "id": "158392",
    "name": "Stay Away!",
    "added": "2023-10-25",
-   "genre": "Карткова",
    "bgg": "Stay Away!",
    "year": 2014,
    "players": [
@@ -1473,21 +1315,18 @@
    "rating": 6.1,
    "weight": 1.2,
    "rank": 6724,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     8
    ],
    "played": true,
+   "price": 600,
    "wish": 5
   },
   {
    "id": "147020",
    "name": "Star Realms",
    "added": "2023-10-25",
-   "genre": "Карткова",
    "bgg": "Star Realms",
    "year": 2014,
    "players": [
@@ -1502,21 +1341,18 @@
    "rating": 7.5,
    "weight": 1.9,
    "rank": 180,
-   "types": [
-    "strategy"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 350
   },
   {
    "id": "140509",
    "name": "Dungeons & Dragons",
    "added": "2023-10-25",
-   "genre": "Рольова",
    "bgg": "Dragones Y Mazmorras",
    "year": 1985,
    "players": [
@@ -1525,16 +1361,13 @@
    ],
    "image": "https://cf.geekdo-images.com/eMlTztcBnt35Mc2IyrzKsw__previewthumb/img/FH-eO-rMf23YnYte4nHowFrjiLE=/fit-in/300x320/filters:strip_icc()/pic1617990.jpg",
    "rating": 7.6,
-   "types": [
-    "thematic"
-   ],
-   "played": true
+   "played": true,
+   "price": "Безцінно"
   },
   {
    "id": "318977",
    "name": "MicroMacro",
    "added": "2023-10-25",
-   "genre": "Детектив",
    "bgg": "MicroMacro: Crime City",
    "year": 2020,
    "players": [
@@ -1549,21 +1382,18 @@
    "rating": 7.4,
    "weight": 1.1,
    "rank": 308,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "262543",
    "name": "Wavelength",
    "added": "2023-10-25",
-   "genre": "Синхронізація",
    "bgg": "Wavelength",
    "year": 2019,
    "players": [
@@ -1578,20 +1408,17 @@
    "rating": 7.2,
    "weight": 1.1,
    "rank": 550,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     6
    ],
+   "price": 1600,
    "wish": 6
   },
   {
    "id": "129622",
    "name": "Love Letter",
    "added": "2023-10-25",
-   "genre": "Карточна",
    "bgg": "Love Letter",
    "year": 2012,
    "players": [
@@ -1606,21 +1433,18 @@
    "rating": 7.2,
    "weight": 1.2,
    "rank": 377,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "119632",
    "name": "Iota",
    "added": "2023-10-25",
-   "genre": "Логічна",
    "bgg": "IOTA",
    "year": 2012,
    "players": [
@@ -1635,22 +1459,18 @@
    "rating": 6.1,
    "weight": 1.9,
    "rank": 5286,
-   "types": [
-    "abstract",
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "played": true,
+   "price": 250,
    "wish": 1
   },
   {
    "id": "317124",
    "name": "Just One: Neue Begriffe",
    "added": "2023-10-25",
-   "genre": "Асоціації",
    "bgg": "Just One: Neue Begriffe",
    "year": 2020,
    "players": [
@@ -1664,21 +1484,18 @@
    "image": "https://cf.geekdo-images.com/m2ivGvpliVphWgACwmyGfw__previewthumb/img/IjrfIg8UqoaurCTGbcmOoaIFC7k=/fit-in/300x320/filters:strip_icc()/pic5618641.jpg",
    "rating": 7.6,
    "weight": 1,
-   "types": [
-    "party"
-   ],
    "best": [
     10,
     null
    ],
    "played": true,
+   "price": 750,
    "wish": 3
   },
   {
    "id": "194879",
    "name": "Not Alone",
    "added": "2023-10-25",
-   "genre": "Командна",
    "bgg": "Not Alone",
    "year": 2016,
    "players": [
@@ -1693,21 +1510,18 @@
    "rating": 7,
    "weight": 2,
    "rank": 994,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     5
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 650
   },
   {
    "id": "234477",
    "name": "Battle for Rokugan",
    "added": "2023-10-25",
-   "genre": "Стратегія",
    "bgg": "Battle for Rokugan",
    "year": 2017,
    "players": [
@@ -1722,22 +1536,18 @@
    "rating": 7.4,
    "weight": 2.7,
    "rank": 1004,
-   "types": [
-    "war",
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 1080,
    "wish": 5
   },
   {
    "id": "265736",
    "name": "Tiny Towns",
    "added": "2023-10-25",
-   "genre": "Стратегія",
    "bgg": "Tiny Towns",
    "year": 2019,
    "players": [
@@ -1752,21 +1562,18 @@
    "rating": 7.2,
    "weight": 2.1,
    "rank": 544,
-   "types": [
-    "family"
-   ],
    "best": [
     3,
     3
    ],
    "played": true,
+   "price": 1080,
    "wish": 6
   },
   {
    "id": "103343",
    "name": "A Game of Thrones: The Board Game",
    "added": "2023-10-25",
-   "genre": "Стратегія",
    "bgg": "A Game of Thrones: The Board Game (Second Edition)",
    "year": 2011,
    "players": [
@@ -1781,19 +1588,16 @@
    "rating": 7.5,
    "weight": 3.7,
    "rank": 243,
-   "types": [
-    "strategy"
-   ],
    "best": [
     6,
     6
-   ]
+   ],
+   "price": 1500
   },
   {
    "id": "5122",
    "name": "Крокодил (Charades)",
    "added": "2023-10-25",
-   "genre": "Шаради",
    "bgg": "Charades",
    "year": 1550,
    "players": [
@@ -1808,20 +1612,17 @@
    "rating": 5.1,
    "weight": 1.1,
    "rank": 31739,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     9
    ],
-   "played": true
+   "played": true,
+   "price": 50
   },
   {
    "id": "2511",
    "name": "Sherlock Holmes Consulting Detective",
    "added": "2023-10-25",
-   "genre": "Детектив",
    "bgg": "Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases",
    "year": 1981,
    "players": [
@@ -1836,21 +1637,18 @@
    "rating": 7.6,
    "weight": 2.7,
    "rank": 213,
-   "types": [
-    "thematic"
-   ],
    "best": [
     2,
     2
    ],
    "played": true,
+   "price": 1600,
    "wish": 6
   },
   {
    "id": "316554",
    "name": "Dune: Imperium",
    "added": "2023-10-25",
-   "genre": "Стратегія",
    "bgg": "Dune: Imperium",
    "year": 2020,
    "players": [
@@ -1865,21 +1663,18 @@
    "rating": 8.4,
    "weight": 3.1,
    "rank": 6,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     4
    ],
    "played": true,
+   "price": 2250,
    "wish": 5
   },
   {
    "id": "30549",
    "name": "Pandemic",
    "added": "2023-10-25",
-   "genre": "Виживання",
    "bgg": "Pandemic",
    "year": 2008,
    "players": [
@@ -1894,22 +1689,18 @@
    "rating": 7.5,
    "weight": 2.4,
    "rank": 176,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1500
   },
   {
    "id": "364760",
    "name": "Bunker",
    "added": "2023-10-25",
-   "genre": "Виживання",
    "bgg": "Bunker",
    "year": 2020,
    "players": [
@@ -1924,18 +1715,17 @@
    "rating": 5.9,
    "weight": 1.1,
    "rank": 20441,
-   "types": [],
    "best": [
     6,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 1200
   },
   {
    "id": "167791",
    "name": "Terraforming Mars",
    "added": "2023-10-25",
-   "genre": "Стратегія",
    "bgg": "Terraforming Mars",
    "year": 2016,
    "players": [
@@ -1950,20 +1740,17 @@
    "rating": 8.3,
    "weight": 3.3,
    "rank": 9,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 1200
   },
   {
    "id": "143884",
    "name": "Machi Koro",
    "added": "2023-10-25",
-   "genre": "Монополія",
    "bgg": "Machi Koro",
    "year": 2012,
    "players": [
@@ -1978,21 +1765,18 @@
    "rating": 6.6,
    "weight": 1.5,
    "rank": 1423,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 500,
    "wish": 8
   },
   {
    "id": "140535",
    "name": "Koryo",
    "added": "2023-10-25",
-   "genre": "Карткова",
    "bgg": "Koryŏ",
    "year": 2013,
    "players": [
@@ -2007,21 +1791,18 @@
    "rating": 6.6,
    "weight": 1.9,
    "rank": 3428,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     3
    ],
    "played": true,
+   "price": 300,
    "wish": 7
   },
   {
    "id": "258",
    "name": "Fluxx",
    "added": "2023-10-25",
-   "genre": "Карткова",
    "bgg": "Fluxx",
    "year": 1997,
    "players": [
@@ -2036,21 +1817,17 @@
    "rating": 5.7,
    "weight": 1.4,
    "rank": 12734,
-   "types": [
-    "party",
-    "family"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 300
   },
   {
    "id": "183394",
    "name": "Viticulture",
    "added": "2023-10-25",
-   "genre": "Економічна стратегія",
    "bgg": "Viticulture Essential Edition",
    "year": 2015,
    "players": [
@@ -2065,20 +1842,17 @@
    "rating": 8,
    "weight": 2.9,
    "rank": 47,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 2500
   },
   {
    "id": "99067",
    "name": "The Hat",
    "added": "2023-10-25",
-   "genre": "Крокодил",
    "bgg": "The Hat",
    "year": 2010,
    "players": [
@@ -2092,14 +1866,13 @@
    "image": "https://cf.geekdo-images.com/6klkhMhY9X0BcdSKjk_HZg__previewthumb/img/6AUHa3xTyg9bDHuyP8q0Bclb6_U=/fit-in/300x320/filters:strip_icc()/pic1048507.jpg",
    "rating": 5.7,
    "weight": 1,
-   "types": [],
-   "played": true
+   "played": true,
+   "price": "Безцінно"
   },
   {
    "id": "30618",
    "name": "Telephone Pictionary",
    "added": "2023-10-25",
-   "genre": "Малювання",
    "bgg": "Eat Poop You Cat",
    "players": [
     3,
@@ -2113,20 +1886,17 @@
    "rating": 7.4,
    "weight": 1.1,
    "rank": 1864,
-   "types": [
-    "party"
-   ],
    "best": [
     7,
     7
    ],
-   "played": true
+   "played": true,
+   "price": "Безцінно"
   },
   {
    "id": "33406",
    "name": "Who Am I?",
    "added": "2023-10-25",
-   "genre": "Асоціації",
    "bgg": "Who Am I?",
    "players": [
     2,
@@ -2140,20 +1910,17 @@
    "rating": 5.4,
    "weight": 1.4,
    "rank": 28199,
-   "types": [
-    "party"
-   ],
    "best": [
     3,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "463",
    "name": "Magic: The Gathering",
    "added": "2023-10-25",
-   "genre": "ККГ",
    "bgg": "Magic: The Gathering",
    "year": 1993,
    "players": [
@@ -2168,20 +1935,17 @@
    "rating": 7.6,
    "weight": 3.3,
    "rank": 169,
-   "types": [
-    "card"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": "Всі гроші"
   },
   {
    "id": "50381",
    "name": "Cards of Conflict",
    "added": "2023-10-25",
-   "genre": "Для компанії",
    "bgg": "Cards Against Humanity",
    "year": 2009,
    "players": [
@@ -2196,20 +1960,17 @@
    "rating": 5.7,
    "weight": 1.2,
    "rank": 19883,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     8
    ],
-   "played": true
+   "played": true,
+   "price": 600
   },
   {
    "id": "1927",
    "name": "Munchkin",
    "added": "2023-10-25",
-   "genre": "Пригоди",
    "bgg": "Munchkin",
    "year": 2001,
    "players": [
@@ -2224,22 +1985,18 @@
    "rating": 5.9,
    "weight": 1.8,
    "rank": 6673,
-   "types": [
-    "thematic",
-    "party"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "1115",
    "name": "Poker",
    "added": "2023-10-26",
-   "genre": "Азарт",
    "bgg": "Poker",
    "year": 1810,
    "players": [
@@ -2254,21 +2011,18 @@
    "rating": 6.7,
    "weight": 2.4,
    "rank": 1433,
-   "types": [
-    "strategy"
-   ],
    "best": [
     5,
     6
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "218603",
    "name": "Photosynthesis",
    "added": "2023-10-26",
-   "genre": "Стратегія",
    "bgg": "Photosynthesis",
    "year": 2017,
    "players": [
@@ -2283,20 +2037,17 @@
    "rating": 6.9,
    "weight": 2.3,
    "rank": 841,
-   "types": [
-    "family"
-   ],
    "best": [
     3,
     3
    ],
+   "price": 1600,
    "wish": 7
   },
   {
    "id": "268586",
    "name": "6 nimmt!",
    "added": "2023-10-26",
-   "genre": "Карточна",
    "bgg": "6 nimmt! 25 Jahre",
    "year": 2019,
    "players": [
@@ -2311,22 +2062,18 @@
    "rating": 7.2,
    "weight": 1.2,
    "rank": 1370,
-   "types": [
-    "party",
-    "family"
-   ],
    "best": [
     4,
     6
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 300
   },
   {
    "id": "147949",
    "name": "One Night Ultimate Werewolf",
    "added": "2023-10-26",
-   "genre": "Мафія",
    "bgg": "One Night Ultimate Werewolf",
    "year": 2014,
    "players": [
@@ -2341,20 +2088,17 @@
    "rating": 7,
    "weight": 1.4,
    "rank": 698,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     8
    ],
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "5432",
    "name": "Snakes and ladders",
    "added": "2023-10-27",
-   "genre": "Перегони",
    "bgg": "Chutes and Ladders",
    "year": -200,
    "players": [
@@ -2369,20 +2113,17 @@
    "rating": 2.9,
    "weight": 1.1,
    "rank": 31974,
-   "types": [
-    "kids"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 300
   },
   {
    "id": "2448",
    "name": "Kalaha (Mancala)",
    "added": "2023-10-27",
-   "genre": "Логічна",
    "bgg": "Kalah",
    "year": 1940,
    "players": [
@@ -2397,20 +2138,17 @@
    "rating": 6,
    "weight": 1.6,
    "rank": 4372,
-   "types": [
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "199561",
    "name": "Sagrada",
    "added": "2023-10-27",
-   "genre": "Стратегія",
    "bgg": "Sagrada",
    "year": 2017,
    "players": [
@@ -2425,22 +2163,18 @@
    "rating": 7.5,
    "weight": 1.9,
    "rank": 229,
-   "types": [
-    "abstract",
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "played": true,
+   "price": 1500,
    "wish": 5
   },
   {
    "id": "11901",
    "name": "Tic-tac-toe",
    "added": "2023-10-28",
-   "genre": "Стратегія",
    "bgg": "Tic-Tac-Toe",
    "year": -1300,
    "players": [
@@ -2455,21 +2189,17 @@
    "rating": 2.8,
    "weight": 1.3,
    "rank": 31973,
-   "types": [
-    "kids",
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 0
   },
   {
    "id": "2425",
    "name": "Battleship",
    "added": "2023-10-28",
-   "genre": "Стратегія",
    "bgg": "Battleship",
    "year": 1931,
    "players": [
@@ -2484,20 +2214,17 @@
    "rating": 4.8,
    "weight": 1.2,
    "rank": 31955,
-   "types": [
-    "kids"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 100
   },
   {
    "id": "174430",
    "name": "Gloomhaven",
    "added": "2023-10-28",
-   "genre": "Стратегія",
    "bgg": "Gloomhaven",
    "year": 2017,
    "players": [
@@ -2512,21 +2239,17 @@
    "rating": 8.5,
    "weight": 3.9,
    "rank": 4,
-   "types": [
-    "thematic",
-    "strategy"
-   ],
    "best": [
     3,
     3
    ],
+   "price": 7000,
    "wish": 2
   },
   {
    "id": "302723",
    "name": "Forgotten Waters",
    "added": "2023-10-28",
-   "genre": "Стратегія",
    "bgg": "Forgotten Waters",
    "year": 2020,
    "players": [
@@ -2541,20 +2264,17 @@
    "rating": 7.7,
    "weight": 2.1,
    "rank": 387,
-   "types": [
-    "thematic"
-   ],
    "best": [
     5,
     5
    ],
+   "price": 2400,
    "wish": 5
   },
   {
    "id": "1111",
    "name": "Гра в П",
    "added": "2023-10-28",
-   "genre": "Шаради",
    "bgg": "Taboo",
    "year": 1989,
    "players": [
@@ -2569,20 +2289,17 @@
    "rating": 6.3,
    "weight": 1.2,
    "rank": 2515,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 0
   },
   {
    "id": "293453",
    "name": "Міста (Word Chain)",
    "added": "2023-10-28",
-   "genre": "Шаради",
    "bgg": "Word Chain",
    "year": 2019,
    "players": [
@@ -2595,16 +2312,13 @@
    ],
    "image": "https://cf.geekdo-images.com/jVJU27nTg7xLT34bhFlr6A__previewthumb/img/7JxRlSxY9R-YEd5G-xBCF0iX_io=/fit-in/300x320/filters:strip_icc()/pic9192376.jpg",
    "rating": 6.1,
-   "types": [
-    "party"
-   ],
-   "played": true
+   "played": true,
+   "price": 0
   },
   {
    "id": "217633",
    "name": "Contact",
    "added": "2023-10-28",
-   "genre": "Шаради",
    "bgg": "Contact",
    "year": 2016,
    "players": [
@@ -2617,16 +2331,13 @@
    ],
    "image": "https://cf.geekdo-images.com/EctHQ9OMsI0JpRQ1YEDE7g__previewthumb/img/Tz66qpoZPr3jG-V_gnYOQh-KQoA=/fit-in/300x320/filters:strip_icc()/pic7439540.jpg",
    "rating": 7,
-   "types": [
-    "party"
-   ],
-   "played": true
+   "played": true,
+   "price": 0
   },
   {
    "id": "14707",
    "name": "Truth or Dare?",
    "added": "2023-10-28",
-   "genre": "Для компанії",
    "bgg": "Truth or Dare?",
    "players": [
     2,
@@ -2635,20 +2346,17 @@
    "image": "https://cf.geekdo-images.com/xXCkqcLZ0pkwHkHRnG_I0Q__previewthumb/img/kxVQ4SUJkknHDfMOHAeRybVrQtw=/fit-in/300x320/filters:strip_icc()/pic1263207.jpg",
    "rating": 3.6,
    "weight": 1,
-   "types": [
-    "party"
-   ],
    "best": [
     3,
     null
    ],
-   "played": true
+   "played": true,
+   "price": 0
   },
   {
    "id": "post-192",
    "name": "DZK",
    "added": "2023-10-28",
-   "genre": "Для компанії",
    "url": "https://youtu.be/bo0juUIbbRU?list=PLq0Xk1FDSdSKiDb9P9UplacuCwZ6cVzTz",
    "players": [
     2,
@@ -2659,15 +2367,13 @@
     99
    ],
    "played": true,
-   "types": [
-    "party"
-   ]
+   "image": "../data/photos/post-192.jpg",
+   "price": 0
   },
   {
    "id": "post-193",
    "name": "Two Truths and a Lie",
    "added": "2023-10-28",
-   "genre": "Для компанії",
    "url": "https://klaxoon.com/insight/two-truths-and-a-lie-more-great-lies-ideas-to-play-as-a-team",
    "players": [
     2,
@@ -2678,15 +2384,13 @@
     99
    ],
    "played": true,
-   "types": [
-    "party"
-   ]
+   "image": "../data/photos/post-193.jpg",
+   "price": 0
   },
   {
    "id": "36754",
    "name": "Spin the Bottle",
    "added": "2023-10-28",
-   "genre": "Для компанії",
    "bgg": "Spin the Bottle",
    "year": 1968,
    "players": [
@@ -2695,16 +2399,13 @@
    ],
    "image": "https://cf.geekdo-images.com/6us7bUd0AjWcHo_sjun63Q__previewthumb/img/D0JYlVhVqQCrBdGC7RVxoEPrTgU=/fit-in/300x320/filters:strip_icc()/pic339661.jpg",
    "rating": 4.7,
-   "types": [
-    "party"
-   ],
-   "played": true
+   "played": true,
+   "price": 0
   },
   {
    "id": "7316",
    "name": "Bingo",
    "added": "2023-10-28",
-   "genre": "Для дідів",
    "bgg": "Bingo",
    "year": 1530,
    "players": [
@@ -2719,20 +2420,17 @@
    "rating": 3.1,
    "weight": 1,
    "rank": 31970,
-   "types": [
-    "party"
-   ],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "320",
    "name": "Scrabble",
    "added": "2023-10-28",
-   "genre": "Сімейна",
    "bgg": "Scrabble",
    "year": 1948,
    "players": [
@@ -2747,20 +2445,17 @@
    "rating": 6.3,
    "weight": 2,
    "rank": 2465,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "205398",
    "name": "Citadels",
    "added": "2023-10-30",
-   "genre": "Карткова",
    "bgg": "Citadels",
    "year": 2016,
    "players": [
@@ -2775,21 +2470,18 @@
    "rating": 7.2,
    "weight": 2,
    "rank": 580,
-   "types": [
-    "family"
-   ],
    "best": [
     5,
     5
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "post-202",
    "name": "Кіномани",
    "added": "2023-11-01",
-   "genre": "Для компанії",
    "url": "https://geekach.com.ua/kinomany/",
    "players": [
     3,
@@ -2801,15 +2493,13 @@
    ],
    "own": true,
    "played": true,
-   "types": [
-    "party"
-   ]
+   "image": "../data/photos/post-202.jpg",
+   "price": 700
   },
   {
    "id": "227466",
    "name": "Break the Code",
    "added": "2023-11-01",
-   "genre": "Дедукція",
    "bgg": "Break the Code",
    "year": 2017,
    "players": [
@@ -2824,20 +2514,17 @@
    "rating": 7,
    "weight": 1.7,
    "rank": 2206,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
+   "price": 500,
    "wish": 7
   },
   {
    "id": "211940",
    "name": "Level 10",
    "added": "2023-11-01",
-   "genre": "Карткова",
    "bgg": "Level 10",
    "year": 2016,
    "players": [
@@ -2852,21 +2539,18 @@
    "rating": 6.5,
    "weight": 1.2,
    "rank": 4125,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 300
   },
   {
    "id": "1198",
    "name": "SET",
    "added": "2023-11-01",
-   "genre": "Карткова",
    "bgg": "SET",
    "year": 1988,
    "players": [
@@ -2881,21 +2565,17 @@
    "rating": 6.5,
    "weight": 1.6,
    "rank": 1919,
-   "types": [
-    "abstract",
-    "family"
-   ],
    "best": [
     3,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 100
   },
   {
    "id": "9851",
    "name": "Shut the box",
    "added": "2023-11-02",
-   "genre": "Вдача",
    "bgg": "Shut the Box",
    "year": 1750,
    "players": [
@@ -2910,20 +2590,17 @@
    "rating": 5.2,
    "weight": 1.1,
    "rank": 31874,
-   "types": [
-    "kids"
-   ],
    "best": [
     1,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 100
   },
   {
    "id": "post-207",
    "name": "Зіпсований телефон (Chinese Whispers)",
    "added": "2023-11-04",
-   "genre": "Для компанії",
    "url": "https://en.wikipedia.org/wiki/Chinese_whispers",
    "players": [
     3,
@@ -2934,15 +2611,13 @@
     10
    ],
    "played": true,
-   "types": [
-    "party"
-   ]
+   "image": "../data/photos/post-207.jpg",
+   "price": 0
   },
   {
    "id": "201406",
    "name": "OrganATTACK!",
    "added": "2023-11-04",
-   "genre": "Для компанії",
    "bgg": "OrganATTACK!",
    "year": 2016,
    "players": [
@@ -2957,20 +2632,17 @@
    "rating": 6.3,
    "weight": 1.5,
    "rank": 6444,
-   "types": [
-    "party"
-   ],
    "best": [
     4,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 600
   },
   {
    "id": "237182",
    "name": "ROOT",
    "added": "2023-11-07",
-   "genre": "Економічна",
    "bgg": "Root",
    "year": 2018,
    "players": [
@@ -2985,22 +2657,18 @@
    "rating": 8.1,
    "weight": 3.8,
    "rank": 34,
-   "types": [
-    "war",
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 2000,
    "wish": 10
   },
   {
    "id": "231665",
    "name": "FAST FORWARD: FORTRESS",
    "added": "2023-11-20",
-   "genre": "Карткова",
    "bgg": "Fast Forward: FORTRESS",
    "year": 2017,
    "players": [
@@ -3015,21 +2683,18 @@
    "rating": 6.2,
    "weight": 1.3,
    "rank": 4935,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 350,
    "wish": 7
   },
   {
    "id": "230063",
    "name": "Love Formula",
    "added": "2023-11-26",
-   "genre": "Карткова",
    "bgg": "Love Formula",
    "year": 2018,
    "players": [
@@ -3044,18 +2709,17 @@
    "rating": 6.1,
    "weight": 2,
    "rank": 22497,
-   "types": [],
    "best": [
     3,
     3
    ],
-   "own": true
+   "own": true,
+   "price": 900
   },
   {
    "id": "313010",
    "name": "Cosmic Encounter",
    "added": "2023-11-26",
-   "genre": "Стратегія",
    "bgg": "Cosmic Encounter: 42nd Anniversary Edition",
    "year": 2018,
    "players": [
@@ -3070,21 +2734,18 @@
    "rating": 8.1,
    "weight": 2.5,
    "rank": 1119,
-   "types": [
-    "strategy"
-   ],
    "best": [
     5,
     5
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 2000
   },
   {
    "id": "2243",
    "name": "Yahtzee",
    "added": "2023-12-09",
-   "genre": "Кубики",
    "bgg": "Yahtzee",
    "year": 1956,
    "players": [
@@ -3099,20 +2760,17 @@
    "rating": 5.6,
    "weight": 1.2,
    "rank": 24201,
-   "types": [
-    "family"
-   ],
    "best": [
     3,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 100
   },
   {
    "id": "220",
    "name": "High Society",
    "added": "2024-01-07",
-   "genre": "Аукціон",
    "bgg": "High Society",
    "year": 1995,
    "players": [
@@ -3127,21 +2785,18 @@
    "rating": 7.2,
    "weight": 1.5,
    "rank": 533,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     5
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "274128",
    "name": "Epic Spell Wars Of The Battle Wizards: Annihilageddon",
    "added": "2024-01-08",
-   "genre": "Колодобудівна",
    "bgg": "Epic Spell Wars of the Battle Wizards: Annihilageddon Deck-Building Game",
    "year": 2019,
    "players": [
@@ -3156,18 +2811,17 @@
    "rating": 7,
    "weight": 2.1,
    "rank": 5718,
-   "types": [],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 800
   },
   {
    "id": "265381",
    "name": "Dany",
    "added": "2024-02-17",
-   "genre": "Імпостер",
    "bgg": "DANY",
    "year": 2019,
    "players": [
@@ -3182,20 +2836,17 @@
    "rating": 6.7,
    "weight": 1.2,
    "rank": 4843,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     7
    ],
+   "price": 600,
    "wish": 9
   },
   {
    "id": "323903",
    "name": "Insert coin to play",
    "added": "2024-02-17",
-   "genre": "Малювання",
    "bgg": "Insert Coin to Play",
    "year": 2021,
    "players": [
@@ -3210,21 +2861,18 @@
    "rating": 6.6,
    "weight": 1,
    "rank": 13191,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 400
   },
   {
    "id": "269146",
    "name": "Yokai",
    "added": "2024-02-17",
-   "genre": "Командна",
    "bgg": "Yōkai",
    "year": 2019,
    "players": [
@@ -3239,22 +2887,18 @@
    "rating": 6.6,
    "weight": 1.6,
    "rank": 4328,
-   "types": [
-    "abstract",
-    "family"
-   ],
    "best": [
     3,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 400
   },
   {
    "id": "286761",
    "name": "The World Game",
    "added": "2024-02-17",
-   "genre": "Вікторина",
    "bgg": "The World Game",
    "year": 2018,
    "players": [
@@ -3269,21 +2913,18 @@
    "rating": 6.6,
    "weight": 1.5,
    "rank": 17270,
-   "types": [
-    "party"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "334590",
    "name": "For Northwood! A Solo Trick-Taking Game",
    "added": "2024-03-01",
-   "genre": "Взятки",
    "bgg": "For Northwood! A Solo Trick-Taking Game",
    "year": 2021,
    "players": [
@@ -3298,22 +2939,18 @@
    "rating": 7.7,
    "weight": 1.8,
    "rank": 433,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     1,
     1
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 400
   },
   {
    "id": "40398",
    "name": "Monopoly Deal",
    "added": "2024-04-06",
-   "genre": "Карткова",
    "bgg": "Monopoly Deal Card Game",
    "year": 2008,
    "players": [
@@ -3328,21 +2965,18 @@
    "rating": 6.3,
    "weight": 1.3,
    "rank": 2712,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 100
   },
   {
    "id": "221965",
    "name": "The Fox in the Forest",
    "added": "2024-04-06",
-   "genre": "Взятки",
    "bgg": "The Fox in the Forest",
    "year": 2017,
    "players": [
@@ -3357,21 +2991,18 @@
    "rating": 7,
    "weight": 1.6,
    "rank": 707,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "played": true,
+   "price": 400,
    "wish": 5
   },
   {
    "id": "373778",
    "name": "Burger ASAP!",
    "added": "2024-04-06",
-   "genre": "Спритність",
    "bgg": "Burger ASAP!",
    "year": 2022,
    "players": [
@@ -3386,18 +3017,17 @@
    "rating": 6.4,
    "weight": 1,
    "rank": 17055,
-   "types": [],
    "best": [
     5,
     5
    ],
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "post-228",
    "name": "Як я цього не знав?",
    "added": "2024-04-10",
-   "genre": "Вікторина",
    "url": "https://geekach.com.ua/yak-ya-tsoho-ne-znav-ukraine-edition-utsinka/",
    "players": [
     1,
@@ -3408,15 +3038,12 @@
     10
    ],
    "played": true,
-   "types": [
-    "party"
-   ]
+   "image": "../data/photos/post-228.jpg"
   },
   {
    "id": "356123",
    "name": "Turing Machine",
    "added": "2024-04-30",
-   "genre": "Логічна",
    "bgg": "Turing Machine",
    "year": 2022,
    "players": [
@@ -3431,20 +3058,17 @@
    "rating": 7.6,
    "weight": 2.5,
    "rank": 325,
-   "types": [
-    "strategy"
-   ],
    "best": [
     1,
     1
    ],
+   "price": 1500,
    "wish": 5
   },
   {
    "id": "346703",
    "name": "7 Wonders: Architects",
    "added": "2024-05-26",
-   "genre": "Сімейна",
    "bgg": "7 Wonders: Architects",
    "year": 2021,
    "players": [
@@ -3459,21 +3083,18 @@
    "rating": 7,
    "weight": 1.4,
    "rank": 818,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1900
   },
   {
    "id": "324856",
    "name": "The Crew: Mission Deep Sea",
    "added": "2024-05-26",
-   "genre": "Взятки",
    "bgg": "The Crew: Mission Deep Sea",
    "year": 2021,
    "players": [
@@ -3488,21 +3109,18 @@
    "rating": 8,
    "weight": 2.1,
    "rank": 49,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 500,
    "wish": 5
   },
   {
    "id": "225694",
    "name": "Decrypto",
    "added": "2024-05-26",
-   "genre": "Командна",
    "bgg": "Decrypto",
    "year": 2018,
    "players": [
@@ -3517,21 +3135,18 @@
    "rating": 7.8,
    "weight": 1.8,
    "rank": 116,
-   "types": [
-    "party"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 800,
    "wish": 6
   },
   {
    "id": "173346",
    "name": "7 Wonders Duel",
    "added": "2024-05-26",
-   "genre": "Стратегія",
    "bgg": "7 Wonders Duel",
    "year": 2015,
    "players": [
@@ -3546,21 +3161,18 @@
    "rating": 8.1,
    "weight": 2.2,
    "rank": 24,
-   "types": [
-    "strategy"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1300
   },
   {
    "id": "242639",
    "name": "Treasure Island",
    "added": "2024-05-26",
-   "genre": "Креслення",
    "bgg": "Treasure Island",
    "year": 2018,
    "players": [
@@ -3575,22 +3187,18 @@
    "rating": 7.2,
    "weight": 2.2,
    "rank": 860,
-   "types": [
-    "thematic",
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 2200,
    "wish": 4
   },
   {
    "id": "345972",
    "name": "Cat in the Box: Deluxe Edition",
    "added": "2024-05-31",
-   "genre": "Взятки",
    "bgg": "Cat in the Box: Deluxe Edition",
    "year": 2022,
    "players": [
@@ -3605,20 +3213,17 @@
    "rating": 7.4,
    "weight": 2.1,
    "rank": 386,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
+   "price": 1200,
    "wish": 6
   },
   {
    "id": "10799",
    "name": "Old Maid",
    "added": "2024-07-20",
-   "genre": "Дитяча",
    "bgg": "Old Maid",
    "year": 1874,
    "players": [
@@ -3633,21 +3238,18 @@
    "rating": 3.8,
    "weight": 1,
    "rank": 31961,
-   "types": [
-    "kids"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 50
   },
   {
    "id": "2065",
    "name": "Shogi",
    "added": "2024-07-31",
-   "genre": "Шахи",
    "bgg": "Shogi",
    "year": 1587,
    "players": [
@@ -3662,20 +3264,17 @@
    "rating": 7.4,
    "weight": 3.8,
    "rank": 1878,
-   "types": [
-    "abstract"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": "Безцінно"
   },
   {
    "id": "post-243",
    "name": "Між нами",
    "added": "2024-08-05",
-   "genre": "Для компанії",
    "url": "https://geekach.com.ua/mezhdu-nami-ukr/",
    "players": [
     2,
@@ -3686,16 +3285,14 @@
     99
    ],
    "played": true,
-   "types": [
-    "party"
-   ],
+   "image": "../data/photos/post-243.jpg",
+   "price": 700,
    "wish": 4
   },
   {
    "id": "post-244",
    "name": "Хто з нас?",
    "added": "2024-08-18",
-   "genre": "Для компанії",
    "url": "https://geekach.com.ua/kto-iz-nas/",
    "players": [
     2,
@@ -3706,15 +3303,13 @@
     99
    ],
    "played": true,
-   "types": [
-    "party"
-   ]
+   "image": "../data/photos/post-244.jpg",
+   "price": 400
   },
   {
    "id": "397598",
    "name": "Dune: Imperium — Uprising",
    "added": "2024-10-05",
-   "genre": "Економічна стратегія",
    "bgg": "Dune: Imperium – Uprising",
    "year": 2023,
    "players": [
@@ -3729,20 +3324,17 @@
    "rating": 8.7,
    "weight": 3.5,
    "rank": 5,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 2750
   },
   {
    "id": "120801",
    "name": "Nizam",
    "added": "2024-10-13",
-   "genre": "Стратегія, пасьянс",
    "bgg": "Nizam",
    "year": 2012,
    "players": [
@@ -3757,21 +3349,18 @@
    "rating": 6.2,
    "weight": 1.6,
    "rank": 21768,
-   "types": [
-    "strategy"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 100
   },
   {
    "id": "post-248",
    "name": "Шевченко питає. Гра про Україну",
    "added": "2024-10-13",
-   "genre": "Вікторина",
    "url": "https://geekach.com.ua/shevchenko-pytaie.-hra-pro-ukrainu/?srsltid=AfmBOorgCWMSR75tmZ-ga1LNKBIMi7vH0VZp2aZm2_Hqm-YaNI1RU_q8",
    "players": [
     2,
@@ -3782,15 +3371,13 @@
     99
    ],
    "played": true,
-   "types": [
-    "party"
-   ]
+   "image": "../data/photos/post-248.jpg",
+   "price": 800
   },
   {
    "id": "274637",
    "name": "Unmatched: Battle of Legends, Volume 1",
    "added": "2024-10-21",
-   "genre": "Unmatched",
    "bgg": "Unmatched: Battle of Legends, Volume One",
    "year": 2019,
    "players": [
@@ -3805,21 +3392,18 @@
    "rating": 7.7,
    "weight": 2,
    "rank": 307,
-   "types": [
-    "strategy"
-   ],
    "best": [
     2,
     2
    ],
    "played": true,
-   "own": true
+   "own": true,
+   "price": 1500
   },
   {
    "id": "253664",
    "name": "Taco Cat Goat Cheese Pizza",
    "added": "2024-11-03",
-   "genre": "Спритність",
    "bgg": "Taco Cat Goat Cheese Pizza",
    "year": 2018,
    "players": [
@@ -3834,20 +3418,17 @@
    "rating": 6.4,
    "weight": 1,
    "rank": 2472,
-   "types": [
-    "party"
-   ],
    "best": [
     4,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 300
   },
   {
    "id": "356907",
    "name": "Mascarade (second edition)",
    "added": "2024-11-03",
-   "genre": "Мафія",
    "bgg": "Mascarade (Second Edition)",
    "year": 2021,
    "players": [
@@ -3862,18 +3443,17 @@
    "rating": 6.7,
    "weight": 1.4,
    "rank": 6452,
-   "types": [],
    "best": [
     7,
     8
    ],
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "195043",
    "name": "Welcome Back to the Dungeon",
    "added": "2024-11-03",
-   "genre": "Блеф",
    "bgg": "Welcome Back to the Dungeon",
    "year": 2016,
    "players": [
@@ -3888,21 +3468,18 @@
    "rating": 6.7,
    "weight": 1.3,
    "rank": 2019,
-   "types": [
-    "family"
-   ],
    "best": [
     3,
     4
    ],
    "played": true,
+   "price": 600,
    "wish": 4
   },
   {
    "id": "169654",
    "name": "Deep Sea Adventure",
    "added": "2024-11-04",
-   "genre": "Кубики, удача",
    "bgg": "Deep Sea Adventure",
    "year": 2014,
    "players": [
@@ -3917,20 +3494,17 @@
    "rating": 6.9,
    "weight": 1.2,
    "rank": 962,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 300
   },
   {
    "id": "164928",
    "name": "Orleans",
    "added": "2024-11-10",
-   "genre": "Економічна стратегія",
    "bgg": "Orléans",
    "year": 2014,
    "players": [
@@ -3945,21 +3519,18 @@
    "rating": 8,
    "weight": 3,
    "rank": 35,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 2000,
    "wish": 5
   },
   {
    "id": "373106",
    "name": "Sky team",
    "added": "2024-11-14",
-   "genre": "Кооператив",
    "bgg": "Sky Team",
    "year": 2023,
    "players": [
@@ -3974,21 +3545,17 @@
    "rating": 8.1,
    "weight": 2,
    "rank": 32,
-   "types": [
-    "thematic",
-    "family"
-   ],
    "best": [
     2,
     2
    ],
+   "price": 1300,
    "wish": 7
   },
   {
    "id": "363648",
    "name": "Steps",
    "added": "2024-11-15",
-   "genre": "Дженга",
    "bgg": "Steps",
    "year": 2022,
    "players": [
@@ -4001,14 +3568,13 @@
    ],
    "image": "https://cf.geekdo-images.com/-2jHfeJRp1u_V0Snfxn-fQ__previewthumb/img/B4_nuWa_QfrQmUD2xaUPaEzCJPw=/fit-in/300x320/filters:strip_icc()/pic6904322.jpg",
    "rating": 6.7,
-   "types": [],
-   "played": true
+   "played": true,
+   "price": 2000
   },
   {
    "id": "148228",
    "name": "Splendor",
    "added": "2024-11-28",
-   "genre": "Сімейна",
    "bgg": "Splendor",
    "year": 2014,
    "players": [
@@ -4023,21 +3589,18 @@
    "rating": 7.4,
    "weight": 1.8,
    "rank": 245,
-   "types": [
-    "family"
-   ],
    "best": [
     3,
     3
    ],
    "played": true,
+   "price": 1400,
    "wish": 5
   },
   {
    "id": "364073",
    "name": "Splendor Duel",
    "added": "2024-11-28",
-   "genre": "Дуель",
    "bgg": "Splendor Duel",
    "year": 2022,
    "players": [
@@ -4052,21 +3615,17 @@
    "rating": 7.9,
    "weight": 2,
    "rank": 110,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     2,
     2
    ],
+   "price": 900,
    "wish": 5
   },
   {
    "id": "post-283",
    "name": "The City of hundred bridges",
    "added": "2024-12-02",
-   "genre": "Сімейна",
    "url": "https://www.zs18.wroc.pl/2016/06/24/gra-planszowa-autorstwa-naszych-uczniow-podbija-europe/",
    "players": [
     2,
@@ -4077,15 +3636,13 @@
     60
    ],
    "own": true,
-   "types": [
-    "family"
-   ]
+   "image": "../data/photos/post-283.jpg",
+   "price": 500
   },
   {
    "id": "257499",
    "name": "Arkham Horror",
    "added": "2024-12-06",
-   "genre": "Кооперативний горор-бойовик",
    "bgg": "Arkham Horror (Third Edition)",
    "year": 2018,
    "players": [
@@ -4100,20 +3657,17 @@
    "rating": 7.7,
    "weight": 3.4,
    "rank": 357,
-   "types": [
-    "thematic"
-   ],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 3250
   },
   {
    "id": "287084",
    "name": "Oriflamme",
    "added": "2025-01-02",
-   "genre": "Блеф",
    "bgg": "Oriflamme",
    "year": 2019,
    "players": [
@@ -4128,22 +3682,18 @@
    "rating": 7.1,
    "weight": 1.7,
    "rank": 1240,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "313261",
    "name": "Oriflamme: Ablaze",
    "added": "2025-01-02",
-   "genre": "Блеф",
    "bgg": "Oriflamme: Ablaze",
    "year": 2020,
    "players": [
@@ -4158,22 +3708,18 @@
    "rating": 7.2,
    "weight": 2.2,
    "rank": 3793,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "352981",
    "name": "Oriflamme: Alliance",
    "added": "2025-01-02",
-   "genre": "Блеф",
    "bgg": "Oriflamme: Alliance",
    "year": 2022,
    "players": [
@@ -4188,19 +3734,18 @@
    "rating": 7.1,
    "weight": 2.3,
    "rank": 8462,
-   "types": [],
    "best": [
     3,
     3
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "169062",
    "name": "Monsters vs. Heroes: Victorian Nightmares",
    "added": "2025-02-16",
-   "genre": "Карткова",
    "bgg": "Monsters vs. Heroes: Victorian Nightmares",
    "year": 2015,
    "players": [
@@ -4215,18 +3760,17 @@
    "rating": 6.1,
    "weight": 1.3,
    "rank": 11036,
-   "types": [],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "319263",
    "name": "One Card Dungeon",
    "added": "2025-03-25",
-   "genre": "Соло",
    "bgg": "One Card Dungeon",
    "year": 2021,
    "players": [
@@ -4241,21 +3785,18 @@
    "rating": 6.7,
    "weight": 1.5,
    "rank": 4822,
-   "types": [
-    "strategy"
-   ],
    "best": [
     1,
     1
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "244522",
    "name": "That's Pretty Clever!",
    "added": "2025-07-24",
-   "genre": "Кубики",
    "bgg": "That's Pretty Clever!",
    "year": 2018,
    "players": [
@@ -4270,21 +3811,18 @@
    "rating": 7.5,
    "weight": 1.9,
    "rank": 208,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "372559",
    "name": "Spots",
    "added": "2025-07-24",
-   "genre": "Кубики",
    "bgg": "Spots",
    "year": 2022,
    "players": [
@@ -4299,21 +3837,18 @@
    "rating": 7.1,
    "weight": 1.3,
    "rank": 888,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     3
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "351077",
    "name": "Call to Adventure: Epic Origins",
    "added": "2025-08-02",
-   "genre": "Амерітреш",
    "bgg": "Call to Adventure: Epic Origins",
    "year": 2022,
    "players": [
@@ -4328,20 +3863,17 @@
    "rating": 7.5,
    "weight": 2.2,
    "rank": 3095,
-   "types": [
-    "thematic"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 1750
   },
   {
    "id": "263918",
    "name": "Cartographers",
    "added": "2025-08-31",
-   "genre": "Малування",
    "bgg": "Cartographers",
    "year": 2019,
    "players": [
@@ -4356,21 +3888,18 @@
    "rating": 7.5,
    "weight": 1.9,
    "rank": 188,
-   "types": [
-    "family"
-   ],
    "best": [
     3,
     4
    ],
    "played": true,
+   "price": 850,
    "wish": 5
   },
   {
    "id": "240980",
    "name": "Blood on the Clocktower",
    "added": "2025-08-31",
-   "genre": "Мафія",
    "bgg": "Blood on the Clocktower",
    "year": 2022,
    "players": [
@@ -4385,21 +3914,17 @@
    "rating": 8.3,
    "weight": 3,
    "rank": 62,
-   "types": [
-    "strategy",
-    "party"
-   ],
    "best": [
     9,
     12
    ],
-   "played": true
+   "played": true,
+   "price": 6000
   },
   {
    "id": "369634",
    "name": "Smitten",
    "added": "2025-09-02",
-   "genre": "Кооператив",
    "bgg": "Smitten",
    "year": 2022,
    "players": [
@@ -4414,21 +3939,18 @@
    "rating": 6.3,
    "weight": 1.2,
    "rank": 6475,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "played": true,
+   "price": 200,
    "wish": 3
   },
   {
    "id": "198740",
    "name": "Lovecraft Letter",
    "added": "2025-09-02",
-   "genre": "Карткова",
    "bgg": "Lovecraft Letter",
    "year": 2017,
    "players": [
@@ -4443,21 +3965,17 @@
    "rating": 7.2,
    "weight": 1.4,
    "rank": 954,
-   "types": [
-    "party",
-    "family"
-   ],
    "best": [
     4,
     5
    ],
-   "played": true
+   "played": true,
+   "price": 800
   },
   {
    "id": "353470",
    "name": "Star Wars: Jabba's Palace – A Love Letter Game",
    "added": "2025-09-02",
-   "genre": "Карткова",
    "bgg": "Star Wars: Jabba's Palace – A Love Letter Game",
    "year": 2022,
    "players": [
@@ -4472,20 +3990,17 @@
    "rating": 7.2,
    "weight": 1.3,
    "rank": 1347,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     5
    ],
-   "played": true
+   "played": true,
+   "price": 600
   },
   {
    "id": "353545",
    "name": "Next Station: London",
    "added": "2025-09-07",
-   "genre": "Малювання",
    "bgg": "Next Station: London",
    "year": 2022,
    "players": [
@@ -4500,21 +4015,18 @@
    "rating": 7.4,
    "weight": 1.5,
    "rank": 583,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 600
   },
   {
    "id": "378476",
    "name": "Mycelia",
    "added": "2025-09-19",
-   "genre": "Сімейна",
    "bgg": "Mycelia",
    "year": 2024,
    "players": [
@@ -4529,21 +4041,18 @@
    "rating": 7.3,
    "weight": 2.5,
    "rank": 2329,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     4
    ],
    "played": true,
+   "price": 2000,
    "wish": 7
   },
   {
    "id": "40692",
    "name": "Small World",
    "added": "2025-09-21",
-   "genre": "Стратегія",
    "bgg": "Small World",
    "year": 2009,
    "players": [
@@ -4558,22 +4067,18 @@
    "rating": 7.2,
    "weight": 2.3,
    "rank": 417,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 2500,
    "wish": 7
   },
   {
    "id": "371942",
    "name": "The White Castle",
    "added": "2025-10-12",
-   "genre": "Стратегія",
    "bgg": "The White Castle",
    "year": 2023,
    "players": [
@@ -4588,21 +4093,18 @@
    "rating": 8,
    "weight": 3.1,
    "rank": 72,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     3
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1375
   },
   {
    "id": "391834",
    "name": "SpellBook",
    "added": "2025-10-16",
-   "genre": "Сімейна",
    "bgg": "SpellBook",
    "year": 2023,
    "players": [
@@ -4617,21 +4119,18 @@
    "rating": 6.5,
    "weight": 2.1,
    "rank": 3591,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
    "played": true,
+   "price": 1500,
    "wish": 5
   },
   {
    "id": "242324",
    "name": "Stew",
    "added": "2025-11-08",
-   "genre": "Карткова",
    "bgg": "Stew",
    "year": 2018,
    "players": [
@@ -4646,20 +4145,16 @@
    "rating": 6.6,
    "weight": 1.2,
    "rank": 4717,
-   "types": [
-    "party",
-    "family"
-   ],
    "best": [
     2,
     2
-   ]
+   ],
+   "price": 300
   },
   {
    "id": "423560",
    "name": "Borscht",
    "added": "2025-11-08",
-   "genre": "Сімейна",
    "bgg": "Борщ (Borscht)",
    "year": 2024,
    "players": [
@@ -4674,20 +4169,17 @@
    "rating": 7.8,
    "weight": 1.6,
    "rank": 14147,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 850
   },
   {
    "id": "447305",
    "name": "Inis",
    "added": "2025-11-15",
-   "genre": "Стратегія",
    "bgg": "Inis: Legendary Edition",
    "year": 2025,
    "players": [
@@ -4701,21 +4193,18 @@
    "image": "https://cf.geekdo-images.com/z1vXPTeD6zFQE8awU_HEKg__previewthumb/img/cAqKiyEkvjS1q4Uy2UvvVbf-ydo=/fit-in/300x320/filters:strip_icc()/pic8906959.jpg",
    "rating": 8.5,
    "weight": 3,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
    "played": true,
+   "price": 5000,
    "wish": 9
   },
   {
    "id": "348447",
    "name": "Hens",
    "added": "2025-11-23",
-   "genre": "Сімейна",
    "bgg": "Hens",
    "year": 2023,
    "players": [
@@ -4730,21 +4219,18 @@
    "rating": 6.8,
    "weight": 1.8,
    "rank": 3265,
-   "types": [
-    "abstract"
-   ],
    "best": [
     3,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 500
   },
   {
    "id": "15512",
    "name": "Diamant",
    "added": "2025-11-26",
-   "genre": "Удача",
    "bgg": "Diamant",
    "year": 2005,
    "players": [
@@ -4759,21 +4245,17 @@
    "rating": 6.8,
    "weight": 1.1,
    "rank": 909,
-   "types": [
-    "party",
-    "family"
-   ],
    "best": [
     6,
     8
    ],
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "427084",
    "name": "Superstore 3000",
    "added": "2025-12-13",
-   "genre": "Стратегія",
    "bgg": "Superstore 3000",
    "year": 2024,
    "players": [
@@ -4788,21 +4270,18 @@
    "rating": 6.4,
    "weight": 2,
    "rank": 7004,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     3
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1500
   },
   {
    "id": "434222",
    "name": "Gwent: The Legendary Card Game",
    "added": "2025-12-13",
-   "genre": "Карткова",
    "bgg": "Gwent: The Legendary Card Game",
    "year": 2025,
    "players": [
@@ -4817,20 +4296,17 @@
    "rating": 7.5,
    "weight": 1.9,
    "rank": 3255,
-   "types": [
-    "card"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 1700
   },
   {
    "id": "285967",
    "name": "Ankh: Gods of Egypt",
    "added": "2025-12-26",
-   "genre": "Стратегія",
    "bgg": "Ankh: Gods of Egypt",
    "year": 2021,
    "players": [
@@ -4845,20 +4321,17 @@
    "rating": 7.7,
    "weight": 3.1,
    "rank": 258,
-   "types": [
-    "strategy"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 4300
   },
   {
    "id": "223321",
    "name": "Detective: A Modern Crime Board Game",
    "added": "2025-12-26",
-   "genre": "Детектив",
    "bgg": "Detective: A Modern Crime Board Game",
    "year": 2018,
    "players": [
@@ -4873,20 +4346,17 @@
    "rating": 7.6,
    "weight": 2.7,
    "rank": 358,
-   "types": [
-    "thematic"
-   ],
    "best": [
     2,
     2
    ],
-   "own": true
+   "own": true,
+   "price": 2050
   },
   {
    "id": "298638",
    "name": "Sheriff of Nottingham",
    "added": "2026-01-18",
-   "genre": "Блеф",
    "bgg": "Sheriff of Nottingham: 2nd Edition",
    "year": 2020,
    "players": [
@@ -4901,19 +4371,16 @@
    "rating": 7.2,
    "weight": 1.7,
    "rank": 1270,
-   "types": [
-    "party"
-   ],
    "best": [
     5,
     5
-   ]
+   ],
+   "price": 1900
   },
   {
    "id": "447243",
    "name": "Duel for Cardia",
    "added": "2026-01-18",
-   "genre": "Карткова",
    "bgg": "Duel for Cardia",
    "year": 2025,
    "players": [
@@ -4928,21 +4395,17 @@
    "rating": 7.5,
    "weight": 1.8,
    "rank": 673,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 600
   },
   {
    "id": "434906",
    "name": "Tag Team",
    "added": "2026-01-18",
-   "genre": "Карткова",
    "bgg": "Tag Team",
    "year": 2025,
    "players": [
@@ -4957,20 +4420,17 @@
    "rating": 7.6,
    "weight": 2.1,
    "rank": 641,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "28720",
    "name": "Brass: Lancashire",
    "added": "2026-02-01",
-   "genre": "Економічна",
    "bgg": "Brass: Lancashire",
    "year": 2007,
    "players": [
@@ -4985,21 +4445,18 @@
    "rating": 8.2,
    "weight": 3.8,
    "rank": 22,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 2500
   },
   {
    "id": "277659",
    "name": "Final Girl",
    "added": "2026-02-04",
-   "genre": "Трилер",
    "bgg": "Final Girl Core Box",
    "year": 2021,
    "players": [
@@ -5014,21 +4471,18 @@
    "rating": 8.2,
    "weight": 2.8,
    "rank": 93,
-   "types": [
-    "thematic"
-   ],
    "best": [
     1,
     1
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "329082",
    "name": "Radlands",
    "added": "2026-02-10",
-   "genre": "Дуель",
    "bgg": "Radlands",
    "year": 2021,
    "players": [
@@ -5043,20 +4497,17 @@
    "rating": 7.7,
    "weight": 2.3,
    "rank": 220,
-   "types": [
-    "strategy"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "194594",
    "name": "Dice Forge",
    "added": "2026-02-10",
-   "genre": "Кубики",
    "bgg": "Dice Forge",
    "year": 2017,
    "players": [
@@ -5071,20 +4522,17 @@
    "rating": 7.2,
    "weight": 2,
    "rank": 509,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 2100
   },
   {
    "id": "260300",
    "name": "Dungeon Mayhem",
    "added": "2026-02-11",
-   "genre": "Карткова",
    "bgg": "Dungeon Mayhem",
    "year": 2018,
    "players": [
@@ -5099,20 +4547,17 @@
    "rating": 6.8,
    "weight": 1.1,
    "rank": 1936,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 450
   },
   {
    "id": "137014",
    "name": "Professor Tempus",
    "added": "2026-02-11",
-   "genre": "Карткова",
    "bgg": "Professor Tempus",
    "year": 2013,
    "players": [
@@ -5127,18 +4572,17 @@
    "rating": 5.1,
    "weight": 1.1,
    "rank": 29107,
-   "types": [],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 300
   },
   {
    "id": "205896",
    "name": "Rising Sun",
    "added": "2026-03-04",
-   "genre": "Стратегія",
    "bgg": "Rising Sun",
    "year": 2018,
    "players": [
@@ -5153,20 +4597,17 @@
    "rating": 7.7,
    "weight": 3.3,
    "rank": 156,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     5
    ],
-   "played": true
+   "played": true,
+   "price": 4300
   },
   {
    "id": "post-323",
    "name": "2061m",
    "added": "2026-03-19",
-   "genre": "Перегони",
    "url": "https://www.gorgany.com/nastilna-hra-dlya-mandrivnykiv-2061.html",
    "players": [
     2,
@@ -5177,13 +4618,13 @@
     30
    ],
    "played": true,
-   "types": []
+   "price": 1000,
+   "image": "https://www.gorgany.com/pub/media/catalog/product/g/a/game_2061_1_23_445c.jpg"
   },
   {
    "id": "300905",
    "name": "Top Ten",
    "added": "2026-03-19",
-   "genre": "Кооператив",
    "bgg": "Top Ten",
    "year": 2020,
    "players": [
@@ -5198,20 +4639,17 @@
    "rating": 7.4,
    "weight": 1.1,
    "rank": 810,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     7
    ],
-   "played": true
+   "played": true,
+   "price": 800
   },
   {
    "id": "143741",
    "name": "Bang! The Dice Game",
    "added": "2026-03-27",
-   "genre": "Для компанії",
    "bgg": "BANG! The Dice Game",
    "year": 2013,
    "players": [
@@ -5226,20 +4664,17 @@
    "rating": 6.9,
    "weight": 1.3,
    "rank": 905,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     7
    ],
-   "played": true
+   "played": true,
+   "price": 850
   },
   {
    "id": "147151",
    "name": "Concept",
    "added": "2026-04-06",
-   "genre": "Творча",
    "bgg": "Concept",
    "year": 2013,
    "players": [
@@ -5254,19 +4689,16 @@
    "rating": 6.7,
    "weight": 1.4,
    "rank": 1165,
-   "types": [
-    "party"
-   ],
    "best": [
     6,
     6
-   ]
+   ],
+   "price": 1600
   },
   {
    "id": "307002",
    "name": "Regicide",
    "added": "2026-04-08",
-   "genre": "Карткова",
    "bgg": "Regicide",
    "year": 2020,
    "players": [
@@ -5281,20 +4713,17 @@
    "rating": 7.4,
    "weight": 2,
    "rank": 541,
-   "types": [
-    "strategy"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 300
   },
   {
    "id": "post-328",
    "name": "At The Crossroads",
    "added": "2026-04-11",
-   "genre": "Для компанії",
    "url": "https://sss-ua.org/en/projects/board-game-at-the-crossroads/?cn-reloaded=1",
    "players": [
     1,
@@ -5305,15 +4734,13 @@
     30
    ],
    "own": true,
-   "types": [
-    "party"
-   ]
+   "price": 0,
+   "image": "https://sss-ua.org/wp-content/uploads/2024/04/IMG_7178-768x512.jpg"
   },
   {
    "id": "122515",
    "name": "Keyflower",
    "added": "2026-04-14",
-   "genre": "Економічна",
    "bgg": "Keyflower",
    "year": 2012,
    "players": [
@@ -5328,20 +4755,17 @@
    "rating": 7.7,
    "weight": 3.3,
    "rank": 137,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 2000
   },
   {
    "id": "456658",
    "name": "Good Doctor",
    "added": "2026-04-17",
-   "genre": "Сімейна",
    "bgg": "Добрий лікар (Good Doctor)",
    "year": 2025,
    "players": [
@@ -5355,19 +4779,16 @@
    "image": "https://cf.geekdo-images.com/wXAMXTbqVaiwPovxefyWww__previewthumb/img/DSoK2eO-Z55Ym9E1paZeEQSweeA=/fit-in/300x320/filters:strip_icc()/pic9173684.jpg",
    "rating": 7.7,
    "weight": 2,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
-   ]
+   ],
+   "price": 300
   },
   {
    "id": "170216",
    "name": "Blood Rage",
    "added": "2026-04-17",
-   "genre": "Стратегія",
    "bgg": "Blood Rage",
    "year": 2015,
    "players": [
@@ -5382,20 +4803,17 @@
    "rating": 7.9,
    "weight": 2.9,
    "rank": 70,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 3800
   },
   {
    "id": "367966",
    "name": "Endeavor: Deep Sea",
    "added": "2026-04-19",
-   "genre": "Стратегія",
    "bgg": "Endeavor: Deep Sea",
    "year": 2024,
    "players": [
@@ -5410,20 +4828,17 @@
    "rating": 8.2,
    "weight": 2.9,
    "rank": 61,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 2800
   },
   {
    "id": "385610",
    "name": "Kutná Hora: The City of Silver",
    "added": "2026-04-19",
-   "genre": "Стратегія",
    "bgg": "Kutná Hora: The City of Silver",
    "year": 2023,
    "players": [
@@ -5438,20 +4853,17 @@
    "rating": 7.7,
    "weight": 3.3,
    "rank": 486,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 2800
   },
   {
    "id": "236457",
    "name": "Architects of the West Kingdom",
    "added": "2026-04-25",
-   "genre": "Стратегія",
    "bgg": "Architects of the West Kingdom",
    "year": 2018,
    "players": [
@@ -5466,20 +4878,17 @@
    "rating": 7.7,
    "weight": 2.8,
    "rank": 134,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 1300
   },
   {
    "id": "266192",
    "name": "Wingspan",
    "added": "2026-04-26",
-   "genre": "Стратегія",
    "bgg": "Wingspan",
    "year": 2019,
    "players": [
@@ -5494,21 +4903,17 @@
    "rating": 8,
    "weight": 2.5,
    "rank": 40,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 2600
   },
   {
    "id": "286749",
    "name": "Hansa Teutonica",
    "added": "2026-05-01",
-   "genre": "Стратегія",
    "bgg": "Hansa Teutonica: Big Box",
    "year": 2020,
    "players": [
@@ -5522,20 +4927,17 @@
    "image": "https://cf.geekdo-images.com/qickPeokpmzZN2pAx1cdUA__previewthumb/img/h9RJ9jCkCA6zStu8WFIQZ52ESCs=/fit-in/300x320/filters:strip_icc()/pic5441398.jpg",
    "rating": 8.4,
    "weight": 3,
-   "types": [
-    "strategy"
-   ],
    "best": [
     5,
     5
    ],
-   "played": true
+   "played": true,
+   "price": 2000
   },
   {
    "id": "391163",
    "name": "Forest Shuffle",
    "added": "2026-05-01",
-   "genre": "Сімейна",
    "bgg": "Forest Shuffle",
    "year": 2023,
    "players": [
@@ -5550,21 +4952,17 @@
    "rating": 7.7,
    "weight": 2.2,
    "rank": 149,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 1200
   },
   {
    "id": "380619",
    "name": "Cyclades",
    "added": "2026-05-08",
-   "genre": "Стратегія",
    "bgg": "Cyclades: Legendary Edition",
    "year": 2024,
    "players": [
@@ -5579,20 +4977,17 @@
    "rating": 8.1,
    "weight": 2.8,
    "rank": 528,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     5
    ],
-   "played": true
+   "played": true,
+   "price": 3250
   },
   {
    "id": "331401",
    "name": "Dog Park",
    "added": "2026-05-17",
-   "genre": "Сімейна",
    "bgg": "Dog Park",
    "year": 2022,
    "players": [
@@ -5607,20 +5002,17 @@
    "rating": 6.9,
    "weight": 2.2,
    "rank": 1911,
-   "types": [
-    "family"
-   ],
    "best": [
     3,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 2350
   },
   {
    "id": "199792",
    "name": "Everdell",
    "added": "2026-05-19",
-   "genre": "Стратегія",
    "bgg": "Everdell",
    "year": 2018,
    "players": [
@@ -5635,21 +5027,17 @@
    "rating": 8,
    "weight": 2.8,
    "rank": 48,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 2750
   },
   {
    "id": "241477",
    "name": "Karak",
    "added": "2026-05-21",
-   "genre": "Пригода",
    "bgg": "Karak",
    "year": 2017,
    "players": [
@@ -5664,21 +5052,17 @@
    "rating": 7.2,
    "weight": 1.3,
    "rank": 1416,
-   "types": [
-    "kids",
-    "family"
-   ],
    "best": [
     3,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 2000
   },
   {
    "id": "70323",
    "name": "King of Tokyo",
    "added": "2026-05-29",
-   "genre": "Кубики",
    "bgg": "King of Tokyo",
    "year": 2011,
    "players": [
@@ -5693,20 +5077,17 @@
    "rating": 7.1,
    "weight": 1.5,
    "rank": 512,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     5
    ],
-   "played": true
+   "played": true,
+   "price": 1500
   },
   {
    "id": "325414",
    "name": "Happy Little Dinosaurs",
    "added": "2026-05-29",
-   "genre": "Карткова",
    "bgg": "Happy Little Dinosaurs",
    "year": 2021,
    "players": [
@@ -5721,20 +5102,17 @@
    "rating": 6.1,
    "weight": 1.4,
    "rank": 4687,
-   "types": [
-    "party"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "331635",
    "name": "Kameloot",
    "added": "2026-06-17",
-   "genre": "Карткова",
    "bgg": "Kameloot",
    "year": 2021,
    "players": [
@@ -5749,20 +5127,17 @@
    "rating": 6.7,
    "weight": 1.3,
    "rank": 6558,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 600
   },
   {
    "id": "315066",
    "name": "Dirty Money: The Money Laundering Game",
    "added": "2026-06-17",
-   "genre": "Сімейна",
    "bgg": "Dirty Money: The Money Laundering Game",
    "year": 2021,
    "players": [
@@ -5777,20 +5152,17 @@
    "rating": 5.9,
    "weight": 2,
    "rank": 25698,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 800
   },
   {
    "id": "293665",
    "name": "Ensemble",
    "added": "2026-06-18",
-   "genre": "Командна",
    "bgg": "Ensemble",
    "year": 2021,
    "players": [
@@ -5805,20 +5177,17 @@
    "rating": 6.7,
    "weight": 1,
    "rank": 5414,
-   "types": [
-    "party"
-   ],
    "best": [
     5,
     8
    ],
-   "played": true
+   "played": true,
+   "price": 700
   },
   {
    "id": "329588",
    "name": "Chili Mafia",
    "added": "2026-06-18",
-   "genre": "Карткова",
    "bgg": "Chili Mafia",
    "year": 2022,
    "players": [
@@ -5833,18 +5202,17 @@
    "rating": 6.9,
    "weight": 1.8,
    "rank": 11874,
-   "types": [],
    "best": [
     5,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 800
   },
   {
    "id": "300753",
    "name": "Cross Clues",
    "added": "2026-06-19",
-   "genre": "Командна",
    "bgg": "Cross Clues",
    "year": 2020,
    "players": [
@@ -5859,20 +5227,17 @@
    "rating": 7.2,
    "weight": 1.1,
    "rank": 1106,
-   "types": [
-    "party"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 600
   },
   {
    "id": "180020",
    "name": "Virus!",
    "added": "2026-06-20",
-   "genre": "Для компанії",
    "bgg": "Virus!",
    "year": 2015,
    "players": [
@@ -5887,15 +5252,12 @@
    "rating": 6.7,
    "weight": 1.1,
    "rank": 1947,
-   "types": [
-    "party",
-    "family"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 200
   },
   {
    "id": "141991",
@@ -5915,8 +5277,8 @@
    "rating": 4.3,
    "weight": 1,
    "rank": 30713,
-   "types": [],
-   "own": true
+   "own": true,
+   "price": 300
   },
   {
    "id": "338902",
@@ -5936,12 +5298,12 @@
    "rating": 6.3,
    "weight": 1.9,
    "rank": 15652,
-   "types": [],
    "best": [
     6,
     6
    ],
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "395636",
@@ -5961,12 +5323,12 @@
    "rating": 7.6,
    "weight": 2.4,
    "rank": 12355,
-   "types": [],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 1000
   },
   {
    "id": "344177",
@@ -5986,12 +5348,12 @@
    "rating": 5.6,
    "weight": 1.2,
    "rank": 27510,
-   "types": [],
    "best": [
     3,
     3
    ],
-   "own": true
+   "own": true,
+   "price": 500
   },
   {
    "id": "331106",
@@ -6011,14 +5373,12 @@
    "rating": 7.9,
    "weight": 2.9,
    "rank": 333,
-   "types": [
-    "thematic"
-   ],
    "best": [
     2,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 6000
   },
   {
    "id": "124361",
@@ -6038,14 +5398,12 @@
    "rating": 8.1,
    "weight": 3,
    "rank": 30,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 2000
   },
   {
    "id": "391137",
@@ -6065,14 +5423,12 @@
    "rating": 8.3,
    "weight": 4,
    "rank": 96,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 5000
   },
   {
    "id": "272739",
@@ -6092,14 +5448,12 @@
    "rating": 7.5,
    "weight": 4,
    "rank": 1013,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 2800
   },
   {
    "id": "245654",
@@ -6119,14 +5473,12 @@
    "rating": 7.1,
    "weight": 1.5,
    "rank": 646,
-   "types": [
-    "family"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 750
   },
   {
    "id": "298231",
@@ -6146,14 +5498,12 @@
    "rating": 7.7,
    "weight": 2.2,
    "rank": 710,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 3850
   },
   {
    "id": "298069",
@@ -6173,14 +5523,12 @@
    "rating": 7.4,
    "weight": 2.2,
    "rank": 523,
-   "types": [
-    "family"
-   ],
    "best": [
     3,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 2000
   },
   {
    "id": "98778",
@@ -6200,14 +5548,12 @@
    "rating": 7,
    "weight": 1.7,
    "rank": 606,
-   "types": [
-    "family"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 350
   },
   {
    "id": "17223",
@@ -6227,14 +5573,12 @@
    "rating": 6.7,
    "weight": 3.5,
    "rank": 1968,
-   "types": [
-    "thematic"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 5000
   },
   {
    "id": "131357",
@@ -6254,14 +5598,12 @@
    "rating": 7,
    "weight": 1.4,
    "rank": 729,
-   "types": [
-    "party"
-   ],
    "best": [
     5,
     5
    ],
-   "played": true
+   "played": true,
+   "price": 300
   },
   {
    "id": "184921",
@@ -6281,15 +5623,12 @@
    "rating": 7.4,
    "weight": 2.3,
    "rank": 399,
-   "types": [
-    "strategy",
-    "family"
-   ],
    "best": [
     3,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 2250
   },
   {
    "id": "274124",
@@ -6309,14 +5648,12 @@
    "rating": 7.5,
    "weight": 2.8,
    "rank": 1306,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
-   "played": true
+   "played": true,
+   "price": 3000
   },
   {
    "id": "64404",
@@ -6334,7 +5671,6 @@
    "image": "https://cf.geekdo-images.com/zDuA37hSodVgpLwB_ThswQ__previewthumb/img/QIwT1_2Ww2mzz4dHNM7AqMSzNKY=/fit-in/300x320/filters:strip_icc()/pic6484692.jpg",
    "rating": 6.1,
    "weight": 1,
-   "types": [],
    "played": true
   },
   {
@@ -6355,14 +5691,12 @@
    "rating": 8.2,
    "weight": 2.5,
    "rank": 44,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 2000
   },
   {
    "id": "312484",
@@ -6382,9 +5716,6 @@
    "rating": 8.1,
    "weight": 2.9,
    "rank": 29,
-   "types": [
-    "strategy"
-   ],
    "best": [
     3,
     3
@@ -6409,15 +5740,13 @@
    "rating": 8.1,
    "weight": 3.5,
    "rank": 27,
-   "types": [
-    "strategy"
-   ],
    "best": [
     4,
     4
    ],
    "own": true,
-   "played": true
+   "played": true,
+   "price": 4000
   },
   {
    "id": "293835",
@@ -6437,14 +5766,12 @@
    "rating": 7.5,
    "weight": 2.2,
    "rank": 1453,
-   "types": [
-    "thematic"
-   ],
    "best": [
     2,
     2
    ],
-   "played": true
+   "played": true,
+   "price": 2800
   },
   {
    "id": "414317",
@@ -6464,15 +5791,12 @@
    "rating": 8,
    "weight": 2,
    "rank": 51,
-   "types": [
-    "abstract",
-    "family"
-   ],
    "best": [
     2,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 1700
   }
  ]
 }

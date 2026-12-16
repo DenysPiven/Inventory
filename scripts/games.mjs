@@ -1,9 +1,10 @@
 // Imports board games from the Telegram channel, their state from the Google Sheet and details from BoardGameGeek.
-import { readFile, writeFile } from 'node:fs/promises';
-import { fetchPosts } from './channel.mjs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fetchPost, fetchPosts } from './channel.mjs';
 import { readSheet } from './sheet.mjs';
 
 const FILE = new URL('../data/games.json', import.meta.url);
+const PHOTOS = new URL('../data/photos/', import.meta.url);
 const state = JSON.parse(await readFile(FILE, 'utf8'));
 const { games } = state;
 const kyivDay = (time) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' }).format(new Date(time));
@@ -22,9 +23,8 @@ function parsePost(post) {
   const id = post.text.match(/boardgamegeek\.com\/boardgame(?:expansion)?\/(\d+)/)?.[1];
   const url = post.text.match(/https?:\/\/\S+/)?.[0];
   const name = post.text.split('\n').map((l) => l.trim()).find((l) => l && !/^https?:/.test(l));
-  const genre = field(post.text, 'Жанр');
-  if (!id && !genre) return null; // an announcement, not a game
-  const game = { id: id ?? `post-${post.id}`, name, added: kyivDay(post.time), genre };
+  if (!id && !field(post.text, 'Жанр')) return null; // an announcement, not a game
+  const game = { id: id ?? `post-${post.id}`, name, added: kyivDay(post.time) };
   if (!id) Object.assign(game, { url, players: range(field(post.text, 'Гр')), time: range(field(post.text, 'Час')) });
   return game;
 }
@@ -38,11 +38,16 @@ async function api(kind, id) {
   }
 }
 
-const TYPES = { strategygames: 'strategy', familygames: 'family', partygames: 'party', abstracts: 'abstract', thematic: 'thematic', cgs: 'card', childrensgames: 'kids', wargames: 'war' };
-
-// Games without a BoardGameGeek rank have no type there, so the genre from the post is used.
-const GENRES = [[/стратег|економ/i, 'strategy'], [/сімейн/i, 'family'], [/компан|шарад|асоц|вікторин|команд|творч/i, 'party'], [/логі|шах/i, 'abstract'], [/рольов|трилер/i, 'thematic'], [/дитяч/i, 'kids']];
-const typesOf = (genre = '') => GENRES.filter(([words]) => words.test(genre)).map(([, type]) => type);
+// Games that BoardGameGeek does not know keep the photo from their post.
+async function savePhoto(game) {
+  const post = await fetchPost(state.channel, Number(game.id.slice(5)));
+  if (!post?.photo) return;
+  const res = await fetch(post.photo, { signal: AbortSignal.timeout(30000) });
+  if (!res.ok || !/^image\/jpeg/.test(res.headers.get('content-type'))) throw new Error(`No photo for ${game.name}: HTTP ${res.status}`);
+  await mkdir(PHOTOS, { recursive: true });
+  await writeFile(new URL(`${game.id}.jpg`, PHOTOS), Buffer.from(await res.arrayBuffer()));
+  game.image = `../data/photos/${game.id}.jpg`;
+}
 
 async function refresh(game) {
   const [item, live] = [await api('geekitems', game.id), await api('dynamicinfo', game.id)];
@@ -57,8 +62,6 @@ async function refresh(game) {
   game.weight = Number(live.stats.avgweight) ? Math.round(live.stats.avgweight * 10) / 10 : undefined;
   const ranks = live.rankinfo ?? [];
   game.rank = Number(ranks.find((r) => r.rankobjectid === 1)?.rank) || undefined;
-  game.types = ranks.map((r) => TYPES[r.subdomain]).filter(Boolean);
-  if (!game.types.length) game.types = typesOf(game.genre);
   const best = live.polls?.userplayers?.best?.[0];
   game.best = best ? [best.min, best.max] : undefined;
 }
@@ -76,8 +79,10 @@ try {
 
 let failed = 0;
 for (const game of games) {
-  game.types ??= typesOf(game.genre);
-  if (!/^\d+$/.test(game.id)) continue;
+  if (!/^\d+$/.test(game.id)) {
+    if (!game.image) await savePhoto(game).catch((err) => problems.push(err.message));
+    continue;
+  }
   try {
     await refresh(game);
   } catch (err) {
@@ -98,6 +103,11 @@ try {
     const [r, g] = (cell?.color ?? '').match(/^FF(..)(..)/)?.slice(1).map((h) => parseInt(h, 16)) ?? [];
     return g > r;
   };
+  // A price is a number in hryvnias, or a joke such as "priceless".
+  const setPrice = (game, text = '') => {
+    const price = text.match(/^\d+/)?.[0] ?? text;
+    game.price = price === '' ? undefined : /^\d/.test(price) ? Number(price) : price;
+  };
   const listed = new Set();
   for (const row of sheet.Games.slice(1)) {
     const game = find(row.A.text);
@@ -108,6 +118,7 @@ try {
     listed.add(game);
     game.own = green(row.F) || undefined;
     game.played = green(row.G) || undefined;
+    setPrice(game, row.B?.text);
   }
   for (const game of games) {
     if (!listed.has(game)) game.played = true; // newer posts are written after a game
@@ -115,7 +126,9 @@ try {
   }
   for (const row of sheet.Wishlist.slice(1)) {
     const game = find(row.A.text);
-    if (game) game.wish = Number(row.G?.text) || 1;
+    if (!game) continue;
+    game.wish = Number(row.G?.text) || 1;
+    if (game.price === undefined) setPrice(game, row.B?.text);
   }
   state.top = sheet['My Top 10'].slice(1).map((row) => find(row.B.text)?.id).filter(Boolean);
 } catch (err) {

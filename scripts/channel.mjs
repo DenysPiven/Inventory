@@ -10,7 +10,8 @@ function parsePage(html) {
     const time = block.match(/<time datetime="([^"]+)" class="time"/)?.[1] ?? block.match(/<time[^>]*datetime="([^"]+)"/)?.[1];
     const body = block.match(/<div class="tgme_widget_message_text js-message_text"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
     const text = decode(body.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '')).trim();
-    return { id, time, text };
+    const photo = block.match(/tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'\)/)?.[1];
+    return { id, time, text, photo };
   }).filter((m) => m.id && m.time);
 }
 

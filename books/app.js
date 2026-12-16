@@ -5,16 +5,16 @@ const STRINGS = {
     brand: 'Книжкова полиця', search: 'Назва або автор', year: 'За роками', author: 'За авторами', kind: 'За типом', none: 'Нічого не знайдено.',
     plan: 'Ще прочитаю', many: 'Інші автори', read: 'Прочитано', again: 'Перечитано', books: 'Книжки', comics: 'Комікси', close: 'Закрити', link: 'Відкрити на Goodreads', unsure: 'Назва була неоднозначна, тож це може бути інша книжка.',
     favourite: 'Улюблене', myRating: 'Моя оцінка', published: 'перше видання', bc: 'до н. е.', figures: 'У цифрах', stack: (m) => `Якщо скласти все в одну стопку, вийде приблизно ${m} м.`,
-    authors: 'Автори за сторінками', longest: 'Найтовщі', best: 'Найвищий рейтинг Goodreads', oldest: 'Найдавніші', average: 'Середній Goodreads', people: 'Автори',
-    spines: 'Корінці', hint: 'Товщина корінця відповідає кількості сторінок.', updated: 'Рейтинги оновлено', data: 'Обкладинки, сторінки й рейтинги: Goodreads.', failed: 'Полиця не завантажилася. Онови сторінку.',
+    authors: 'Автори за сторінками', longest: 'Найдовші книжки', best: 'Найвищий рейтинг Goodreads', oldest: 'Найдавніші', average: 'Середній Goodreads', people: 'Автори',
+    spines: 'Корінці', inComics: 'Сторінок у коміксах', hint: 'Товщина корінця відповідає кількості сторінок, комікси тонші, бо читаються швидше.', updated: 'Рейтинги оновлено', data: 'Обкладинки, сторінки й рейтинги: Goodreads.', failed: 'Полиця не завантажилася. Онови сторінку.',
     book: { one: 'книжка', few: 'книжки', many: 'книжок', other: 'книжки' }, comic: { one: 'комікс', few: 'комікси', many: 'коміксів', other: 'коміксу' }, page: { one: 'сторінка', few: 'сторінки', many: 'сторінок', other: 'сторінки' },
   },
   en: {
     brand: 'Bookshelf', search: 'Title or author', year: 'By year', author: 'By author', kind: 'By type', none: 'Nothing found.',
     plan: 'Still to read', many: 'Other authors', read: 'Read', again: 'Read again', books: 'Books', comics: 'Comics', close: 'Close', link: 'Open on Goodreads', unsure: 'The title was ambiguous, so this may be a different book.',
     favourite: 'Favourite', myRating: 'My rating', published: 'first published', bc: 'BC', figures: 'In numbers', stack: (m) => `Stacked up, they would stand about ${m} m tall.`,
-    authors: 'Authors by pages', longest: 'Thickest', best: 'Highest on Goodreads', oldest: 'Oldest', average: 'Average Goodreads', people: 'Authors',
-    spines: 'Spines', hint: 'The thickness of a spine follows the number of pages.', updated: 'Ratings updated', data: 'Covers, pages and ratings: Goodreads.', failed: 'The shelf did not load. Reload the page.',
+    authors: 'Authors by pages', longest: 'Longest books', best: 'Highest on Goodreads', oldest: 'Oldest', average: 'Average Goodreads', people: 'Authors',
+    spines: 'Spines', inComics: 'Pages of comics', hint: 'The thickness of a spine follows the number of pages. Comics are thinner because they read faster.', updated: 'Ratings updated', data: 'Covers, pages and ratings: Goodreads.', failed: 'The shelf did not load. Reload the page.',
     book: { one: 'book', other: 'books' }, comic: { one: 'comic', other: 'comics' }, page: { one: 'page', other: 'pages' },
   },
 };
@@ -29,6 +29,7 @@ const count = (value, unit) => plural(value, t()[unit], state.lang);
 const title = (b) => b[state.lang];
 const author = (b) => (state.lang === 'uk' ? b.byUk : b.by) ?? b.by ?? '';
 const done = () => data.books.filter((b) => !b.planned);
+const isBook = (b) => b.kind !== 'comic';
 const pages = (list) => list.reduce((sum, b) => sum + (b.pages ?? 0), 0);
 const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7);
 const published = (y) => (y < 0 ? `${-y} ${t().bc}` : y);
@@ -45,7 +46,7 @@ function book(b) {
   const img = b.cover ? `<img src="${esc(cover(b, 318))}" alt="" loading="lazy">` : '';
   if (img && !state.spines) return `<a class="book" ${attrs}>${img}</a>`;
   const [c, ink] = CLOTH[hash(b.by ?? b.en) % CLOTH.length];
-  const w = Math.round(Math.min(130, 40 + Math.max(0, (b.pages ?? 150) - 100) / 22));
+  const w = Math.round(Math.min(130, 40 + Math.max(0, (b.pages ?? 150) / (isBook(b) ? 1 : 4) - 100) / 22));
   const h = b.kind === 'comic' ? 100 - (hash(b.id) % 4) : 88 + (hash(b.id) % 9);
   return `<a class="book${b.planned ? ' plan' : ''}" ${attrs}><span class="spine" style="--w:${w}px;--h:${h}%;--c:${c};--t:${ink}${title(b).length > 30 ? ';font-size:15px' : ''}"><span>${esc(title(b))}</span></span>${img}</a>`;
 }
@@ -65,7 +66,7 @@ function shelves() {
     for (const [key, items] of sorted) groups.set(key, items);
     if (single.length) groups.set(s.many, single);
   }
-  const out = [...groups].sort((a, b) => (state.group === 'year' ? b[0] - a[0] : 0)).map(([key, items]) => [key, `${counts(items)}, ${count(pages(items), 'page')}`, items]);
+  const out = [...groups].sort((a, b) => (state.group === 'year' ? b[0] - a[0] : 0)).map(([key, items]) => [key, `${counts(items)}, ${count(pages(items.some(isBook) ? items.filter(isBook) : items), 'page')}`, items]);
   const plans = data.books.filter((b) => b.planned);
   if (plans.length) out.splice(state.group === 'year' ? 1 : out.length, 0, [s.plan, counts(plans), plans]);
   return out.map(([key, info, items]) => `<section class="case"><h2>${esc(key)} <small>${info}</small></h2>
@@ -90,18 +91,18 @@ function figures() {
   const list = done();
   const rated = list.filter((b) => b.rating);
   const by = new Map();
-  for (const b of list) by.set(author(b), (by.get(author(b)) ?? 0) + (b.pages ?? 0));
+  for (const b of list.filter(isBook)) by.set(author(b), (by.get(author(b)) ?? 0) + (b.pages ?? 0));
   const top = (items, value, text) => [...items].sort((a, b) => value(b) - value(a)).slice(0, 7).map((b) => [title(b), value(b), text(b), `#${b.id}`]);
   const oldest = list.filter((b) => b.year).sort((a, b) => a.year - b.year).slice(0, 7);
   const comics = list.filter((b) => b.kind === 'comic').length;
-  const facts = [[n(list.length - comics), s.books], [n(comics), s.comics], [n(by.size), s.people], [one(rated.reduce((a, b) => a + b.rating, 0) / rated.length, state.lang), s.average]];
+  const facts = [[n(list.length - comics), s.books], [n(comics), s.comics], [n(new Set(list.map(author)).size), s.people], [n(pages(list.filter((b) => !isBook(b)))), s.inComics], [one(rated.reduce((a, b) => a + b.rating, 0) / rated.length, state.lang), s.average]];
   const block = (head, html) => `<section><h2>${head}</h2>${html}</section>`;
-  return `<section class="figures"><h2>${s.figures}</h2><p class="huge">${count(pages(list), 'page')}</p>
+  return `<section class="figures"><h2>${s.figures}</h2><p class="huge">${count(pages(list.filter(isBook)), 'page')}</p>
     <p class="hint">${s.stack(one(pages(list) / 2 * 0.0001 + list.length * 0.002, state.lang))}</p>
     <dl class="facts">${facts.map(([value, label]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl></section>
     <div class="columns" style="margin-top:44px">
       ${block(s.authors, rows([...by].sort((a, b) => b[1] - a[1]).slice(0, 7).map(([name, p]) => [name, p, n(p)])))}
-      ${block(s.longest, rows(top(list.filter((b) => b.pages), (b) => b.pages, (b) => n(b.pages))))}
+      ${block(s.longest, rows(top(list.filter((b) => b.pages && isBook(b)), (b) => b.pages, (b) => n(b.pages))))}
       ${block(s.best, rows(top(rated, (b) => b.rating, (b) => new Intl.NumberFormat(LOCALES[state.lang], { minimumFractionDigits: 2 }).format(b.rating))))}
       ${block(s.oldest, rows(oldest.map((b) => [title(b), 2030 - b.year, published(b.year), `#${b.id}`])))}
     </div>`;
@@ -130,7 +131,7 @@ function render() {
   renderSections('books', state.lang);
   document.title = s.brand;
   $('#brand').textContent = s.brand;
-  $('#tagline').textContent = `${counts(done())}, ${count(pages(done()), 'page')}`;
+  $('#tagline').textContent = `${counts(done())}, ${count(pages(done().filter(isBook)), 'page')}`;
   $('#main').innerHTML = `<form class="filters" id="filters"><input type="search" name="q" value="${esc(state.q)}" placeholder="${s.search}" aria-label="${s.search}" autocomplete="off" enterkeyhint="search">
       <div class="group" role="group">${['year', 'author', 'kind'].map((g) => `<button type="button" data-group="${g}" aria-pressed="${state.group === g}">${s[g]}</button>`).join('')}</div></form>
     <div class="total"><span id="hint">${state.spines ? s.hint : ''}</span><button type="button" class="check" data-spines aria-pressed="${state.spines}">${s.spines}</button></div><p class="empty" id="none" hidden>${s.none}</p>

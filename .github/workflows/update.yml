@@ -57,7 +57,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Collect the site
-        run: mkdir _site && cp -r index.html assets css js books games _site/ && mkdir _site/data && cp data/library.json data/books.json data/games.json _site/data/
+        run: mkdir _site && cp -r index.html assets css js books games _site/ && mkdir _site/data && cp -r data/library.json data/books.json data/games.json data/photos _site/data/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

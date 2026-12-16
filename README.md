@@ -4,7 +4,7 @@ My personal archive in three sections, in Ukrainian and English:
 
 - **[Films](https://denyspiven.github.io/Inventory/)**: every film, series and anime I have watched, with dates, ratings, yearly stats and new seasons to catch up on.
 - **[Books](https://denyspiven.github.io/Inventory/books/)**: covers on a shelf, or spines as thick as the books, with my notes.
-- **[Board games](https://denyspiven.github.io/Inventory/games/)**: pick the number of players and see what can be played at home.
+- **[Board games](https://denyspiven.github.io/Inventory/games/)**: everything I have played, own or want, with prices and BoardGameGeek ratings.
 
 Each section follows a public Telegram channel and updates itself once a week.
 
@@ -12,7 +12,7 @@ Each section follows a public Telegram channel and updates itself once a week.
 
 - `data/books.json` and `data/games.json` hold everything the sections show, including the channel and the last imported post.
 - A book post is `Title - Author`; text after an empty line becomes my note. In a list, `-` is a book still to read, and it moves to the shelf when the post is edited to `+`.
-- A board game post needs a BoardGameGeek link. Which games are owned, played or wanted is read from the colours of a Google Sheet (green is yes, red is no); the script never writes to it. `aliases` in `data/games.json` links sheet titles that are spelled differently.
+- A board game post needs a BoardGameGeek link or a `Жанр:` line. Which games are owned, played or wanted is read from the colours of a Google Sheet (green is yes, red is no); the script never writes to it. Prices in hryvnias come from the same sheet. A game without a BoardGameGeek page keeps the photo from its post. `aliases` in `data/games.json` links sheet titles that are spelled differently.
 - `scripts/books.mjs` uses Goodreads, `scripts/games.mjs` uses BoardGameGeek. Neither needs a key.
 
 ## Films
