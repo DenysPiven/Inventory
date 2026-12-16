@@ -19,12 +19,35 @@ export const num = (n, lang) => new Intl.NumberFormat(LOCALES[lang]).format(n);
 export const one = (n, lang) => new Intl.NumberFormat(LOCALES[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
 export const plural = (n, forms, lang) => `${num(n, lang)} ${forms[new Intl.PluralRules(LOCALES[lang]).select(n)] ?? forms.other}`;
 
-const ROOT = new URL('../', import.meta.url);
-const SECTIONS = [
-  { id: 'films', path: '', uk: 'Фільми', en: 'Films' },
-  { id: 'books', path: 'books/', uk: 'Книжки', en: 'Books' },
-  { id: 'games', path: 'games/', uk: 'Настілки', en: 'Tabletop' },
-  { id: 'videogames', path: 'videogames/', uk: 'Ігри', en: 'Games' },
+export const ROOT = new URL('../', import.meta.url);
+
+// Listeners live as long as the section they belong to.
+let life = new AbortController();
+export const on = (type, handler, target = document) => target.addEventListener(type, handler, { signal: life.signal });
+export function leave() {
+  life.abort();
+  life = new AbortController();
+}
+
+// Every data file is fetched once per visit.
+const files = new Map();
+export function load(name) {
+  if (!files.has(name)) {
+    files.set(name, fetch(new URL(`data/${name}.json`, ROOT), { cache: 'no-cache' }).then((res) => {
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    }));
+    files.get(name).catch(() => files.delete(name));
+  }
+  return files.get(name);
+}
+
+export const SECTIONS = [
+  { id: 'films', data: 'library', color: '#4a0b17', path: '', uk: 'Фільми', en: 'Films' },
+  { id: 'books', data: 'books', color: '#12284a', path: 'books/', uk: 'Книжки', en: 'Books' },
+  { id: 'games', data: 'games', color: '#0d4030', path: 'games/', uk: 'Настілки', en: 'Board games' },
+  { id: 'videogames', data: 'videogames', color: '#101318', path: 'videogames/', uk: '<span>Відео</span>ігри', en: '<span>Video </span>games' },
+  { id: 'music', data: 'music', color: '#e8ac22', path: 'music/', uk: 'Музика', en: 'Music' },
 ];
 export function renderSections(current, lang) {
   const menu = $('#sections');
@@ -47,9 +70,9 @@ export function setupCard(find, render) {
       card.scrollTop = 0;
     } else if (card.open) card.close();
   };
-  card.addEventListener('close', () => location.hash && history.replaceState(null, '', location.pathname));
-  card.addEventListener('click', (e) => e.target === card && card.close());
-  addEventListener('hashchange', route);
+  on('close', () => location.hash && history.replaceState(null, '', location.pathname), card);
+  on('click', (e) => e.target === card && card.close(), card);
+  on('hashchange', route, window);
   route();
 }
 

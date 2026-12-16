@@ -125,6 +125,7 @@ for (const book of books) {
     const info = await fetchBook(book.id);
     for (const key of ['year', 'pages', 'rating', 'cover', 'kind', 'genres']) {
       if (book.fixed?.includes(key) || (key === 'year' && book.year) || (key === 'kind' && book.kind)) continue;
+      if (key === 'cover' && book.cover?.startsWith('../')) continue; // chosen by hand
       if (info[key] !== undefined) book[key] = info[key];
     }
     inRow = 0;

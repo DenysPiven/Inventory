@@ -27,6 +27,9 @@ h1, h2, h3, p { margin: 0; }
 h2 { font: 400 22px/1.2 var(--display); text-wrap: balance; }
 img { display: block; max-width: 100%; }
 
+/* The menu swaps sections in place; these parts belong to the films only. */
+html:not([data-section=films]) :is(.curtain, .reel, .tabs) { display: none; }
+
 /* Hero: the curtain parts over the latest posters */
 .hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding: calc(env(safe-area-inset-top) + 20px) 0 28px; }
 .curtain {
@@ -39,7 +42,7 @@ img { display: block; max-width: 100%; }
 @keyframes drop { from { transform: translateY(-40%); opacity: 0; } }
 .topbar { display: flex; justify-content: space-between; gap: 8px; padding: 0 var(--pad); }
 .sections { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
-.sections a { display: flex; align-items: center; min-height: 44px; font-weight: 800; text-decoration: none; white-space: nowrap; opacity: .8; }
+.sections a { display: block; line-height: 44px; font-weight: 800; text-decoration: none; white-space: nowrap; opacity: .8; }
 .sections [aria-current] { opacity: 1; color: var(--subtitle); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .langs { display: flex; flex: none; }
 .github { display: grid; place-items: center; width: 38px; min-height: 44px; margin-right: -9px; opacity: .6; }
@@ -160,6 +163,16 @@ dialog form { grid-column: 1 / -1; position: sticky; top: 0; height: 0; z-index:
 footer { max-width: 1400px; margin: auto; padding: 20px var(--pad) calc(env(safe-area-inset-bottom) + 28px); border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 22px; }
 
+/* Five sections fit a phone when only the other language is offered. */
+@media (max-width: 759px) {
+  .sections { gap: 12px; }
+  .sections a { font-size: 16px; }
+  .sections span { display: none; }
+  .sections a::first-letter { text-transform: uppercase; }
+  .langs [aria-pressed=true] { display: none; }
+  .langs button { min-width: 38px; font-size: 16px; }
+  .github { width: 34px; }
+}
 @media (hover: hover) { .tile:hover img { transform: scale(1.05); } }
 @media (min-width: 760px) {
   .reel a { flex-basis: 170px; } .reel { min-height: 263px; }

@@ -1,5 +1,5 @@
 import { STRINGS, genreName } from './i18n.js';
-import { $, LOCALES, esc, fold, renderSections, savedLang, saveLang, moreProjects } from './common.js';
+import { $, LOCALES, esc, fold, load, on, renderSections, savedLang, saveLang, moreProjects } from './common.js';
 
 
 const FILTERS = { q: '', type: 'all', year: '', genre: '', sort: 'recent', months: false };
@@ -317,7 +317,7 @@ function renderStats() {
 /* Title card */
 
 // Seasons logged one after another under the same year read better as one line.
-function history(views) {
+function viewings(views) {
   const out = [];
   for (const v of views) {
     const last = out.at(-1);
@@ -345,7 +345,7 @@ function renderCard(x) {
     </div>
     <div class="info">
       ${fresh.length ? `<p class="hot">${fresh.join('<br>')}</p>` : ''}
-      ${x.views?.length ? `<h3>${s.watched}${x.times > 1 ? ` ${count(x.times, 'time')}` : ''}</h3><ul>${history(x.views)
+      ${x.views?.length ? `<h3>${s.watched}${x.times > 1 ? ` ${count(x.times, 'time')}` : ''}</h3><ul>${viewings(x.views)
         .map((v) => `<li><b>${date(v.date)}</b> ${seasonText(v)}${v.note ? `<q>${esc(v.note[state.lang])}</q>` : ''}</li>`).join('')}</ul>` : ''}
       ${x.unsure ? `<p class="hint">${s.unsure}</p>` : ''}
       <a class="button solid" href="https://www.imdb.com/title/${x.id}/" target="_blank" rel="noopener">${s.onImdb}</a>
@@ -381,60 +381,63 @@ function renderTab() {
   VIEWS[state.tab]();
 }
 
-$('#card').addEventListener('close', () => {
-  if (byId.has(location.hash.slice(1))) history.replaceState(null, '', `#${state.tab}`);
-});
-$('#card').addEventListener('click', (e) => e.target === e.currentTarget && e.currentTarget.close());
+export async function start() {
+  state.lang = savedLang();
+  on('close', () => {
+    if (byId.has(location.hash.slice(1))) history.replaceState(null, '', `#${state.tab}`);
+  }, $('#card'));
+  on('click', (e) => e.target === e.currentTarget && e.currentTarget.close(), $('#card'));
 
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  if (b.dataset.lang) {
-    state.lang = b.dataset.lang;
-    saveLang(state.lang);
+  on('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.lang) {
+      state.lang = b.dataset.lang;
+      saveLang(state.lang);
+      renderTab();
+    } else if (b.dataset.type) {
+      state.type = b.dataset.type;
+      for (const el of document.querySelectorAll('[data-type]')) el.setAttribute('aria-pressed', el === b);
+      renderResults();
+    } else if ('months' in b.dataset) {
+      state.months = !state.months;
+      renderResults();
+    } else if ('clear' in b.dataset) {
+      Object.assign(state, FILTERS);
+      renderLibrary();
+    } else if ('statsYear' in b.dataset) {
+      const y = scrollY;
+      state.statsYear = state.statsYear === b.dataset.statsYear ? '' : b.dataset.statsYear;
+      renderStats();
+      scrollTo({ top: y, behavior: 'instant' });
+    }
+  });
+  on('input', (e) => {
+    if (!e.target.closest('#filters')) return;
+    state[e.target.name] = e.target.value;
+    renderResults();
+  });
+  on('submit', (e) => {
+    if (e.target.id !== 'filters') return;
+    e.preventDefault();
+    document.activeElement.blur();
+  });
+  on('hashchange', route, window);
+
+  try {
+    if (!data) {
+      data = await load('library');
+      byId = new Map([...data.sequels, ...data.titles].map((x) => [x.id, x]));
+      for (const x of data.titles) {
+        x.views.sort((a, b) => sortKey(a).localeCompare(sortKey(b)) || a.order - b.order);
+        x.search = fold(`${x.en} ${x.uk ?? ''} ${x.year}`);
+      }
+    }
+    if (VIEWS[location.hash.slice(1)]) state.tab = location.hash.slice(1);
     renderTab();
-  } else if (b.dataset.type) {
-    state.type = b.dataset.type;
-    for (const el of document.querySelectorAll('[data-type]')) el.setAttribute('aria-pressed', el === b);
-    renderResults();
-  } else if ('months' in b.dataset) {
-    state.months = !state.months;
-    renderResults();
-  } else if ('clear' in b.dataset) {
-    Object.assign(state, FILTERS);
-    renderLibrary();
-  } else if ('statsYear' in b.dataset) {
-    const y = scrollY;
-    state.statsYear = state.statsYear === b.dataset.statsYear ? '' : b.dataset.statsYear;
-    renderStats();
-    scrollTo({ top: y, behavior: 'instant' });
+    route();
+  } catch (err) {
+    console.error(err);
+    $('#main').innerHTML = `<p class="empty">${t().failed}</p>`;
   }
-});
-document.addEventListener('input', (e) => {
-  if (!e.target.closest('#filters')) return;
-  state[e.target.name] = e.target.value;
-  renderResults();
-});
-document.addEventListener('submit', (e) => {
-  if (e.target.id !== 'filters') return;
-  e.preventDefault();
-  document.activeElement.blur();
-});
-addEventListener('hashchange', route);
-
-try {
-  const res = await fetch('data/library.json', { cache: 'no-cache' });
-  if (!res.ok) throw new Error(res.status);
-  data = await res.json();
-  byId = new Map([...data.sequels, ...data.titles].map((x) => [x.id, x]));
-  for (const x of data.titles) {
-    x.views.sort((a, b) => sortKey(a).localeCompare(sortKey(b)) || a.order - b.order);
-    x.search = fold(`${x.en} ${x.uk ?? ''} ${x.year}`);
-  }
-  if (VIEWS[location.hash.slice(1)]) state.tab = location.hash.slice(1);
-  renderTab();
-  route();
-} catch (err) {
-  console.error(err);
-  $('#main').innerHTML = `<p class="empty">${t().failed}</p>`;
 }

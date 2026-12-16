@@ -6,13 +6,22 @@ My personal archive in sections, in Ukrainian and English:
 - **[Books](https://denyspiven.github.io/Inventory/books/)**: covers on a shelf, or spines as thick as the books, with my notes.
 - **[Board games](https://denyspiven.github.io/Inventory/games/)**: everything I have played, own or want, with prices and BoardGameGeek ratings.
 - **[Video games](https://denyspiven.github.io/Inventory/videogames/)**: hours and achievements, and a wall with a pixel for every game in the library.
+- **[Music](https://denyspiven.github.io/Inventory/music/)**: my favourite songs as records in their sleeves.
 
-Each section follows a public Telegram channel and updates itself once a week.
+Films, books and board games follow public Telegram channels. Everything updates itself once a week.
+
+Every section has its own page, but the menu swaps them in place (`js/main.js`), without reloading.
 
 ## Video games
 
 - `data/videogames.json` holds the Steam library. A game counts as played when it has at least two achievements or a hundred hours, because many games were only left running. `mine` corrects the guess: `"<app id>": true` or `false`.
 - `scripts/steam.mjs` refreshes it. Hours come from the Steam Web API when the `STEAM_KEY` secret is set, or from the Steam client when the script runs on my computer.
+
+## Music
+
+- `node scripts/music.mjs "<folder>"` adds new songs from a folder of `Artist - Title.mp3` files and drops the removed ones. Subfolders are never read and no audio is published.
+- Without a folder it refreshes covers and play counts from YouTube Music. Years come from MusicBrainz.
+- In `data/music.json`, `query` searches for a song under another name and `skip` marks one that YouTube Music does not have.
 
 ## Books and board games
 

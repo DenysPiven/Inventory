@@ -320,6 +320,7 @@
    "uk": "Біблія для дітей",
    "en": "Bible for Children",
    "byUk": "Джордано Толлардо",
+   "cover": "../data/photos/childrens-bible.jpg",
    "by": "Giordano Tollardo",
    "genres": [
     "Religion",
@@ -783,7 +784,7 @@
     "year"
    ],
    "rating": 3.75,
-   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1697943612i/131123458.jpg",
+   "cover": "../data/photos/avatar-rebound.jpg",
    "genres": []
   },
   {

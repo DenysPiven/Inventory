@@ -1,4 +1,4 @@
-import { $, LOCALES, esc, fold, num, one, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
+import { $, LOCALES, esc, fold, load, num, on, one, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
 
 const STRINGS = {
   uk: {
@@ -123,41 +123,44 @@ function render() {
   $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p>${moreProjects(state.lang)}`;
 }
 
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  if (b.dataset.lang) {
-    state.lang = b.dataset.lang;
-    saveLang(state.lang);
-    render();
-  } else if (b.dataset.show) {
-    state.show = b.dataset.show;
-    if (state.show === 'wish') state.sort = 'want';
-    else if (state.sort === 'want') state.sort = 'new';
-    for (const el of document.querySelectorAll('[data-show]')) el.setAttribute('aria-pressed', el === b);
-    $('[name=sort]').innerHTML = sortOptions();
+export async function start() {
+  state.lang = savedLang();
+  on('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.lang) {
+      state.lang = b.dataset.lang;
+      saveLang(state.lang);
+      render();
+    } else if (b.dataset.show) {
+      state.show = b.dataset.show;
+      if (state.show === 'wish') state.sort = 'want';
+      else if (state.sort === 'want') state.sort = 'new';
+      for (const el of document.querySelectorAll('[data-show]')) el.setAttribute('aria-pressed', el === b);
+      $('[name=sort]').innerHTML = sortOptions();
+      results();
+    }
+  });
+  on('input', (e) => {
+    if (!e.target.closest('#filters')) return;
+    state[e.target.name] = e.target.value;
     results();
-  }
-});
-document.addEventListener('input', (e) => {
-  if (!e.target.closest('#filters')) return;
-  state[e.target.name] = e.target.value;
-  results();
-});
-document.addEventListener('submit', (e) => {
-  if (e.target.id !== 'filters') return;
-  e.preventDefault();
-  document.activeElement.blur();
-});
+  });
+  on('submit', (e) => {
+    if (e.target.id !== 'filters') return;
+    e.preventDefault();
+    document.activeElement.blur();
+  });
 
-try {
-  const res = await fetch('../data/games.json', { cache: 'no-cache' });
-  if (!res.ok) throw new Error(res.status);
-  data = await res.json();
-  data.games.forEach((g, i) => { g.order = i; });
-  render();
-  setupCard((id) => data.games.find((g) => g.id === id), card);
-} catch (err) {
-  console.error(err);
-  $('#main').innerHTML = `<p class="empty">${t().failed}</p>`;
+  try {
+    if (!data) {
+      data = await load('games');
+      data.games.forEach((g, i) => { g.order = i; });
+    }
+    render();
+    setupCard((id) => data.games.find((g) => g.id === id), card);
+  } catch (err) {
+    console.error(err);
+    $('#main').innerHTML = `<p class="empty">${t().failed}</p>`;
+  }
 }

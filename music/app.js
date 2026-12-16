@@ -1,0 +1,152 @@
+import { $, LOCALES, esc, fold, load, num, on, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
+
+const STRINGS = {
+  uk: {
+    brand: 'Музика', all: 'Усі', ukrainian: 'Українські', foreign: 'Іноземні', search: 'Пісня або виконавець', sort: 'Порядок',
+    sorts: { artist: 'За виконавцем', title: 'За назвою', popular: 'Найпопулярніші', rare: 'Найрідкісніші', old: 'Спершу старі', fresh: 'Спершу нові' },
+    none: 'Такої пісні в списку немає.', figures: 'У цифрах', straight: 'Стільки триватиме весь список, якщо слухати поспіль.',
+    artists: 'Виконавців', ukCount: 'Українських пісень', oldest: 'Найстарша пісня', billion: 'Понад мільярд прослуховувань',
+    byArtist: 'Найбільше пісень', byDecade: 'За десятиліттями', loved: 'Найпопулярніші у світі', hidden: 'Маловідомі знахідки', nineties: (d) => `${d}-ті`,
+    album: 'Альбом', year: 'Рік', length: 'Тривалість', plays: 'Прослуховувань на YouTube Music', close: 'Закрити', link: 'Слухати на YouTube Music',
+    updated: 'Оновлено', data: 'Обкладинки й прослуховування всіх слухачів: YouTube Music. Роки: MusicBrainz.', failed: 'Список не завантажився. Онови сторінку.', min: 'хв', million: 'млн', billionShort: 'млрд', thousand: 'тис.',
+    song: { one: 'пісня', few: 'пісні', many: 'пісень', other: 'пісні' }, hour: { one: 'година', few: 'години', many: 'годин', other: 'години' }, performer: { one: 'виконавець', few: 'виконавці', many: 'виконавців', other: 'виконавця' },
+  },
+  en: {
+    brand: 'Music', all: 'All', ukrainian: 'Ukrainian', foreign: 'International', search: 'Song or artist', sort: 'Order',
+    sorts: { artist: 'By artist', title: 'By title', popular: 'Most popular', rare: 'Least known', old: 'Oldest first', fresh: 'Newest first' },
+    none: 'No such song on the list.', figures: 'In numbers', straight: 'That is how long the whole list plays without a break.',
+    artists: 'Artists', ukCount: 'Ukrainian songs', oldest: 'Oldest song', billion: 'Over a billion plays',
+    byArtist: 'Most songs', byDecade: 'By decade', loved: 'Most played in the world', hidden: 'Little-known finds', nineties: (d) => `${d}s`,
+    album: 'Album', year: 'Year', length: 'Length', plays: 'Plays on YouTube Music', close: 'Close', link: 'Listen on YouTube Music',
+    updated: 'Updated', data: 'Covers and plays by all listeners: YouTube Music. Years: MusicBrainz.', failed: 'The list did not load. Reload the page.', min: 'min', million: 'M', billionShort: 'B', thousand: 'K',
+    song: { one: 'song', other: 'songs' }, hour: { one: 'hour', other: 'hours' }, performer: { one: 'artist', other: 'artists' },
+  },
+};
+const state = { lang: savedLang(), show: 'all', sort: 'artist', q: '' };
+let data;
+const t = () => STRINGS[state.lang];
+const count = (n, unit) => plural(n, t()[unit], state.lang);
+const is = { all: () => true, ukrainian: (s) => s.ukrainian, foreign: (s) => !s.ukrainian };
+const clock = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const cover = (s, size) => s.cover && `${s.cover}=w${size}-h${size}-l90-rj`;
+const date = (d) => new Intl.DateTimeFormat(LOCALES[state.lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`)).replace(/ р\.$/, '');
+function short(n) {
+  const [value, unit] = n >= 1e9 ? [n / 1e9, t().billionShort] : n >= 1e6 ? [n / 1e6, t().million] : n >= 1e3 ? [n / 1e3, t().thousand] : [n, ''];
+  const text = new Intl.NumberFormat(LOCALES[state.lang], { maximumFractionDigits: value < 10 ? 1 : 0 }).format(value);
+  return unit ? `${text}${state.lang === 'uk' ? ' ' : ''}${unit}` : text;
+}
+const lead = (s) => s.artist.replace(/ (feat\.|&) .*/, '');
+
+const byArtist = (a, b) => a.artist.localeCompare(b.artist, state.lang) || a.title.localeCompare(b.title, state.lang);
+const ORDERS = {
+  artist: byArtist,
+  title: (a, b) => a.title.localeCompare(b.title, state.lang),
+  popular: (a, b) => (b.plays ?? 0) - (a.plays ?? 0),
+  rare: (a, b) => (a.plays ?? Infinity) - (b.plays ?? Infinity) || byArtist(a, b),
+  old: (a, b) => (a.year ?? 9999) - (b.year ?? 9999) || byArtist(a, b),
+  fresh: (a, b) => (b.year ?? 0) - (a.year ?? 0) || byArtist(a, b),
+};
+function selection() {
+  const q = fold(state.q);
+  return data.songs.filter((s) => (q ? fold(`${s.artist} ${s.title}`).includes(q) : is[state.show](s))).sort(ORDERS[state.sort]);
+}
+
+const sleeve = (s) => `<a class="tile record" href="#${s.slug}">
+  <span class="poster"><i class="disc" aria-hidden="true"></i>${s.cover ? `<img src="${esc(cover(s, 320))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="noposter">${esc(s.artist)}</span>`}</span>
+  <span class="name">${esc(s.title)}</span>
+  <span class="meta"><span>${esc(s.artist)}</span></span></a>`;
+
+function results() {
+  const list = selection();
+  $('#results').innerHTML = `<div class="total">${count(list.length, 'song')}</div>
+    ${list.length ? `<div class="grid">${list.map(sleeve).join('')}</div>` : `<p class="empty">${t().none}</p>`}`;
+}
+
+function figures() {
+  const s = t();
+  const { songs } = data;
+  const artists = new Map();
+  const decades = new Map();
+  for (const x of songs) {
+    artists.set(lead(x), (artists.get(lead(x)) ?? 0) + 1);
+    if (x.year) decades.set(Math.floor(x.year / 10) * 10, (decades.get(Math.floor(x.year / 10) * 10) ?? 0) + 1);
+  }
+  const heard = songs.filter((x) => x.plays && x.sure !== false);
+  const total = songs.reduce((sum, x) => sum + x.length, 0);
+  const facts = [[artists.size, s.artists], [songs.filter(is.ukrainian).length, s.ukCount], [Math.min(...songs.map((x) => x.year ?? 9999)), s.oldest], [heard.filter((x) => x.plays >= 1e9).length, s.billion]];
+  const block = (head, html) => `<section><h2>${head}</h2>${html}</section>`;
+  const line = (x, value) => [`${x.artist}, ${x.title}`, value, short(x.plays), `#${x.slug}`];
+  const known = [...heard].sort(ORDERS.popular);
+  const rare = known.slice(-7).reverse();
+  return `<section class="figures"><h2>${s.figures}</h2><p class="huge">${count(Math.round(total / 3600), 'hour')}</p><p class="hint">${s.straight}</p>
+    <dl class="facts">${facts.map(([n, label]) => `<div><dt>${label}</dt><dd>${n}</dd></div>`).join('')}</dl></section>
+    <div class="columns">${block(s.byArtist, rows([...artists].sort((a, b) => b[1] - a[1]).slice(0, 8)))}${block(s.byDecade, rows([...decades].sort((a, b) => b[0] - a[0]).map(([d, n]) => [s.nineties(d), n])))}
+    ${block(s.loved, rows(known.slice(0, 7).map((x) => line(x, x.plays))))}${block(s.hidden, rows(rare.map((x) => line(x, x.plays))))}</div>`;
+}
+
+function card(x) {
+  const s = t();
+  const facts = [x.album && [s.album, x.album], x.year && [s.year, x.year], [s.length, clock(x.length)], x.plays && [s.plays, short(x.plays)]].filter(Boolean);
+  return `<form method="dialog"><button class="close" aria-label="${s.close}">×</button></form>
+    <span class="player"><i class="disc"></i>${x.cover ? `<img src="${esc(cover(x, 544))}" alt="" referrerpolicy="no-referrer">` : ''}</span>
+    <div class="info"><h2>${esc(x.title)}</h2><p class="other">${esc(x.artist)}</p>
+      <ul>${facts.map(([k, v]) => `<li>${k}: <b>${esc(v)}</b></li>`).join('')}</ul>
+      ${x.id ? `<a class="button solid" href="https://music.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener">${s.link}</a>` : ''}</div>`;
+}
+
+function render() {
+  const s = t();
+  renderSections('music', state.lang);
+  document.title = s.brand;
+  $('#brand').textContent = s.brand;
+  const artists = new Set(data.songs.map(lead)).size;
+  $('#tagline').textContent = `${count(data.songs.length, 'song')}, ${count(artists, 'performer')}`;
+  $('#main').innerHTML = `<form class="filters" id="filters">
+      <div class="types" role="group">${Object.keys(is).map((k) => `<button type="button" data-show="${k}" aria-pressed="${state.show === k}">${s[k]}</button>`).join('')}</div>
+      <div class="selects"><label><span>${s.sort}</span><select name="sort">${Object.entries(s.sorts).map(([k, text]) => `<option value="${k}"${state.sort === k ? ' selected' : ''}>${text}</option>`).join('')}</select></label>
+        <label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label></div>
+    </form>
+    <div id="results" aria-live="polite"></div>
+    ${figures()}`;
+  results();
+  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p>${moreProjects(state.lang)}`;
+}
+
+export async function start() {
+  state.lang = savedLang();
+  on('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.lang) {
+      state.lang = b.dataset.lang;
+      saveLang(state.lang);
+      render();
+    } else if (b.dataset.show) {
+      state.show = b.dataset.show;
+      for (const el of document.querySelectorAll('[data-show]')) el.setAttribute('aria-pressed', el === b);
+      results();
+    }
+  });
+  on('input', (e) => {
+    if (!e.target.closest('#filters')) return;
+    state[e.target.name] = e.target.value;
+    results();
+  });
+  on('submit', (e) => {
+    if (e.target.id !== 'filters') return;
+    e.preventDefault();
+    document.activeElement.blur();
+  });
+
+  try {
+    if (!data) {
+      data = await load('music');
+      data.songs.forEach((s, i) => { s.slug = s.id ?? `song-${i}`; s.ukrainian ??= /[а-яіїєґ]/i.test(s.key); });
+    }
+    render();
+    setupCard((id) => data.songs.find((s) => s.slug === id), card);
+  } catch (err) {
+    console.error(err);
+    $('#main').innerHTML = `<p class="empty">${t().failed}</p>`;
+  }
+}

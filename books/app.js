@@ -1,4 +1,4 @@
-import { $, LOCALES, esc, fold, num, one, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
+import { $, LOCALES, esc, fold, load, num, on, one, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
 
 const STRINGS = {
   uk: {
@@ -20,6 +20,11 @@ const STRINGS = {
 };
 // Cloth colours of the spines with a readable text colour each.
 const CLOTH = [['#a8322f', '#fff3e0'], ['#e0b04a', '#2a1c05'], ['#2f7f79', '#ffffff'], ['#e9dfc7', '#33261a'], ['#6d4a86', '#ffffff'], ['#c9612f', '#1d0c04'], ['#5b7a3a', '#ffffff'], ['#8fb4d6', '#10233c'], ['#3d4f66', '#ffffff']];
+// Books of one author share a colour by default. A series keeps one colour whoever wrote it.
+const SERIES = [
+  [/^Harry Potter/, ['#a8322f', '#fff3e0']], [/^Avatar|^Katara/, ['#8fb4d6', '#10233c']], [/^Rick and Morty/, ['#5b7a3a', '#ffffff']],
+  [/^Hellboy/, ['#c9612f', '#1d0c04']], [/^Scott Pilgrim/, ['#e0b04a', '#2a1c05']], [/^Watchmen|^Rorschach/, ['#2f7f79', '#ffffff']], [/^1984/, ['#e9dfc7', '#33261a']],
+];
 
 const state = { lang: savedLang(), group: 'year', q: '', spines: false };
 let data;
@@ -33,7 +38,7 @@ const isBook = (b) => b.kind !== 'comic';
 const pages = (list) => list.reduce((sum, b) => sum + (b.pages ?? 0), 0);
 const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7);
 const published = (y) => (y < 0 ? `${-y} ${t().bc}` : y);
-const cover = (b, width) => b.cover?.replace(/\.jpg$/, `._SX${width}_.jpg`);
+const cover = (b, width) => (b.cover?.startsWith('http') ? b.cover.replace(/\.jpg$/, `._SX${width}_.jpg`) : b.cover);
 const counts = (list) => {
   const comics = list.filter((b) => b.kind === 'comic').length;
   return [list.length - comics && count(list.length - comics, 'book'), comics && count(comics, 'comic')].filter(Boolean).join(', ');
@@ -45,7 +50,7 @@ function book(b) {
   const attrs = `href="#${esc(b.id)}" data-id="${esc(b.id)}" aria-label="${esc(label)}" title="${esc(label)}"`;
   const img = b.cover ? `<img src="${esc(cover(b, 318))}" alt="" loading="lazy">` : '';
   if (img && !state.spines) return `<a class="book" ${attrs}>${img}</a>`;
-  const [c, ink] = CLOTH[hash(b.by ?? b.en) % CLOTH.length];
+  const [c, ink] = SERIES.find(([name]) => name.test(b.en))?.[1] ?? CLOTH[hash(b.by ?? b.en) % CLOTH.length];
   const w = Math.round(Math.min(130, 40 + Math.max(0, (b.pages ?? 150) / (isBook(b) ? 1 : 4) - 100) / 22));
   const h = b.kind === 'comic' ? 100 - (hash(b.id) % 4) : 88 + (hash(b.id) % 9);
   return `<a class="book${b.planned ? ' plan' : ''}" ${attrs}><span class="spine" style="--w:${w}px;--h:${h}%;--c:${c};--t:${ink}${title(b).length > 30 ? ';font-size:15px' : ''}"><span>${esc(title(b))}</span></span>${img}</a>`;
@@ -140,53 +145,54 @@ function render() {
   $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p>${moreProjects(state.lang)}`;
 }
 
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (b?.dataset.lang) {
-    state.lang = b.dataset.lang;
-    saveLang(state.lang);
-    render();
-  } else if (b && 'spines' in b.dataset) {
-    state.spines = !state.spines;
-    b.setAttribute('aria-pressed', state.spines);
-    $('#hint').textContent = state.spines ? t().hint : '';
-    $('#shelves').innerHTML = shelves();
+export async function start() {
+  state.lang = savedLang();
+  on('click', (e) => {
+    const b = e.target.closest('button');
+    if (b?.dataset.lang) {
+      state.lang = b.dataset.lang;
+      saveLang(state.lang);
+      render();
+    } else if (b && 'spines' in b.dataset) {
+      state.spines = !state.spines;
+      b.setAttribute('aria-pressed', state.spines);
+      $('#hint').textContent = state.spines ? t().hint : '';
+      $('#shelves').innerHTML = shelves();
+      search();
+    } else if (b?.dataset.group) {
+      state.group = b.dataset.group;
+      for (const el of document.querySelectorAll('[data-group]')) el.setAttribute('aria-pressed', el === b);
+      $('#shelves').innerHTML = shelves();
+      search();
+    }
+  });
+  // Keeps the cover that opens over a spine inside the shelf.
+  on('mouseover', (e) => {
+    const el = e.target.closest('.spines .book');
+    const img = el?.querySelector('img');
+    if (!img) return;
+    const spine = el.getBoundingClientRect();
+    const shelf = el.parentElement.getBoundingClientRect();
+    const left = spine.left + spine.width / 2 - 75;
+    img.style.left = `${Math.max(shelf.left, Math.min(left, shelf.right - 150)) - spine.left}px`;
+  });
+  on('input', (e) => {
+    if (e.target.name !== 'q') return;
+    state.q = e.target.value;
     search();
-  } else if (b?.dataset.group) {
-    state.group = b.dataset.group;
-    for (const el of document.querySelectorAll('[data-group]')) el.setAttribute('aria-pressed', el === b);
-    $('#shelves').innerHTML = shelves();
-    search();
-  }
-});
-// Keeps the cover that opens over a spine inside the shelf.
-document.addEventListener('mouseover', (e) => {
-  const el = e.target.closest('.spines .book');
-  const img = el?.querySelector('img');
-  if (!img) return;
-  const spine = el.getBoundingClientRect();
-  const shelf = el.parentElement.getBoundingClientRect();
-  const left = spine.left + spine.width / 2 - 75;
-  img.style.left = `${Math.max(shelf.left, Math.min(left, shelf.right - 150)) - spine.left}px`;
-});
-document.addEventListener('input', (e) => {
-  if (e.target.name !== 'q') return;
-  state.q = e.target.value;
-  search();
-});
-document.addEventListener('submit', (e) => {
-  if (e.target.id !== 'filters') return;
-  e.preventDefault();
-  document.activeElement.blur();
-});
+  });
+  on('submit', (e) => {
+    if (e.target.id !== 'filters') return;
+    e.preventDefault();
+    document.activeElement.blur();
+  });
 
-try {
-  const res = await fetch('../data/books.json', { cache: 'no-cache' });
-  if (!res.ok) throw new Error(res.status);
-  data = await res.json();
-  render();
-  setupCard((id) => data.books.find((b) => b.id === id), card);
-} catch (err) {
-  console.error(err);
-  $('#main').innerHTML = `<p class="empty">${t().failed}</p>`;
+  try {
+    data = await load('books');
+    render();
+    setupCard((id) => data.books.find((b) => b.id === id), card);
+  } catch (err) {
+    console.error(err);
+    $('#main').innerHTML = `<p class="empty">${t().failed}</p>`;
+  }
 }
