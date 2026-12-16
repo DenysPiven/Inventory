@@ -11,24 +11,25 @@ export function parsePage(html) {
     const time = block.match(/<time datetime="([^"]+)" class="time"/)?.[1] ?? block.match(/<time[^>]*datetime="([^"]+)"/)?.[1];
     const body = block.match(/<div class="tgme_widget_message_text js-message_text"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
     const text = decode(body.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '')).trim();
-    return { id, time, text };
+    const reactions = [...block.matchAll(/<span class="tgme_reaction[^"]*">[\s\S]*?<b>([^<]+)<\/b>/g)].map((m) => m[1]);
+    return { id, time, text, reactions };
   }).filter((m) => m.id && m.time);
 }
 
-// Posts newer than lastId and the start moment, oldest first.
-export async function fetchPosts({ channel, after, lastId }) {
+// Every post of the channel, oldest first.
+export async function fetchPosts(channel) {
   const posts = new Map();
-  for (let before = '', page = 0; page < 50; page++) {
+  for (let before = '', page = 0; page < 200; page++) {
     const res = await fetch(`https://t.me/s/${channel}${before && `?before=${before}`}`, { redirect: 'manual', signal: AbortSignal.timeout(30000) });
     if (res.status !== 200) throw new Error(`The channel "${channel}" has no public preview (HTTP ${res.status})`);
     const found = parsePage(await res.text());
     if (!found.length) break;
     for (const p of found) posts.set(p.id, p);
-    const oldest = found[0];
-    if (oldest.id <= Math.max(1, lastId) || new Date(oldest.time) < new Date(after) || oldest.id === before) break;
-    before = oldest.id;
+    const oldest = Math.min(...found.map((p) => p.id));
+    if (oldest <= 1 || oldest === before) break;
+    before = oldest;
   }
-  return [...posts.values()].filter((p) => p.id > lastId && new Date(p.time) > new Date(after)).sort((a, b) => a.id - b.id);
+  return [...posts.values()].sort((a, b) => a.id - b.id);
 }
 
 const SEASON = /сезон|season/i;

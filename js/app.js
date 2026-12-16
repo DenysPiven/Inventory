@@ -187,12 +187,21 @@ function renderResults() {
   $('#results').innerHTML = html;
 }
 
-// A personal score: marks and rewatches weigh most, the IMDb rating only settles the rest.
+// Reactions I left under the channel posts.
+const LOVE = /❤|🔥|👏|🐳|😍|🏆|💯|🤩/u;
+const LIKE = /👍|👌|😁|🎉/u;
+const DISLIKE = /👎|🥱|🤮|💩|😴/u;
+function reactionScore(x) {
+  const all = (x.reactions ?? []).join('');
+  return DISLIKE.test(all) ? -10 : LOVE.test(all) ? 4 : LIKE.test(all) ? 3 : 0;
+}
+
+// A personal score: marks, reactions and rewatches weigh most, the IMDb rating only settles the rest.
 function favourites() {
-  return seen().filter((x) => x.myRating === undefined || x.myRating >= 6).map((x) => {
+  return seen().filter((x) => (x.myRating ?? 10) >= 6 && reactionScore(x) >= 0).map((x) => {
     const seasons = new Set(x.views.flatMap((v) => v.seasons ?? []));
     const finished = x.series && x.total?.seasons > 2 && seasons.size >= x.total.seasons && !x.fresh?.some((f) => f.left);
-    const score = (x.favourite ? 4 : 0) + Math.min(x.times - 1, 3) * 2.5 + (finished ? 1.5 : 0) + ((x.rating ?? 6) - 7);
+    const score = Math.max(x.favourite ? 4 : 0, reactionScore(x)) + (x.favourite && reactionScore(x) ? 1.5 : 0) + Math.min(x.times - 1, 3) * 2.5 + (finished ? 1.5 : 0) + ((x.rating ?? 6) - 7);
     return { x, score, finished };
   }).sort((a, b) => b.score - a.score || (b.x.rating ?? 0) - (a.x.rating ?? 0)).slice(0, 100);
 }
@@ -201,7 +210,7 @@ function renderTop() {
   const s = t();
   $('#main').innerHTML = `<section class="block"><h2>${s.top}</h2><p class="hint">${s.topHint}</p>
     <div class="grid ranked">${favourites().map(({ x, finished }, i) => {
-      const why = [x.favourite && `♥ ${s.marked}`, x.times > 1 && count(x.times, 'time'), finished && s.finished(count(x.total.seasons, 'season'))].filter(Boolean);
+      const why = [x.reactions?.join(''), x.favourite && `♥ ${s.marked}`, x.times > 1 && count(x.times, 'time'), finished && s.finished(count(x.total.seasons, 'season'))].filter(Boolean);
       return tile(x, `<span>${why.join(', ') || x.year}</span>${star(x.rating)}`, `<i class="rank">${i + 1}</i>`);
     }).join('')}</div></section>`;
 }
@@ -352,7 +361,7 @@ function renderCard(x) {
       ${other && other !== title(x) ? `<p class="other">${esc(other)}</p>` : ''}
       <p class="other">${esc(facts)}</p>
       ${x.genres ? `<p class="other">${x.series && x.total ? `${count(x.total.seasons, 'season')}, ${count(x.total.episodes, 'part')}, ${length(x)}` : length(x)}</p>` : ''}
-      <p class="scores">${star(x.rating)}${x.myRating !== undefined ? `<span>${s.myRating}: ${x.myRating}/10</span>` : ''}${x.favourite ? `<span>♥ ${s.favourite}</span>` : ''}</p>
+      <p class="scores">${star(x.rating)}${x.myRating !== undefined ? `<span>${s.myRating}: ${x.myRating}/10</span>` : ''}${x.favourite ? `<span>♥ ${s.favourite}</span>` : ''}${x.reactions ? `<span>${s.reaction}: ${x.reactions.join('')}</span>` : ''}</p>
     </div>
     <div class="info">
       ${fresh.length ? `<p class="hot">${fresh.join('<br>')}</p>` : ''}

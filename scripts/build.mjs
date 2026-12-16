@@ -53,6 +53,7 @@ const loadMeta = (list) => pool(list, 6, async ([id, series]) => {
 });
 await loadMeta([...titles.values()].map((t) => [t.id, t.series]));
 const { ukTitles, next } = await fetchWikidata([...titles.keys()]);
+const reactions = await readJson('reactions.json', {});
 const overrides = await readJson('overrides.json', {});
 const today = new Date().toISOString().slice(0, 10);
 
@@ -135,6 +136,7 @@ function build(t) {
     anime: (/Japan/.test(m.country ?? '') && m.genres?.includes('Animation')) || undefined,
     favourite: t.log.some((e) => e.favourite) || undefined,
     myRating: t.log.find((e) => e.myRating !== undefined)?.myRating,
+    reactions: reactions[t.id],
     unsure: t.log.some((e) => e.unsure) || undefined,
     times,
     views,
