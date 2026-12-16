@@ -114,8 +114,8 @@ function render() {
   $('#main').innerHTML = `<section class="best"><h2>${s.top}</h2><div class="podium">${data.top.map((id, i) => tile(data.games.find((g) => g.id === id), `<i class="rank">${i + 1}</i>`)).join('')}</div></section>
     <form class="filters" id="filters">
       <div class="types" role="group">${Object.keys(is).map((k) => `<button type="button" data-show="${k}" aria-pressed="${state.show === k}">${s[k]}</button>`).join('')}</div>
-      <div class="selects"><label><span>${s.sort}</span><select name="sort">${sortOptions()}</select></label>
-        <label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label></div>
+      <div class="selects"><label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
+        <label><span>${s.sort}</span><select name="sort">${sortOptions()}</select></label></div>
     </form>
     <div id="results" aria-live="polite"></div>
     ${figures()}`;

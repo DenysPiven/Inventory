@@ -103,8 +103,8 @@ function render() {
   $('#tagline').textContent = `${count(data.songs.length, 'song')}, ${count(artists, 'performer')}`;
   $('#main').innerHTML = `<form class="filters" id="filters">
       <div class="types" role="group">${Object.keys(is).map((k) => `<button type="button" data-show="${k}" aria-pressed="${state.show === k}">${s[k]}</button>`).join('')}</div>
-      <div class="selects"><label><span>${s.sort}</span><select name="sort">${Object.entries(s.sorts).map(([k, text]) => `<option value="${k}"${state.sort === k ? ' selected' : ''}>${text}</option>`).join('')}</select></label>
-        <label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label></div>
+      <div class="selects"><label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
+        <label><span>${s.sort}</span><select name="sort">${Object.entries(s.sorts).map(([k, text]) => `<option value="${k}"${state.sort === k ? ' selected' : ''}>${text}</option>`).join('')}</select></label></div>
     </form>
     <div id="results" aria-live="polite"></div>
     ${figures()}`;

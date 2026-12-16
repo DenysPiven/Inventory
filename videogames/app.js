@@ -2,7 +2,7 @@ import { $, LOCALES, esc, fold, load, num, on, one, plural, renderSections, rows
 
 const STRINGS = {
   uk: {
-    brand: 'Відеоігри', played: 'Грав', rest: 'Не грав', all: 'Усі', search: 'Назва гри', sort: 'Порядок',
+    brand: 'Відеоігри', tagline: (games, hours) => `${games} зіграно, понад ${hours} годин`, played: 'Грав', rest: 'Не грав', all: 'Усі', search: 'Назва гри', sort: 'Порядок',
     sorts: { hours: 'За годинами', last: 'Нещодавно запущені', liked: 'Відгуки в Steam', year: 'Спершу нові', title: 'За назвою' },
     wall: (all, on) => `Кожен піксель це гра в моїй бібліотеці Steam. Світяться ті ${on} із ${all}, у які я справді грав.`,
     none: 'Такої гри в списку немає.', figures: 'У цифрах', h: 'год', hours: 'Награно', last: 'Останній запуск', done: 'Досягнення', year: 'Рік', liked: 'Схвальні відгуки', more: 'Показати ще',
@@ -12,7 +12,7 @@ const STRINGS = {
     game: { one: 'гра', few: 'гри', many: 'ігор', other: 'гри' }, hour: { one: 'година', few: 'години', many: 'годин', other: 'години' },
   },
   en: {
-    brand: 'Video games', played: 'Played', rest: 'Not played', all: 'All', search: 'Game title', sort: 'Order',
+    brand: 'Video games', tagline: (games, hours) => `${games} played, over ${hours} hours`, played: 'Played', rest: 'Not played', all: 'All', search: 'Game title', sort: 'Order',
     sorts: { hours: 'By hours', last: 'Recently launched', liked: 'Steam reviews', year: 'Newest first', title: 'By title' },
     wall: (all, on) => `Every pixel is a game in my Steam library. The lit ones are the ${on} of ${all} I have really played.`,
     none: 'No such game on the list.', figures: 'In numbers', h: 'h', hours: 'Played for', last: 'Last launch', done: 'Achievements', year: 'Year', liked: 'Positive reviews', more: 'Show more',
@@ -32,7 +32,8 @@ const percent = (n) => `${Math.round(n)}%`;
 const date = (d) => new Intl.DateTimeFormat(LOCALES[state.lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`)).replace(/ р\.$/, '');
 const is = { played: (g) => g.played, rest: (g) => !g.played, all: () => true };
 const total = (list) => list.reduce((sum, g) => sum + g.hours, 0);
-const cover = (g) => g.cover && `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.id}/${g.cover}`;
+// "art" replaces a cover that Steam lists but does not have.
+const cover = (g) => g.cover && `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.art ?? `${g.id}/${g.cover}`}`;
 
 const ORDERS = {
   hours: (a, b) => b.hours - a.hours,
@@ -108,12 +109,12 @@ function render() {
   renderSections('videogames', state.lang);
   document.title = s.brand;
   $('#brand').textContent = s.brand;
-  $('#tagline').textContent = `${s.played.toLowerCase()} ${num(played.length, state.lang)}, ${count(Math.round(total(played)), 'hour')}`.replace(/^./, (c) => c.toUpperCase());
+  $('#tagline').textContent = s.tagline(count(played.length, 'game'), num(Math.floor(total(played) / 1000) * 1000, state.lang));
   $('#main').innerHTML = `${wall()}
     <form class="filters" id="filters">
       <div class="types" role="group">${Object.keys(is).map((k) => `<button type="button" data-show="${k}" aria-pressed="${state.show === k}">${s[k]}</button>`).join('')}</div>
-      <div class="selects"><label><span>${s.sort}</span><select name="sort">${Object.entries(s.sorts).map(([k, text]) => `<option value="${k}"${state.sort === k ? ' selected' : ''}>${text}</option>`).join('')}</select></label>
-        <label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label></div>
+      <div class="selects"><label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
+        <label><span>${s.sort}</span><select name="sort">${Object.entries(s.sorts).map(([k, text]) => `<option value="${k}"${state.sort === k ? ' selected' : ''}>${text}</option>`).join('')}</select></label></div>
     </form>
     <div id="results" aria-live="polite"></div>
     ${figures()}`;
