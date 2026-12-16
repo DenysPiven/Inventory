@@ -21,6 +21,7 @@ Every section has its own page, but the menu swaps them in place (`js/main.js`),
 
 - `node scripts/music.mjs "<folder>"` adds new songs from a folder of `Artist - Title.mp3` files and drops the removed ones. Subfolders are never read and no audio is published.
 - Without a folder it refreshes covers and play counts from YouTube Music. Years come from MusicBrainz.
+- A record plays an official half-minute preview from Apple Music under the mouse or when it is opened. The files stay on their servers; `apple` holds the id of the song there, `null` means it has no preview.
 - In `data/music.json`, `query` searches for a song under another name and `skip` marks one that YouTube Music does not have.
 
 ## Books and board games

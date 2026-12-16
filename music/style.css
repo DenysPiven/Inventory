@@ -29,10 +29,10 @@ h1 { font-size: var(--size); text-shadow: none; padding-top: 26px; }
 .record .poster img, .record .noposter { position: relative; border-radius: 2px; box-shadow: 0 1px 0 #0003, 3px 4px 8px #0004; }
 .noposter { background: var(--ink); color: #f6cf6d; font-weight: 600; }
 .disc { border-radius: 50%; background: radial-gradient(circle, #e3a51a 0 4%, #8c1414 4.5% 17%, #fff0 17.5%), conic-gradient(from 30deg, #fff0 0 10%, #ffffff30 15%, #fff0 20% 58%, #ffffff26 64%, #fff0 70%), var(--vinyl); }
-.record .poster .disc { top: 3%; right: -11px; bottom: auto; width: 94%; height: 94%; padding: 0; background: radial-gradient(circle, #e3a51a 0 4%, #8c1414 4.5% 17%, #fff0 17.5%), conic-gradient(from 30deg, #fff0 0 10%, #ffffff30 15%, #fff0 20% 58%, #ffffff26 64%, #fff0 70%), var(--vinyl); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.record .poster .disc { top: 3%; right: -11px; bottom: auto; width: 94%; height: 94%; padding: 0; background: radial-gradient(circle, #e3a51a 0 4%, #8c1414 4.5% 17%, #fff0 17.5%), conic-gradient(from 30deg, #fff0 0 10%, #ffffff30 15%, #fff0 20% 58%, #ffffff26 64%, #fff0 70%), var(--vinyl); transition: translate .45s cubic-bezier(.2, .8, .2, 1); }
 @media (hover: hover) {
   .record:hover img { transform: translateX(-5%); }
-  .record:hover .disc { transform: translateX(20%) rotate(110deg); }
+  .record:hover .disc { translate: 20% 0; }
 }
 
 .figures { margin-top: 56px; }
@@ -41,7 +41,14 @@ dialog::backdrop { background: #1c1405d9; }
 dialog[open] { display: block; }
 .player { position: relative; display: block; width: 190px; margin: 28px 0 0 var(--pad); }
 .player img { position: relative; width: 190px; height: 190px; object-fit: cover; border-radius: 3px; box-shadow: 3px 4px 10px #0005; }
-.player .disc { position: absolute; top: 5px; left: 84px; width: 180px; height: 180px; animation: out .7s .15s cubic-bezier(.2, .8, .2, 1) backwards, turn 4s .85s linear infinite; }
+.player .disc { position: absolute; top: 5px; left: 84px; width: 180px; height: 180px; animation: out .7s .15s cubic-bezier(.2, .8, .2, 1) backwards, turn 4s .85s linear infinite; animation-play-state: running, paused; }
+.player.playing .disc { animation-play-state: running; }
+.record.playing .disc { animation: turn 4s linear infinite; }
+button.player { padding: 0; border: 0; background: none; cursor: pointer; }
+/* Play and stop */
+.key { position: absolute; left: 67px; top: 67px; width: 56px; height: 56px; border-radius: 50%; background: #1c1405d9; }
+.key::before { content: ''; position: absolute; inset: 17px; left: 20px; background: #f6cf6d; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.playing .key::before { left: 17px; clip-path: none; }
 @keyframes out { from { transform: translateX(-80px) rotate(-160deg); } }
 .info { padding-top: 22px; }
 .info h2 { font-size: clamp(22px, 6vw, 32px); overflow-wrap: anywhere; }

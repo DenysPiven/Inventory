@@ -1,4 +1,4 @@
-import { $, LOCALES, esc, fold, load, num, on, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
+import { $, LOCALES, esc, fold, load, num, on, onLeave, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
 
 const STRINGS = {
   uk: {
@@ -7,8 +7,8 @@ const STRINGS = {
     none: 'Такої пісні в списку немає.', figures: 'У цифрах', straight: 'Стільки триватиме весь список, якщо слухати поспіль.',
     artists: 'Виконавців', ukCount: 'Українських пісень', oldest: 'Найстарша пісня', billion: 'Понад мільярд прослуховувань',
     byArtist: 'Найбільше пісень', byDecade: 'За десятиліттями', loved: 'Найпопулярніші у світі', hidden: 'Маловідомі знахідки', nineties: (d) => `${d}-ті`,
-    album: 'Альбом', year: 'Рік', length: 'Тривалість', plays: 'Прослуховувань на YouTube Music', close: 'Закрити', link: 'Слухати на YouTube Music',
-    updated: 'Оновлено', data: 'Обкладинки й прослуховування всіх слухачів: YouTube Music. Роки: MusicBrainz.', failed: 'Список не завантажився. Онови сторінку.', min: 'хв', million: 'млн', billionShort: 'млрд', thousand: 'тис.',
+    album: 'Альбом', sound: 'Звук', tap: 'Клацни будь-де, щоб почути уривки.', play: 'Слухати уривок', pause: 'Зупинити', apple: 'Повна пісня в Apple Music', year: 'Рік', length: 'Тривалість', plays: 'Прослуховувань на YouTube Music', close: 'Закрити', link: 'Слухати на YouTube Music',
+    updated: 'Оновлено', data: 'Обкладинки й прослуховування всіх слухачів: YouTube Music. Уривки: Apple Music. Роки: MusicBrainz.', failed: 'Список не завантажився. Онови сторінку.', min: 'хв', million: 'млн', billionShort: 'млрд', thousand: 'тис.',
     song: { one: 'пісня', few: 'пісні', many: 'пісень', other: 'пісні' }, hour: { one: 'година', few: 'години', many: 'годин', other: 'години' }, performer: { one: 'виконавець', few: 'виконавці', many: 'виконавців', other: 'виконавця' },
   },
   en: {
@@ -17,12 +17,13 @@ const STRINGS = {
     none: 'No such song on the list.', figures: 'In numbers', straight: 'That is how long the whole list plays without a break.',
     artists: 'Artists', ukCount: 'Ukrainian songs', oldest: 'Oldest song', billion: 'Over a billion plays',
     byArtist: 'Most songs', byDecade: 'By decade', loved: 'Most played in the world', hidden: 'Little-known finds', nineties: (d) => `${d}s`,
-    album: 'Album', year: 'Year', length: 'Length', plays: 'Plays on YouTube Music', close: 'Close', link: 'Listen on YouTube Music',
-    updated: 'Updated', data: 'Covers and plays by all listeners: YouTube Music. Years: MusicBrainz.', failed: 'The list did not load. Reload the page.', min: 'min', million: 'M', billionShort: 'B', thousand: 'K',
+    album: 'Album', sound: 'Sound', tap: 'Click anywhere to hear the previews.', play: 'Play a preview', pause: 'Stop', apple: 'Full song on Apple Music', year: 'Year', length: 'Length', plays: 'Plays on YouTube Music', close: 'Close', link: 'Listen on YouTube Music',
+    updated: 'Updated', data: 'Covers and plays by all listeners: YouTube Music. Previews: Apple Music. Years: MusicBrainz.', failed: 'The list did not load. Reload the page.', min: 'min', million: 'M', billionShort: 'B', thousand: 'K',
     song: { one: 'song', other: 'songs' }, hour: { one: 'hour', other: 'hours' }, performer: { one: 'artist', other: 'artists' },
   },
 };
-const state = { lang: savedLang(), show: 'all', sort: 'artist', q: '' };
+const state = { lang: savedLang(), show: 'all', sort: 'artist', q: '', sound: true };
+try { state.sound = localStorage.getItem('sound') !== 'off'; } catch { /* storage can be unavailable */ }
 let data;
 const t = () => STRINGS[state.lang];
 const count = (n, unit) => plural(n, t()[unit], state.lang);
@@ -51,14 +52,46 @@ function selection() {
   return data.songs.filter((s) => (q ? fold(`${s.artist} ${s.title}`).includes(q) : is[state.show](s))).sort(ORDERS[state.sort]);
 }
 
-const sleeve = (s) => `<a class="tile record" href="#${s.slug}">
+/* Previews: they play under the mouse, or when a record is opened */
+
+const audio = new Audio();
+audio.volume = 0.7;
+let playing; // the song the sound belongs to
+let waiting; // the song that starts in a moment
+let timer;
+const bySlug = (slug) => data.songs.find((s) => s.slug === slug);
+const isOn = (s) => playing === s && !audio.paused;
+function mark() {
+  for (const el of document.querySelectorAll('[data-song]')) el.classList.toggle('playing', isOn(bySlug(el.dataset.song)));
+  const button = $('button.player');
+  button?.setAttribute('aria-label', button.classList.contains('playing') ? t().pause : t().play);
+}
+for (const type of ['play', 'pause', 'ended']) audio.addEventListener(type, mark);
+function stop() {
+  clearTimeout(timer);
+  waiting = undefined;
+  audio.pause();
+}
+async function play(song) {
+  if (!song?.preview || isOn(song)) return;
+  playing = song;
+  audio.src = song.preview;
+  try {
+    await audio.play();
+  } catch (err) {
+    // Browsers keep a page silent until the first click on it.
+    if (err.name === 'NotAllowedError' && $('#hint')) $('#hint').textContent = t().tap;
+  }
+}
+
+const sleeve = (s) => `<a class="tile record${isOn(s) ? ' playing' : ''}" href="#${s.slug}" data-song="${s.slug}">
   <span class="poster"><i class="disc" aria-hidden="true"></i>${s.cover ? `<img src="${esc(cover(s, 320))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="noposter">${esc(s.artist)}</span>`}</span>
   <span class="name">${esc(s.title)}</span>
   <span class="meta"><span>${esc(s.artist)}</span></span></a>`;
 
 function results() {
   const list = selection();
-  $('#results').innerHTML = `<div class="total">${count(list.length, 'song')}</div>
+  $('#results').innerHTML = `<div class="total"><span>${count(list.length, 'song')} <span id="hint"></span></span><button type="button" class="check" data-sound aria-pressed="${state.sound}">${t().sound}</button></div>
     ${list.length ? `<div class="grid">${list.map(sleeve).join('')}</div>` : `<p class="empty">${t().none}</p>`}`;
 }
 
@@ -88,10 +121,11 @@ function card(x) {
   const s = t();
   const facts = [x.album && [s.album, x.album], x.year && [s.year, x.year], [s.length, clock(x.length)], x.plays && [s.plays, short(x.plays)]].filter(Boolean);
   return `<form method="dialog"><button class="close" aria-label="${s.close}">×</button></form>
-    <span class="player"><i class="disc"></i>${x.cover ? `<img src="${esc(cover(x, 544))}" alt="" referrerpolicy="no-referrer">` : ''}</span>
+    <${x.preview ? `button type="button" aria-label="${isOn(x) ? s.pause : s.play}"` : 'span'} class="player${isOn(x) ? ' playing' : ''}" data-song="${x.slug}"><i class="disc"></i>${x.cover ? `<img src="${esc(cover(x, 544))}" alt="" referrerpolicy="no-referrer">` : ''}${x.preview ? '<i class="key"></i></button>' : '</span>'}
     <div class="info"><h2>${esc(x.title)}</h2><p class="other">${esc(x.artist)}</p>
       <ul>${facts.map(([k, v]) => `<li>${k}: <b>${esc(v)}</b></li>`).join('')}</ul>
-      ${x.id ? `<a class="button solid" href="https://music.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener">${s.link}</a>` : ''}</div>`;
+      ${x.id ? `<a class="button solid" href="https://music.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener">${s.link}</a>` : ''}
+      ${x.apple ? `<p class="hint"><a href="https://music.apple.com/us/song/${x.apple}" target="_blank" rel="noopener">${s.apple}</a></p>` : ''}</div>`;
 }
 
 function render() {
@@ -114,9 +148,41 @@ function render() {
 
 export async function start() {
   state.lang = savedLang();
+  onLeave(stop);
+  on('pointerover', (e) => {
+    const el = e.pointerType === 'mouse' && e.target.closest('.record');
+    if (!el || !state.sound || $('#card').open) return;
+    const song = bySlug(el.dataset.song);
+    if (waiting === song) return;
+    stop();
+    waiting = song;
+    timer = setTimeout(play, 200, song);
+  });
+  on('pointerout', (e) => {
+    const el = e.pointerType === 'mouse' && e.target.closest('.record');
+    if (el && !el.contains(e.relatedTarget) && !$('#card').open) stop();
+  });
+  on('close', stop, $('#card'));
   on('click', (e) => {
+    if ($('#hint')) $('#hint').textContent = '';
+    // The sound has to start inside the tap itself, or phones refuse it.
+    const song = bySlug(e.target.closest('main a[href^="#"]')?.getAttribute('href').slice(1));
+    if (song && state.sound) {
+      clearTimeout(timer);
+      play(song);
+    }
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.matches('.player')) {
+      const own = bySlug(b.dataset.song);
+      if (isOn(own)) stop();
+      else play(own);
+    } else if ('sound' in b.dataset) {
+      state.sound = !state.sound;
+      b.setAttribute('aria-pressed', state.sound);
+      if (!state.sound) stop();
+      try { localStorage.setItem('sound', state.sound ? 'on' : 'off'); } catch { /* not critical */ }
+    }
     if (b.dataset.lang) {
       state.lang = b.dataset.lang;
       saveLang(state.lang);

@@ -24,6 +24,7 @@ export const ROOT = new URL('../', import.meta.url);
 // Listeners live as long as the section they belong to.
 let life = new AbortController();
 export const on = (type, handler, target = document) => target.addEventListener(type, handler, { signal: life.signal });
+export const onLeave = (run) => life.signal.addEventListener('abort', run);
 export function leave() {
   life.abort();
   life = new AbortController();

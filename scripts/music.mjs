@@ -94,6 +94,33 @@ async function firstYear(song) {
   return years.length ? Math.min(...years) : null;
 }
 
+// Official half-minute previews. The search allows about twenty requests a minute.
+async function apple(path) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(`https://itunes.apple.com/${path}`, { signal: AbortSignal.timeout(30000) }).catch(() => ({}));
+    if (res.ok) return (await res.json()).results;
+    if (attempt === 4) throw new Error(`Previews: HTTP ${res.status ?? 'error'}`);
+    await sleep(20000 * attempt);
+  }
+}
+// Words in brackets such as "Spanish Version" or "Pianoforte" mean another recording.
+const extra = (name, title) => [...words((name.match(/[([][^)\]]*[)\]]/g) ?? []).join(' ').replace(/[()[\]]/g, ' ').replace(/\bfeat\..*/i, ''))]
+  .some((w) => !words(title.replace(/[()]/g, ' ')).has(w) && !/^(\d+|remaster(ed)?|single|album|original|from|explicit)$/.test(w)) ? 3 : 0;
+async function findPreview(song) {
+  const query = song.query ?? `${song.artist.replace(/ feat\..*/, '')} ${song.title.replace(/\(.*?\)/g, '')}`;
+  for (const country of ['US', 'UA']) {
+    const found = (await apple(`search?media=music&entity=song&limit=50&country=${country}&term=${encodeURIComponent(query)}`)).filter((x) => x.previewUrl);
+    await sleep(3100);
+    const best = found.map((x) => {
+      const hit = { title: x.trackName, artist: x.artistName, seconds: Math.round(x.trackTimeMillis / 1000) };
+      const same = song.query ? overlap(hit.artist, song.query) : overlap(song.artist.replace(/ feat\..*/, ''), hit.artist);
+      return { x, same, title: (overlap(song.title, hit.title) + overlap(hit.title, song.title)) / 2, total: score(song, hit) - extra(x.trackName, song.title) };
+    }).filter((c) => c.same >= 0.5 && c.title >= 0.6).sort((a, b) => b.total - a.total)[0];
+    if (best) return { apple: best.x.trackId, preview: best.x.previewUrl, heard: `${best.x.artistName} - ${best.x.trackName}` };
+  }
+  return { apple: null };
+}
+
 const folder = process.argv[2];
 if (folder) {
   const files = (await readdir(folder, { withFileTypes: true })).filter((f) => f.isFile() && /\.(mp3|m4a)$/i.test(f.name)).map((f) => f.name.normalize('NFC'));
@@ -123,6 +150,23 @@ for (const song of state.songs) {
     if (++failed === 10) break;
   }
   await sleep(200);
+}
+try {
+  for (const song of state.songs) {
+    if (song.apple !== undefined) continue;
+    const { heard, ...found } = await findPreview(song);
+    Object.assign(song, found);
+    console.log(`${song.key} => ${heard ?? 'no preview'}`);
+  }
+  // Addresses of the previews change from time to time.
+  const known = state.songs.filter((s) => s.apple);
+  for (let i = 0; i < known.length; i += 150) {
+    for (const x of await apple(`lookup?id=${known.slice(i, i + 150).map((s) => s.apple).join(',')}`)) {
+      if (x.previewUrl) for (const song of known) if (song.apple === x.trackId) song.preview = x.previewUrl;
+    }
+  }
+} catch (err) {
+  console.log(`::warning::${err.message}`);
 }
 if (!failed) state.updated = new Date().toISOString().slice(0, 10);
 state.songs.sort((a, b) => a.key.localeCompare(b.key, 'uk'));
