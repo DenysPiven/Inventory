@@ -1,21 +1,12 @@
-import { LOCALES, STRINGS, genreName } from './i18n.js';
+import { STRINGS, genreName } from './i18n.js';
+import { $, LOCALES, esc, fold, renderSections, savedLang, saveLang } from './common.js';
 
-const $ = (sel, root = document) => root.querySelector(sel);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const REPO = 'https://github.com/DenysPiven/Kinoteka';
 
 const FILTERS = { q: '', type: 'all', year: '', genre: '', sort: 'recent' };
-const state = { lang: initialLang(), tab: 'library', statsYear: '', ...FILTERS };
+const state = { lang: savedLang(), tab: 'library', statsYear: '', ...FILTERS };
 let data;
 let byId;
-
-function initialLang() {
-  try {
-    const saved = localStorage.getItem('lang');
-    if (STRINGS[saved]) return saved;
-  } catch { /* storage can be unavailable */ }
-  return 'uk';
-}
 
 /* Formatting */
 
@@ -80,7 +71,6 @@ const sortKey = (v) => (v.date === 'undated' ? '' : v.date);
 const runtime = (x) => x.runtime ?? (x.series ? 24 : 100);
 const minutes = (x, v) => runtime(x) * (v.first ?? 0);
 const hoursOf = (pairs) => Math.round(pairs.reduce((sum, [x, v]) => sum + minutes(x, v), 0) / 60);
-const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const isType = (x, type) => type === 'all' || (type === 'anime' ? x.anime : type === 'series' ? x.series : !x.series);
 const years = () => [...new Set(seen().flatMap((x) => x.views.map((v) => v.date.slice(0, 4))))].filter((y) => /^\d/.test(y)).sort().reverse();
 
@@ -124,12 +114,11 @@ const grid = (tiles) => `<div class="grid">${tiles.join('')}</div>`;
 
 function renderShell() {
   const s = t();
-  document.documentElement.lang = state.lang;
+  renderSections('films', state.lang);
   document.title = s.brand;
   $('#brand').textContent = s.brand;
   const pairs = seen().flatMap((x) => x.views.map((v) => [x, v]));
   $('#tagline').textContent = `${countTitles(seen())}, ${count(hoursOf(pairs), 'hour')}`;
-  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang);
   const recent = seen().sort((a, b) => sortKey(latest(b)).localeCompare(sortKey(latest(a))) || latest(b).order - latest(a).order).slice(0, 14);
   $('#reel').innerHTML = recent.map((x) => `<a href="#${x.id}" aria-label="${esc(title(x))}"><img src="${esc(poster(x, 400) ?? '')}" alt="" width="200" height="300"></a>`).join('');
   $('#tabs').innerHTML = ['library', 'top', 'next', 'stats']
@@ -187,21 +176,12 @@ function renderResults() {
   $('#results').innerHTML = html;
 }
 
-// Reactions I left under the channel posts.
-const LOVE = /❤|🔥|👏|🐳|😍|🏆|💯|🤩/u;
-const LIKE = /👍|👌|😁|🎉/u;
-const DISLIKE = /👎|🥱|🤮|💩|😴/u;
-function reactionScore(x) {
-  const all = (x.reactions ?? []).join('');
-  return DISLIKE.test(all) ? -10 : LOVE.test(all) ? 4 : LIKE.test(all) ? 3 : 0;
-}
-
-// A personal score: marks, reactions and rewatches weigh most, the IMDb rating only settles the rest.
+// A personal score: marks, own ratings and rewatches weigh most, the IMDb rating only settles the rest.
 function favourites() {
-  return seen().filter((x) => (x.myRating ?? 10) >= 6 && reactionScore(x) >= 0).map((x) => {
+  return seen().filter((x) => (x.myRating ?? 10) >= 6).map((x) => {
     const seasons = new Set(x.views.flatMap((v) => v.seasons ?? []));
     const finished = x.series && x.total?.seasons > 2 && seasons.size >= x.total.seasons && !x.fresh?.some((f) => f.left);
-    const score = Math.max(x.favourite ? 4 : 0, reactionScore(x)) + (x.favourite && reactionScore(x) ? 1.5 : 0) + Math.min(x.times - 1, 3) * 2.5 + (finished ? 1.5 : 0) + ((x.rating ?? 6) - 7);
+    const score = (x.favourite ? 4 : 0) + Math.max(0, (x.myRating ?? 0) - 7) * 1.5 + Math.min(x.times - 1, 3) * 2.5 + (finished ? 1.5 : 0) + ((x.rating ?? 6) - 7);
     return { x, score, finished };
   }).sort((a, b) => b.score - a.score || (b.x.rating ?? 0) - (a.x.rating ?? 0)).slice(0, 100);
 }
@@ -210,7 +190,7 @@ function renderTop() {
   const s = t();
   $('#main').innerHTML = `<section class="block"><h2>${s.top}</h2><p class="hint">${s.topHint}</p>
     <div class="grid ranked">${favourites().map(({ x, finished }, i) => {
-      const why = [x.reactions?.join(''), x.favourite && `♥ ${s.marked}`, x.times > 1 && count(x.times, 'time'), finished && s.finished(count(x.total.seasons, 'season'))].filter(Boolean);
+      const why = [x.favourite && `♥ ${s.marked}`, x.times > 1 && count(x.times, 'time'), finished && s.finished(count(x.total.seasons, 'season'))].filter(Boolean);
       return tile(x, `<span>${why.join(', ') || x.year}</span>${star(x.rating)}`, `<i class="rank">${i + 1}</i>`);
     }).join('')}</div></section>`;
 }
@@ -361,7 +341,7 @@ function renderCard(x) {
       ${other && other !== title(x) ? `<p class="other">${esc(other)}</p>` : ''}
       <p class="other">${esc(facts)}</p>
       ${x.genres ? `<p class="other">${x.series && x.total ? `${count(x.total.seasons, 'season')}, ${count(x.total.episodes, 'part')}, ${length(x)}` : length(x)}</p>` : ''}
-      <p class="scores">${star(x.rating)}${x.myRating !== undefined ? `<span>${s.myRating}: ${x.myRating}/10</span>` : ''}${x.favourite ? `<span>♥ ${s.favourite}</span>` : ''}${x.reactions ? `<span>${s.reaction}: ${x.reactions.join('')}</span>` : ''}</p>
+      <p class="scores">${star(x.rating)}${x.myRating !== undefined ? `<span>${s.myRating}: ${x.myRating}/10</span>` : ''}${x.favourite ? `<span>♥ ${s.favourite}</span>` : ''}</p>
     </div>
     <div class="info">
       ${fresh.length ? `<p class="hot">${fresh.join('<br>')}</p>` : ''}
@@ -411,7 +391,7 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   if (b.dataset.lang) {
     state.lang = b.dataset.lang;
-    try { localStorage.setItem('lang', state.lang); } catch { /* not critical */ }
+    saveLang(state.lang);
     renderTab();
   } else if (b.dataset.type) {
     state.type = b.dataset.type;

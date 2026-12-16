@@ -1,0 +1,1767 @@
+{
+ "channel": "pivden2000_books",
+ "lastId": 51,
+ "open": {
+  "50": [
+   "Хрещення вогнем",
+   "Вежа Ластівки",
+   "Володарка Озера",
+   "Сезон гроз",
+   "Перехрестя круків",
+   "Дорога, з якої немає вороття",
+   "Щось закінчується, щось починається"
+  ]
+ },
+ "updated": "2026-12-16",
+ "books": [
+  {
+   "id": "35691980",
+   "uk": "Найбагатший чоловік у Вавилоні",
+   "en": "The Richest Man in Babylon",
+   "byUk": "Джордж Клейсон",
+   "by": "George S. Clason",
+   "note": {
+    "en": "A set of money tips that would fit into a couple of sentences. The main one: put aside a tenth of what you earn. I enjoyed it.",
+    "uk": "Набір порад з економіки, які можна вмістити в кілька речень. Головна: відкладати десяту частину заробленого. Сподобалося читати."
+   },
+   "date": "2020",
+   "year": 1926,
+   "pages": 136,
+   "rating": 4.22,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1500273642i/35691980.jpg",
+   "kind": "book",
+   "genres": [
+    "Finance",
+    "Business",
+    "Nonfiction",
+    "Self Help"
+   ]
+  },
+  {
+   "id": "32312613",
+   "uk": "Багатий тато, бідний тато",
+   "en": "Rich Dad Poor Dad",
+   "byUk": "Роберт Кійосакі",
+   "by": "Robert T. Kiyosaki",
+   "note": {
+    "en": "The author’s life story and how to think to become more successful. The best advice: ask people who know. Not as gripping as the previous book.",
+    "uk": "Історія життя автора й розповідь, як мислити, щоб стати успішнішим. Найкраща порада: питати в тих, хто знає. Захоплює менше, ніж попередня книжка."
+   },
+   "date": "2020",
+   "year": 1997,
+   "pages": 256,
+   "rating": 4.08,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1730468035i/32312613.jpg",
+   "kind": "book",
+   "genres": [
+    "Finance",
+    "Business",
+    "Nonfiction",
+    "Self Help"
+   ]
+  },
+  {
+   "id": "30724373",
+   "uk": "Рік і Морті. Випуски 1–15",
+   "en": "Rick and Morty, issues 1–15",
+   "byUk": "Зак Ґорман",
+   "by": "Zac Gorman",
+   "kind": "comic",
+   "favourite": true,
+   "note": {
+    "en": "A great addition to the show, recommended to fans. I liked it a lot.",
+    "uk": "Класне доповнення до мультсеріалу, рекомендую фанатам. Дуже сподобалося."
+   },
+   "date": "2020",
+   "fixed": [
+    "kind"
+   ],
+   "pages": 296,
+   "rating": 4.28,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1476933463i/30724373.jpg",
+   "genres": [
+    "Science Fiction",
+    "Humor",
+    "Fantasy",
+    "Comedy"
+   ]
+  },
+  {
+   "id": "37858663",
+   "uk": "Державець",
+   "en": "The Prince",
+   "byUk": "Нікколо Макіавеллі",
+   "by": "Niccolò Machiavelli",
+   "pages": 114,
+   "note": {
+    "en": "A manual for rulers. I strongly disagree with most of the author’s ideas and wish I had not read it.",
+    "uk": "Трактат-інструкція для правителів. Я докорінно не згоден з більшістю ідей автора, краще б не читав."
+   },
+   "date": "2020",
+   "fixed": [
+    "pages"
+   ],
+   "year": 1513,
+   "rating": 3.84,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1515451357i/37858663.jpg",
+   "kind": "book",
+   "genres": [
+    "Philosophy",
+    "Classics",
+    "Nonfiction",
+    "Politics"
+   ]
+  },
+  {
+   "id": "34895948",
+   "uk": "Рік і Морті. Випуски 16–30",
+   "en": "Rick and Morty, issues 16–30",
+   "byUk": "Том Фаулер",
+   "by": "Tom Fowler",
+   "kind": "comic",
+   "note": {
+    "en": "Great comics, I will buy more.",
+    "uk": "Класні комікси, куплю ще."
+   },
+   "date": "2020",
+   "fixed": [
+    "kind"
+   ],
+   "pages": 264,
+   "rating": 4.26,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1495799599i/34895948.jpg",
+   "genres": [
+    "Science Fiction",
+    "Humor",
+    "Fantasy",
+    "Comedy"
+   ]
+  },
+  {
+   "id": "13589896",
+   "uk": "Володар мух",
+   "en": "Lord of the Flies",
+   "byUk": "Вільям Ґолдінґ",
+   "by": "William Golding",
+   "note": {
+    "en": "A decent adventure about children on a desert island that shows the problem of power and human stupidity. They killed my favourite characters, Piggy and Simon.",
+    "uk": "Непогана пригодницька історія про дітей на безлюдному острові. Показує проблему влади й людської дурості. Вони вбили моїх улюблених персонажів, Роху й Саймона."
+   },
+   "date": "2020",
+   "year": 1954,
+   "pages": 254,
+   "rating": 3.71,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1333977799i/13589896.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Young Adult",
+    "Dystopia",
+    "High School"
+   ]
+  },
+  {
+   "id": "25751357",
+   "uk": "Коротка історія часу",
+   "en": "A Brief History of Time",
+   "byUk": "Стівен Гокінґ",
+   "by": "Stephen Hawking",
+   "note": {
+    "en": "Wave-particle duality, the four forces, spacetime, black holes. Quite interesting, though much of it is not entirely clear and at times it feels like science fiction.",
+    "uk": "Корпускулярно-хвильовий дуалізм, чотири основні сили, простір-час, чорні діри. Доволі цікаво, хоч багато чого не зовсім зрозуміло, а часом схоже на фантастику."
+   },
+   "date": "2020",
+   "year": 1988,
+   "pages": 201,
+   "rating": 4.21,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1434657452i/25751357.jpg",
+   "kind": "book",
+   "genres": [
+    "Science",
+    "Nonfiction",
+    "Physics",
+    "History"
+   ]
+  },
+  {
+   "id": "42763250",
+   "uk": "Рік і Морті представляють. Том 1",
+   "en": "Rick and Morty Presents, Vol. 1",
+   "byUk": "Дж. Торрес",
+   "by": "J. Torres",
+   "kind": "comic",
+   "date": "2020",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2019,
+   "pages": 136,
+   "rating": 3.87,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1542057657i/42763250.jpg",
+   "genres": [
+    "Science Fiction",
+    "Humor",
+    "Anthologies",
+    "Fantasy"
+   ]
+  },
+  {
+   "id": "36580709",
+   "uk": "Рік і Морті. Покеморті: збери їх усіх",
+   "en": "Rick and Morty: Pocket Like You Stole It",
+   "byUk": "Тіні Говард",
+   "by": "Tini Howard",
+   "kind": "comic",
+   "date": "2020",
+   "fixed": [
+    "kind"
+   ],
+   "pages": 128,
+   "rating": 3.57,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1521364237i/36580709.jpg",
+   "genres": [
+    "Humor",
+    "Science Fiction",
+    "Adaptations"
+   ]
+  },
+  {
+   "id": "32478496",
+   "uk": "Рік і Морті. Жопосранчик Суперстар",
+   "en": "Rick and Morty: Lil’ Poopy Superstar",
+   "byUk": "Сара Ґрейлі",
+   "by": "Sarah Graley",
+   "kind": "comic",
+   "date": "2020",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2017,
+   "pages": 128,
+   "rating": 3.57,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1479500778i/32478496.jpg",
+   "genres": [
+    "Humor",
+    "Science Fiction",
+    "Fantasy"
+   ]
+  },
+  {
+   "id": "53200",
+   "uk": "Чорні діри та молоді всесвіти",
+   "en": "Black Holes and Baby Universes",
+   "byUk": "Стівен Гокінґ",
+   "by": "Stephen Hawking",
+   "note": {
+    "en": "Chapters 1–4 are a biography, 5–7 repeat “A Brief History of Time”, 8–14 are the most interesting.",
+    "uk": "Розділи 1–4: біографія. Розділи 5–7: повторення «Короткої історії часу». Розділи 8–14: найцікавіше."
+   },
+   "date": "2020",
+   "year": 1993,
+   "pages": 182,
+   "rating": 4.18,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1386924312i/53200.jpg",
+   "kind": "book",
+   "genres": [
+    "Science",
+    "Nonfiction",
+    "Physics",
+    "Astronomy"
+   ]
+  },
+  {
+   "id": "449573",
+   "uk": "Теорія всього",
+   "en": "The Theory of Everything",
+   "byUk": "Стівен Гокінґ",
+   "by": "Stephen Hawking",
+   "note": {
+    "en": "A repeat of “A Brief History of Time”.",
+    "uk": "Повторення «Короткої історії часу»."
+   },
+   "date": "2021",
+   "year": 2002,
+   "pages": 176,
+   "rating": 4.18,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1415359670i/449573.jpg",
+   "kind": "book",
+   "genres": [
+    "Science",
+    "Nonfiction",
+    "Physics",
+    "Astronomy"
+   ]
+  },
+  {
+   "id": "10016013",
+   "uk": "Гаррі Поттер і методи раціональності",
+   "en": "Harry Potter and the Methods of Rationality",
+   "byUk": "Елієзер Юдковський",
+   "by": "Eliezer Yudkowsky",
+   "note": {
+    "en": "122 chapters of an alternative Harry Potter who grew up in the family of an Oxford professor. It reads very fast: sometimes I had no strength left but still wanted to go on.",
+    "uk": "122 розділи про альтернативного Гаррі Поттера, який ріс у сім’ї професора з Оксфорда. Читається дуже швидко: іноді вже немає сил, а читати далі все одно хочеться."
+   },
+   "date": "2021",
+   "year": 2015,
+   "pages": 2184,
+   "rating": 4.37,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1659761696i/10016013.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Fan Fiction",
+    "Philosophy",
+    "Harry Potter"
+   ]
+  },
+  {
+   "id": "childrens-bible",
+   "uk": "Біблія для дітей",
+   "en": "Bible for Children",
+   "byUk": "Джордано Толлардо",
+   "by": "Giordano Tollardo",
+   "genres": [
+    "Religion",
+    "Childrens"
+   ],
+   "kind": "book",
+   "note": {
+    "en": "A short retelling of the Bible with the cruelty toned down, though not enough in my view. Quite entertaining if you do not think about people taking it for the plain truth.",
+    "uk": "Короткий переказ Біблії, де жорстокість применшено, але, як на мене, недостатньо. Доволі цікава, якщо не думати про те, що люди сприймають її за чисту правду."
+   },
+   "date": "2021",
+   "fixed": [
+    "kind",
+    "genres"
+   ]
+  },
+  {
+   "id": "8608719",
+   "uk": "Бізнес XXI століття",
+   "en": "The Business of the 21st Century",
+   "byUk": "Роберт Кійосакі",
+   "by": "Robert T. Kiyosaki",
+   "note": {
+    "en": "Mostly about network marketing: how it works, its pros and cons.",
+    "uk": "Переважно про мережевий маркетинг: як він працює, його плюси й мінуси."
+   },
+   "date": "2021",
+   "pages": 117,
+   "rating": 3.87,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1289159685i/8608719.jpg",
+   "kind": "book",
+   "genres": [
+    "Business",
+    "Nonfiction",
+    "Finance",
+    "Self Help"
+   ]
+  },
+  {
+   "id": "34852843",
+   "uk": "Зошит смерті",
+   "en": "Death Note",
+   "byUk": "Цуґумі Оба",
+   "by": "Tsugumi Ohba",
+   "kind": "comic",
+   "note": {
+    "en": "Repeats the series almost entirely. If you have seen it, there is no need to read this, unless you really love manga.",
+    "uk": "Майже повністю повторює однойменний серіал. Якщо дивилися його, читати не варто, хіба що дуже любите манґу."
+   },
+   "date": "2021",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2006,
+   "pages": 2400,
+   "rating": 4.52,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1533706232i/34852843.jpg",
+   "genres": [
+    "Fantasy",
+    "Horror",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "id": "29356475",
+   "uk": "Чотири сезони",
+   "en": "Different Seasons",
+   "byUk": "Стівен Кінг",
+   "by": "Stephen King",
+   "note": {
+    "en": "The film conveys “Shawshank” well, but the book does it better. “Apt Pupil” is cruel and interesting, “The Body” is not worth the time. No more King for me.",
+    "uk": "«Втечу з Шоушенка» фільм передав добре, але в книзі вдаліше. «Здібний учень» жорстокий і цікавий, «Тіло» не варте часу. Не хочу більше читати Кінга."
+   },
+   "date": "2021",
+   "year": 1982,
+   "pages": 720,
+   "rating": 4.36,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1532422567i/29356475.jpg",
+   "kind": "book",
+   "genres": [
+    "Horror",
+    "Short Stories",
+    "Thriller",
+    "Mystery"
+   ]
+  },
+  {
+   "id": "52088270",
+   "uk": "Рік і Морті. Історії за кадром",
+   "en": "Rick and Morty: Backup Stories",
+   "byUk": "Кайл Старкс",
+   "by": "Kyle Starks",
+   "kind": "comic",
+   "date": "2021",
+   "fixed": [
+    "kind"
+   ],
+   "pages": 428,
+   "rating": 4.19,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1571508893l/52088270.jpg",
+   "genres": []
+  },
+  {
+   "id": "18368051",
+   "uk": "Портрет Доріана Ґрея",
+   "en": "The Picture of Dorian Gray",
+   "byUk": "Оскар Вайлд",
+   "by": "Oscar Wilde",
+   "note": {
+    "en": "A couple of interesting moments, but mostly boring.",
+    "uk": "Є кілька цікавих моментів, але здебільшого нудно."
+   },
+   "date": "2021",
+   "year": 1890,
+   "pages": 326,
+   "rating": 4.13,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1377255971i/18368051.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Horror",
+    "Gothic",
+    "Fantasy"
+   ]
+  },
+  {
+   "id": "51086659",
+   "uk": "Рік і Морті представляють. Том 2",
+   "en": "Rick and Morty Presents, Vol. 2",
+   "byUk": "Раян Феррієр",
+   "by": "Ryan Ferrier",
+   "kind": "comic",
+   "date": "2021",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2020,
+   "pages": 136,
+   "rating": 3.96,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1563722726l/51086659.jpg",
+   "genres": [
+    "Science Fiction",
+    "Humor"
+   ]
+  },
+  {
+   "id": "38747887",
+   "uk": "Рік і Морті. Випуски 31–45",
+   "en": "Rick and Morty, issues 31–45",
+   "byUk": "Кайл Старкс",
+   "by": "Kyle Starks",
+   "kind": "comic",
+   "date": "2021",
+   "fixed": [
+    "kind"
+   ],
+   "pages": 288,
+   "rating": 4.13,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1520164062i/38747887.jpg",
+   "genres": [
+    "Humor"
+   ]
+  },
+  {
+   "id": "43253940",
+   "uk": "Рік і Морті. Випуски 46–60",
+   "en": "Rick and Morty, issues 46–60",
+   "byUk": "Кайл Старкс",
+   "by": "Kyle Starks",
+   "kind": "comic",
+   "date": "2021",
+   "fixed": [
+    "kind"
+   ],
+   "pages": 288,
+   "rating": 4.07,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1545477656i/43253940.jpg",
+   "genres": [
+    "Humor"
+   ]
+  },
+  {
+   "id": "27822",
+   "uk": "Євгеній Онєгін",
+   "en": "Eugene Onegin",
+   "byUk": "Олександр Пушкін",
+   "by": "Alexander Pushkin",
+   "date": "2022",
+   "year": 1831,
+   "pages": 240,
+   "rating": 4.11,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1388373138i/27822.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Poetry",
+    "Russia",
+    "Russian Literature"
+   ]
+  },
+  {
+   "id": "662",
+   "uk": "Атлант розправив плечі",
+   "en": "Atlas Shrugged",
+   "byUk": "Айн Ренд",
+   "by": "Ayn Rand",
+   "date": "2022",
+   "year": 1957,
+   "pages": 1168,
+   "rating": 3.69,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1405868167i/662.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Philosophy",
+    "Politics",
+    "Science Fiction"
+   ]
+  },
+  {
+   "id": "5471",
+   "uk": "1984",
+   "en": "1984",
+   "byUk": "Джордж Орвелл",
+   "by": "George Orwell",
+   "date": "2022",
+   "year": 1949,
+   "pages": 339,
+   "rating": 4.21,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1617559981i/5471.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Dystopia",
+    "Science Fiction",
+    "Politics"
+   ]
+  },
+  {
+   "id": "34106698",
+   "uk": "Який чудесний світ новий!",
+   "en": "Brave New World",
+   "byUk": "Олдос Гакслі",
+   "by": "Aldous Huxley",
+   "date": "2022",
+   "year": 1932,
+   "pages": 368,
+   "rating": 3.98,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1659084904i/34106698.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Science Fiction",
+    "Dystopia",
+    "Philosophy"
+   ]
+  },
+  {
+   "id": "13079982",
+   "uk": "451 градус за Фаренгейтом",
+   "en": "Fahrenheit 451",
+   "byUk": "Рей Бредбері",
+   "by": "Ray Bradbury",
+   "date": "2022",
+   "year": 1963,
+   "pages": 249,
+   "rating": 3.97,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1383718290i/13079982.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Science Fiction",
+    "Dystopia",
+    "Fantasy"
+   ]
+  },
+  {
+   "id": "31680705",
+   "uk": "Ми",
+   "en": "We",
+   "byUk": "Євген Замятін",
+   "by": "Yevgeny Zamyatin",
+   "date": "2022",
+   "year": 1924,
+   "pages": 232,
+   "rating": 3.87,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1501068385i/31680705.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Science Fiction",
+    "Dystopia",
+    "Russia"
+   ]
+  },
+  {
+   "id": "95887",
+   "uk": "Зроби це зараз (Вийди із зони комфорту)",
+   "en": "Eat That Frog!",
+   "byUk": "Браян Трейсі",
+   "by": "Brian Tracy",
+   "date": "2022",
+   "year": 2001,
+   "pages": 144,
+   "rating": 3.87,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1328854785i/95887.jpg",
+   "kind": "book",
+   "genres": [
+    "Self Help",
+    "Nonfiction",
+    "Productivity",
+    "Business"
+   ]
+  },
+  {
+   "id": "23620416",
+   "uk": "Квіти для Елджернона",
+   "en": "Flowers for Algernon",
+   "byUk": "Деніел Кіз",
+   "by": "Daniel Keyes",
+   "note": {
+    "en": "“No one really starts anything new… Everyone builds on other men’s failures.”",
+    "uk": "«Ніхто нічого не розпочинає нового. Кожен будує свою спробу на помилках попередників»."
+   },
+   "date": "2023-03-26",
+   "year": 1966,
+   "pages": 304,
+   "rating": 4.25,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1676366885i/23620416.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Science Fiction",
+    "Young Adult",
+    "Psychology"
+   ]
+  },
+  {
+   "id": "52815360",
+   "uk": "Останній маг повітря: Катара й піратське срібло",
+   "en": "Katara and the Pirate’s Silver",
+   "byUk": "Фейт Ерін Гікс",
+   "by": "Faith Erin Hicks",
+   "kind": "comic",
+   "date": "2023-05-12",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2020,
+   "pages": 80,
+   "rating": 4.13,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1589918348i/52815360.jpg",
+   "genres": [
+    "Fantasy",
+    "Middle Grade",
+    "Young Adult",
+    "Adventure"
+   ]
+  },
+  {
+   "id": "45485724",
+   "uk": "Екскурсія математикою",
+   "en": "The Joy of x",
+   "byUk": "Стівен Строґац",
+   "by": "Steven Strogatz",
+   "date": "2023-06-04",
+   "year": 2012,
+   "pages": 256,
+   "rating": 4.05,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1557171225i/45485724.jpg",
+   "kind": "book",
+   "genres": [
+    "Mathematics",
+    "Nonfiction",
+    "Science",
+    "Stem"
+   ]
+  },
+  {
+   "id": "56088604",
+   "uk": "Аватар: Останній маг повітря. Обіцянка",
+   "en": "Avatar: The Last Airbender. The Promise",
+   "byUk": "Джин Люень Ян",
+   "by": "Gene Luen Yang",
+   "kind": "comic",
+   "date": "2023-08-08",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2013,
+   "pages": 232,
+   "rating": 4.4,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1606691728i/56088604.jpg",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Adventure",
+    "Middle Grade"
+   ]
+  },
+  {
+   "id": "16277248",
+   "uk": "Аватар: Останній маг повітря. Пошуки",
+   "en": "Avatar: The Last Airbender. The Search",
+   "byUk": "Джин Люень Ян",
+   "by": "Gene Luen Yang",
+   "kind": "comic",
+   "pages": 228,
+   "date": "2023-08-10",
+   "fixed": [
+    "pages",
+    "kind"
+   ],
+   "year": 2013,
+   "rating": 4.39,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1382513568i/16277248.jpg",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Adventure",
+    "Middle Grade"
+   ]
+  },
+  {
+   "id": "18687079",
+   "uk": "Аватар: Останній маг повітря. Розколина",
+   "en": "Avatar: The Last Airbender. The Rift",
+   "byUk": "Джин Люень Ян",
+   "by": "Gene Luen Yang",
+   "kind": "comic",
+   "pages": 228,
+   "date": "2023-08-10",
+   "fixed": [
+    "pages",
+    "kind"
+   ],
+   "year": 2014,
+   "rating": 4.32,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1382378982i/18687079.jpg",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Middle Grade",
+    "Adventure"
+   ]
+  },
+  {
+   "id": "131123458",
+   "uk": "Аватар: Останній маг повітря. Рикошет",
+   "en": "Avatar: The Last Airbender. Rebound",
+   "byUk": "Джин Люень Ян",
+   "by": "Gene Luen Yang",
+   "kind": "comic",
+   "pages": 12,
+   "year": 2013,
+   "date": "2023-08-13",
+   "fixed": [
+    "pages",
+    "kind",
+    "year"
+   ],
+   "rating": 3.75,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1697943612i/131123458.jpg",
+   "genres": []
+  },
+  {
+   "id": "28588125",
+   "uk": "Аватар: Останній маг повітря. Дим і тінь",
+   "en": "Avatar: The Last Airbender. Smoke and Shadow",
+   "byUk": "Джин Люень Ян",
+   "by": "Gene Luen Yang",
+   "kind": "comic",
+   "date": "2023-08-13",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2016,
+   "pages": 240,
+   "rating": 4.33,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1454296375i/28588125.jpg",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Middle Grade",
+    "Adventure"
+   ]
+  },
+  {
+   "id": "29075587",
+   "uk": "Аватар: Останній маг повітря. Північ і Південь",
+   "en": "Avatar: The Last Airbender. North and South",
+   "byUk": "Джин Люень Ян",
+   "by": "Gene Luen Yang",
+   "kind": "comic",
+   "pages": 228,
+   "date": "2023-08-13",
+   "fixed": [
+    "pages",
+    "kind"
+   ],
+   "year": 2016,
+   "rating": 4.27,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1455242354i/29075587.jpg",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Middle Grade",
+    "Childrens"
+   ]
+  },
+  {
+   "id": "39005056",
+   "uk": "Аватар: Останній маг повітря. Дисбаланс",
+   "en": "Avatar: The Last Airbender. Imbalance",
+   "byUk": "Фейт Ерін Гікс",
+   "by": "Faith Erin Hicks",
+   "kind": "comic",
+   "pages": 228,
+   "date": "2023-08-15",
+   "fixed": [
+    "pages",
+    "kind"
+   ],
+   "year": 2018,
+   "rating": 4.27,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1520283208i/39005056.jpg",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Middle Grade",
+    "Adventure"
+   ]
+  },
+  {
+   "id": "10450750",
+   "uk": "Аватар: Останній маг повітря. Забуті пригоди",
+   "en": "Avatar: The Last Airbender. The Lost Adventures",
+   "byUk": "Браян Конецко",
+   "by": "Bryan Konietzko",
+   "kind": "comic",
+   "date": "2023-08-17",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2011,
+   "pages": 240,
+   "rating": 4.36,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1297596036i/10450750.jpg",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Middle Grade",
+    "Adventure"
+   ]
+  },
+  {
+   "id": "29800",
+   "uk": "Скотт Пілігрим і його чудове маленьке життя",
+   "en": "Scott Pilgrim’s Precious Little Life",
+   "byUk": "Браян Лі О’Меллі",
+   "by": "Bryan Lee O’Malley",
+   "kind": "comic",
+   "date": "2023-08-19",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2004,
+   "pages": 168,
+   "rating": 4.19,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1348109012i/29800.jpg",
+   "genres": [
+    "Young Adult",
+    "Fantasy",
+    "Humor",
+    "Romance"
+   ]
+  },
+  {
+   "id": "29801",
+   "uk": "Скотт Пілігрим проти всього світу",
+   "en": "Scott Pilgrim vs. the World",
+   "byUk": "Браян Лі О’Меллі",
+   "by": "Bryan Lee O’Malley",
+   "kind": "comic",
+   "date": "2023-08-19",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2005,
+   "pages": 200,
+   "rating": 4.24,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1348115004i/29801.jpg",
+   "genres": [
+    "Young Adult",
+    "Fantasy",
+    "Humor",
+    "Romance"
+   ]
+  },
+  {
+   "id": "29802",
+   "uk": "Скотт Пілігрим та безмежна журба",
+   "en": "Scott Pilgrim & the Infinite Sadness",
+   "byUk": "Браян Лі О’Меллі",
+   "by": "Bryan Lee O’Malley",
+   "kind": "comic",
+   "date": "2023-08-26",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2006,
+   "pages": 192,
+   "rating": 4.3,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1348130575i/29802.jpg",
+   "genres": [
+    "Young Adult",
+    "Humor",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "id": "744615",
+   "uk": "Скотт Пілігрим береться за розум",
+   "en": "Scott Pilgrim Gets It Together",
+   "byUk": "Браян Лі О’Меллі",
+   "by": "Bryan Lee O’Malley",
+   "kind": "comic",
+   "date": "2023-08-26",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2007,
+   "pages": 216,
+   "rating": 4.32,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1348203290i/744615.jpg",
+   "genres": [
+    "Young Adult",
+    "Humor",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "id": "5989573",
+   "uk": "Скотт Пілігрим проти всесвіту",
+   "en": "Scott Pilgrim vs. the Universe",
+   "byUk": "Браян Лі О’Меллі",
+   "by": "Bryan Lee O’Malley",
+   "kind": "comic",
+   "date": "2023-08-26",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2009,
+   "pages": 184,
+   "rating": 4.34,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1348110908i/5989573.jpg",
+   "genres": [
+    "Young Adult",
+    "Humor",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "id": "7904429",
+   "uk": "Скотт Пілігрим і його зоряна година",
+   "en": "Scott Pilgrim’s Finest Hour",
+   "byUk": "Браян Лі О’Меллі",
+   "by": "Bryan Lee O’Malley",
+   "kind": "comic",
+   "date": "2023-08-28",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2010,
+   "pages": 245,
+   "rating": 4.43,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1348186871i/7904429.jpg",
+   "genres": [
+    "Young Adult",
+    "Fantasy",
+    "Humor",
+    "Romance"
+   ]
+  },
+  {
+   "id": "28789117",
+   "uk": "Геллбой. Зимовий спецвипуск 2016",
+   "en": "Hellboy Winter Special 2016",
+   "byUk": "Майк Міньйола",
+   "by": "Mike Mignola",
+   "kind": "comic",
+   "date": "2023-09-27",
+   "fixed": [
+    "kind"
+   ],
+   "pages": 33,
+   "rating": 3.6,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1453937508i/28789117.jpg",
+   "genres": [
+    "Fantasy",
+    "Horror"
+   ]
+  },
+  {
+   "id": "33982644",
+   "uk": "Геллбой. Зимовий спецвипуск 2017",
+   "en": "Hellboy Winter Special 2017",
+   "byUk": "Майк Міньйола",
+   "by": "Mike Mignola",
+   "kind": "comic",
+   "date": "2023-09-27",
+   "fixed": [
+    "kind"
+   ],
+   "pages": 34,
+   "rating": 3.68,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1485320701i/33982644.jpg",
+   "genres": [
+    "Fantasy",
+    "Horror"
+   ]
+  },
+  {
+   "id": "43201827",
+   "uk": "Геллбой. Зимовий спецвипуск 2018",
+   "en": "Hellboy Winter Special 2018",
+   "byUk": "Майк Міньйола",
+   "by": "Mike Mignola",
+   "kind": "comic",
+   "date": "2023-09-27",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2018,
+   "pages": 28,
+   "rating": 3.76,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1544591042i/43201827.jpg",
+   "genres": [
+    "Horror",
+    "Fantasy",
+    "Demons",
+    "Pulp"
+   ]
+  },
+  {
+   "id": "36661163",
+   "uk": "Геллбой. Ніч Крампуса",
+   "en": "Hellboy: Krampusnacht",
+   "byUk": "Майк Міньйола",
+   "by": "Mike Mignola",
+   "kind": "comic",
+   "date": "2023-09-27",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2017,
+   "pages": 36,
+   "rating": 4.05,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1579336532i/36661163.jpg",
+   "genres": [
+    "Horror",
+    "Fantasy",
+    "Comics Manga",
+    "Demons"
+   ]
+  },
+  {
+   "id": "17927477",
+   "uk": "Геллбой. Опівнічний цирк",
+   "en": "Hellboy: The Midnight Circus",
+   "byUk": "Майк Міньйола",
+   "by": "Mike Mignola",
+   "kind": "comic",
+   "date": "2023-10-12",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2013,
+   "pages": 56,
+   "rating": 4.16,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1368745446i/17927477.jpg",
+   "genres": [
+    "Horror",
+    "Fantasy",
+    "Supernatural",
+    "Paranormal"
+   ]
+  },
+  {
+   "id": "31429948",
+   "uk": "Геллбой. У мовчазному морі",
+   "en": "Hellboy: Into the Silent Sea",
+   "byUk": "Майк Міньйола",
+   "by": "Mike Mignola",
+   "kind": "comic",
+   "date": "2023-10-12",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2017,
+   "pages": 56,
+   "rating": 3.81,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1470965932i/31429948.jpg",
+   "genres": [
+    "Horror",
+    "Fantasy",
+    "Supernatural",
+    "Urban Fantasy"
+   ]
+  },
+  {
+   "id": "9576890",
+   "uk": "Гаррі Поттер і філософський камінь",
+   "en": "Harry Potter and the Philosopher’s Stone",
+   "byUk": "Джоан Ролінґ",
+   "by": "J.K. Rowling",
+   "date": "2023-11-01",
+   "year": 1997,
+   "pages": 320,
+   "rating": 4.47,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1288106451i/9576890.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Harry Potter",
+    "Magic"
+   ]
+  },
+  {
+   "id": "7633659",
+   "uk": "Гаррі Поттер і таємна кімната",
+   "en": "Harry Potter and the Chamber of Secrets",
+   "byUk": "Джоан Ролінґ",
+   "by": "J.K. Rowling",
+   "date": "2023-11-05",
+   "year": 1998,
+   "pages": 352,
+   "rating": 4.43,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1288107957i/7633659.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Harry Potter",
+    "Magic"
+   ]
+  },
+  {
+   "id": "7633662",
+   "uk": "Гаррі Поттер і в’язень Азкабану",
+   "en": "Harry Potter and the Prisoner of Azkaban",
+   "byUk": "Джоан Ролінґ",
+   "by": "J.K. Rowling",
+   "date": "2023-11-09",
+   "year": 1999,
+   "pages": 384,
+   "rating": 4.58,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1288108713i/7633662.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Harry Potter",
+    "Magic"
+   ]
+  },
+  {
+   "id": "7633666",
+   "uk": "Гаррі Поттер і келих вогню",
+   "en": "Harry Potter and the Goblet of Fire",
+   "byUk": "Джоан Ролінґ",
+   "by": "J.K. Rowling",
+   "date": "2023-11-30",
+   "year": 2000,
+   "pages": 672,
+   "rating": 4.56,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1288109548i/7633666.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Harry Potter",
+    "Magic"
+   ]
+  },
+  {
+   "id": "7633671",
+   "uk": "Гаррі Поттер і Орден Фенікса",
+   "en": "Harry Potter and the Order of the Phoenix",
+   "byUk": "Джоан Ролінґ",
+   "by": "J.K. Rowling",
+   "date": "2023-12-13",
+   "year": 2003,
+   "pages": 816,
+   "rating": 4.5,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1477872600i/7633671.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Harry Potter",
+    "Magic"
+   ]
+  },
+  {
+   "id": "7633673",
+   "uk": "Гаррі Поттер і напівкровний Принц",
+   "en": "Harry Potter and the Half-Blood Prince",
+   "byUk": "Джоан Ролінґ",
+   "by": "J.K. Rowling",
+   "date": "2023-12-22",
+   "year": 2005,
+   "pages": 576,
+   "rating": 4.58,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1288110476i/7633673.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Harry Potter",
+    "Magic"
+   ]
+  },
+  {
+   "id": "7633677",
+   "uk": "Гаррі Поттер і смертельні реліквії",
+   "en": "Harry Potter and the Deathly Hallows",
+   "byUk": "Джоан Ролінґ",
+   "by": "J.K. Rowling",
+   "date": "2024-01-02",
+   "year": 2007,
+   "pages": 640,
+   "rating": 4.62,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1264309007i/7633677.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Young Adult",
+    "Harry Potter",
+    "Magic"
+   ]
+  },
+  {
+   "id": "32326262",
+   "uk": "Гаррі Поттер і прокляте дитя",
+   "en": "Harry Potter and the Cursed Child",
+   "byUk": "Джоан Ролінґ",
+   "by": "J.K. Rowling",
+   "date": "2024-01-04",
+   "year": 2016,
+   "pages": 352,
+   "rating": 3.47,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1475341752i/32326262.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Harry Potter",
+    "Young Adult",
+    "Plays"
+   ]
+  },
+  {
+   "id": "62847364",
+   "uk": "1984. Графічний роман",
+   "en": "1984: The Graphic Novel",
+   "byUk": "Джордж Орвелл, Ксав’є Кост",
+   "by": "George Orwell, Xavier Coste",
+   "kind": "comic",
+   "date": "2024-02-03",
+   "fixed": [
+    "kind"
+   ],
+   "pages": 240,
+   "rating": 4.21,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1664724390i/62847364.jpg",
+   "genres": [
+    "Bande Dessinée",
+    "Science Fiction",
+    "Dystopia",
+    "Classics"
+   ]
+  },
+  {
+   "id": "44027484",
+   "uk": "Геллбой. Том 1: Зерно руйнування. Пробудження диявола",
+   "en": "Hellboy, Vol. 1: Seed of Destruction, Wake the Devil",
+   "byUk": "Майк Міньйола",
+   "by": "Mike Mignola",
+   "kind": "comic",
+   "date": "2024-03-07",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2008,
+   "pages": 288,
+   "rating": 4.44,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1550353326i/44027484.jpg",
+   "genres": [
+    "Horror",
+    "Fantasy",
+    "Paranormal",
+    "Urban Fantasy"
+   ]
+  },
+  {
+   "id": "40127881",
+   "uk": "Вартові",
+   "en": "Watchmen",
+   "byUk": "Алан Мур, Дейв Ґіббонс",
+   "by": "Alan Moore, Dave Gibbons",
+   "kind": "comic",
+   "date": "2024-03-21",
+   "fixed": [
+    "kind"
+   ],
+   "year": 1987,
+   "pages": 532,
+   "rating": 4.39,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1526801872i/40127881.jpg",
+   "genres": [
+    "Science Fiction",
+    "Fantasy",
+    "Classics",
+    "Superheroes"
+   ]
+  },
+  {
+   "id": "61926289",
+   "uk": "Тарас Бульба",
+   "en": "Taras Bulba",
+   "byUk": "Костянтин Сулима",
+   "by": "Kostiantyn Sulyma",
+   "kind": "comic",
+   "date": "2024-06-08",
+   "fixed": [
+    "kind"
+   ],
+   "pages": 80,
+   "rating": 4,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1676363157i/61926289.jpg",
+   "genres": []
+  },
+  {
+   "id": "209810491",
+   "uk": "Роршах",
+   "en": "Rorschach",
+   "byUk": "Том Кінґ, Хорхе Форнес",
+   "by": "Tom King, Jorge Fornés",
+   "kind": "comic",
+   "date": "2025-04-16",
+   "fixed": [
+    "kind"
+   ],
+   "year": 2021,
+   "pages": 312,
+   "rating": 3.73,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1718363219i/209810491.jpg",
+   "genres": [
+    "Dc Comics",
+    "Mystery",
+    "Superheroes",
+    "Crime"
+   ]
+  },
+  {
+   "id": "30747552",
+   "uk": "Маленький принц",
+   "en": "The Little Prince",
+   "byUk": "Антуан де Сент-Екзюпері",
+   "by": "Antoine de Saint-Exupéry",
+   "date": "2025-04-17",
+   "year": 1943,
+   "pages": 96,
+   "rating": 4.34,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1466844874i/30747552.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Fantasy",
+    "Childrens",
+    "France"
+   ]
+  },
+  {
+   "id": "35170273",
+   "uk": "Бетмен: Убивчий жарт",
+   "en": "Batman: The Killing Joke",
+   "byUk": "Алан Мур, Браян Болланд",
+   "by": "Alan Moore, Brian Bolland",
+   "kind": "comic",
+   "date": "2025-06-26",
+   "fixed": [
+    "kind"
+   ],
+   "year": 1988,
+   "pages": 72,
+   "rating": 4.35,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1495171668i/35170273.jpg",
+   "genres": [
+    "Batman",
+    "Dc Comics",
+    "Superheroes",
+    "Fantasy"
+   ]
+  },
+  {
+   "id": "39683776",
+   "uk": "Білий попіл",
+   "en": "White Ash",
+   "byUk": "Ілларіон Павлюк",
+   "by": "Illarion Pavliuk",
+   "date": "2025-09-17",
+   "year": 2018,
+   "pages": 352,
+   "rating": 4.39,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1793705083i/39683776.jpg",
+   "kind": "book",
+   "genres": [
+    "Detective",
+    "Ukrainian Literature",
+    "Thriller",
+    "Mystery"
+   ]
+  },
+  {
+   "id": "54999082",
+   "uk": "Безмежна сила математики",
+   "en": "Infinite Powers",
+   "byUk": "Стівен Строґац",
+   "by": "Steven Strogatz",
+   "date": "2025-11-05",
+   "year": 2019,
+   "pages": 360,
+   "rating": 4.29,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1643717546i/54999082.jpg",
+   "kind": "book",
+   "genres": [
+    "Science",
+    "Mathematics",
+    "Nonfiction",
+    "History"
+   ]
+  },
+  {
+   "id": "415459",
+   "uk": "Я не маю рота, але мушу кричати",
+   "en": "I Have No Mouth, and I Must Scream",
+   "byUk": "Гарлан Еллісон",
+   "by": "Harlan Ellison",
+   "pages": 16,
+   "date": "2026-01-06",
+   "fixed": [
+    "pages"
+   ],
+   "year": 1967,
+   "rating": 3.88,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1423672898i/415459.jpg",
+   "kind": "book",
+   "genres": [
+    "Horror",
+    "Science Fiction",
+    "Short Stories",
+    "Classics"
+   ]
+  },
+  {
+   "id": "210481972",
+   "uk": "Атомні звички",
+   "en": "Atomic Habits",
+   "byUk": "Джеймс Клір",
+   "by": "James Clear",
+   "date": "2026-04-19",
+   "year": 2018,
+   "pages": 304,
+   "rating": 4.3,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1711639460i/210481972.jpg",
+   "kind": "book",
+   "genres": [
+    "Self Help",
+    "Nonfiction",
+    "Psychology",
+    "Personal Development"
+   ]
+  },
+  {
+   "id": "4808763",
+   "uk": "Останнє запитання",
+   "en": "The Last Question",
+   "byUk": "Айзек Азімов",
+   "by": "Isaac Asimov",
+   "date": "2026-04-20",
+   "year": 1956,
+   "pages": 9,
+   "rating": 4.52,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1274107046i/4808763.jpg",
+   "kind": "book",
+   "genres": [
+    "Science Fiction",
+    "Short Stories",
+    "Classics",
+    "Philosophy"
+   ]
+  },
+  {
+   "id": "29612335",
+   "uk": "Останнє бажання",
+   "en": "The Last Wish",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "date": "2026",
+   "year": 1993,
+   "pages": 288,
+   "rating": 4.13,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1633163248i/29612335.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Short Stories",
+    "High Fantasy",
+    "Magic"
+   ]
+  },
+  {
+   "id": "29736936",
+   "uk": "Меч призначення",
+   "en": "Sword of Destiny",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "date": "2026",
+   "year": 1992,
+   "pages": 368,
+   "rating": 4.27,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1633163137i/29736936.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Short Stories",
+    "High Fantasy",
+    "Adventure"
+   ]
+  },
+  {
+   "id": "111997607",
+   "uk": "Кров ельфів",
+   "en": "Blood of Elves",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "date": "2026",
+   "year": 1994,
+   "pages": 320,
+   "rating": 4.1,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1776618337i/111997607.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "High Fantasy",
+    "Adventure",
+    "Magic"
+   ]
+  },
+  {
+   "id": "34806785",
+   "uk": "Час погорди",
+   "en": "The Time of Contempt",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "date": "2026",
+   "year": 1995,
+   "pages": 320,
+   "rating": 4.16,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1760392817i/34806785.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "High Fantasy",
+    "Adventure",
+    "Polish Literature"
+   ]
+  },
+  {
+   "id": "31331744",
+   "uk": "Хрещення вогнем",
+   "en": "Baptism of Fire",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "planned": true,
+   "year": 1996,
+   "pages": 384,
+   "rating": 4.26,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1633163574i/31331744.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "High Fantasy",
+    "Polish Literature",
+    "Adventure"
+   ]
+  },
+  {
+   "id": "75664541",
+   "uk": "Вежа Ластівки",
+   "en": "The Tower of the Swallow",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "planned": true,
+   "year": 1997,
+   "pages": 546,
+   "rating": 4.22,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1673224310i/75664541.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "High Fantasy",
+    "Polish Literature",
+    "Adventure"
+   ]
+  },
+  {
+   "id": "34677279",
+   "uk": "Володарка Озера",
+   "en": "The Lady of the Lake",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "planned": true,
+   "year": 1999,
+   "pages": 576,
+   "rating": 4.08,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1633162893i/34677279.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "High Fantasy",
+    "Polish Literature",
+    "Adventure"
+   ]
+  },
+  {
+   "id": "75577832",
+   "uk": "Сезон гроз",
+   "en": "Season of Storms",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "planned": true,
+   "year": 2013,
+   "pages": 418,
+   "rating": 3.98,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1672865732i/75577832.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "High Fantasy",
+    "Adventure",
+    "Polish Literature"
+   ]
+  },
+  {
+   "id": "234443344",
+   "uk": "Перехрестя круків",
+   "en": "Crossroads of Ravens",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "planned": true,
+   "year": 2024,
+   "pages": 384,
+   "rating": 4.02,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1751380776i/234443344.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Polish Literature",
+    "High Fantasy",
+    "Dark Fantasy"
+   ]
+  },
+  {
+   "id": "38915515",
+   "uk": "Дорога, з якої немає вороття",
+   "en": "The Road with No Return",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "planned": true,
+   "year": 1988,
+   "pages": 36,
+   "fixed": [
+    "pages",
+    "year"
+   ],
+   "rating": 3.94,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1520072793i/38915515.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Adventure",
+    "Short Stories",
+    "Magic"
+   ]
+  },
+  {
+   "id": "25268291",
+   "uk": "Щось закінчується, щось починається",
+   "en": "Something Ends, Something Begins",
+   "byUk": "Анджей Сапковський",
+   "by": "Andrzej Sapkowski",
+   "planned": true,
+   "year": 1992,
+   "pages": 30,
+   "fixed": [
+    "pages",
+    "year"
+   ],
+   "rating": 4.28,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1427977920i/25268291.jpg",
+   "kind": "book",
+   "genres": [
+    "Fantasy",
+    "Polish Literature",
+    "Short Stories"
+   ]
+  },
+  {
+   "id": "52870122",
+   "uk": "Одіссея",
+   "en": "The Odyssey",
+   "byUk": "Гомер",
+   "by": "Homer",
+   "date": "2026-07-30",
+   "year": -800,
+   "pages": 462,
+   "rating": 3.86,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1567960365l/52870122.jpg",
+   "kind": "book",
+   "genres": [
+    "Classics",
+    "Poetry",
+    "Mythology",
+    "Fantasy"
+   ]
+  }
+ ]
+}

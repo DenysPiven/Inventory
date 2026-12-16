@@ -1,12 +1,25 @@
 # Kinoteka
 
-Every film, series and anime I have watched: dates, IMDb links and ratings, search, yearly stats, and a list of new seasons and sequels to catch up on. Ukrainian and English.
+My personal archive in three sections, in Ukrainian and English:
 
-**https://denyspiven.github.io/Kinoteka/**
+- **[Films](https://denyspiven.github.io/Kinoteka/)**: every film, series and anime I have watched, with dates, ratings, yearly stats and new seasons to catch up on.
+- **[Books](https://denyspiven.github.io/Kinoteka/books/)**: a shelf of spines as thick as the books, with my notes.
+- **[Board games](https://denyspiven.github.io/Kinoteka/games/)**: pick the number of players and see what can be played at home.
 
-## Adding a title
+Each section follows a public Telegram channel and updates itself once a week.
 
-New posts of a public Telegram channel (set in `data/telegram.json`) are imported once a week. A post is simply a title, as in `Severance (1-2 seasons)` or `Розрив (1-2 сезони)`; in a list, `+` means seen without a date and `-` means planned. Reactions are read once, together with a new post, and shape the Top 100 (👎 and 🥱 keep a title out). Titles that could not be matched with certainty are collected in a GitHub issue.
+## Books and board games
+
+- `data/books.json` and `data/games.json` hold everything the sections show, including the channel and the last imported post.
+- A book post is `Title - Author`; text after an empty line becomes my note. In a list, `-` is a book still to read, and it moves to the shelf when the post is edited to `+`.
+- A board game post needs a BoardGameGeek link. Which games are owned, played or wanted is read from the colours of a Google Sheet (green is yes, red is no); the script never writes to it. `aliases` in `data/games.json` links sheet titles that are spelled differently.
+- `scripts/books.mjs` uses Goodreads, `scripts/games.mjs` uses BoardGameGeek. Neither needs a key.
+
+## Films
+
+### Adding a title
+
+New posts of a public Telegram channel (set in `data/telegram.json`) are imported once a week. A post is simply a title, as in `Severance (1-2 seasons)` or `Розрив (1-2 сезони)`; in a list, `+` means seen without a date and `-` means planned. A ❤ or ⭐ next to a title marks a favourite and `9/10` sets my rating; both shape the Top 100. Titles that could not be matched with certainty are collected in a GitHub issue.
 
 To add or fix something by hand, edit [`data/log.txt`](data/log.txt) and commit. The site rebuilds itself in a few minutes.
 
@@ -19,14 +32,15 @@ Severance (2022) S1-2 *
 
 Use the original or English title and the release year. The full syntax (partial seasons, favourites, own ratings, plans) is described at the top of the file. If the wrong film is found, add its IMDb id: `Circle (2015) tt3118452`.
 
-## How it works
+### How it works
 
 - `data/log.txt` is the source of truth, edited by hand.
+- `scripts/channel.mjs` reads a public Telegram channel, shared by all sections.
 - `scripts/import-telegram.mjs` appends new channel posts to the log.
 - `scripts/build.mjs` matches titles to IMDb and collects ratings, genres, episode dates, Ukrainian titles and sequels. It needs no API keys.
 - `data/matches.json` remembers each match, so it never changes by itself.
 - `data/overrides.json` fixes individual titles by IMDb id: `uk`, `en`, `runtime`, `ignoreSeasons`, `skip` (hide a sequel), `next` (ids of sequels Wikidata does not link).
-- `data/telegram.json` holds the channel and the last imported post, `data/reactions.json` holds the reactions.
+- `data/telegram.json` holds the channel and the last imported post.
 - `data/library.json` is generated and is the only data file the site loads.
 - A GitHub Action imports new posts and rebuilds everything once a week and after each push, so new seasons appear without any work.
 

@@ -1,0 +1,128 @@
+// Imports board games from the Telegram channel, their state from the Google Sheet and details from BoardGameGeek.
+import { readFile, writeFile } from 'node:fs/promises';
+import { fetchPosts } from './channel.mjs';
+import { readSheet } from './sheet.mjs';
+
+const FILE = new URL('../data/games.json', import.meta.url);
+const state = JSON.parse(await readFile(FILE, 'utf8'));
+const { games } = state;
+const kyivDay = (time) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' }).format(new Date(time));
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+// Cyrillic letters that look Latin are a common typo in the titles.
+const LOOKALIKE = { а: 'a', е: 'e', о: 'o', р: 'p', с: 'c', х: 'x', у: 'y', і: 'i', к: 'k', м: 'm', т: 't', н: 'h', в: 'b' };
+const fold = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '').replace(/[а-яі]/g, (c) => LOOKALIKE[c] ?? c);
+
+const field = (text, name) => text.match(new RegExp(`^\\s*${name}[^\\s:]*:?\\s*(.+)$`, 'mi'))?.[1].trim();
+const range = (s) => {
+  const n = (s ?? '').match(/\d+/g)?.map(Number);
+  return n && [n[0], n[1] ?? (/\+/.test(s) ? 99 : n[0])];
+};
+
+function parsePost(post) {
+  const id = post.text.match(/boardgamegeek\.com\/boardgame(?:expansion)?\/(\d+)/)?.[1];
+  const url = post.text.match(/https?:\/\/\S+/)?.[0];
+  const name = post.text.split('\n').map((l) => l.trim()).find((l) => l && !/^https?:/.test(l));
+  const genre = field(post.text, 'Жанр');
+  if (!id && !genre) return null; // an announcement, not a game
+  const game = { id: id ?? `post-${post.id}`, name, added: kyivDay(post.time), genre };
+  if (!id) Object.assign(game, { url, players: range(field(post.text, 'Гр')), time: range(field(post.text, 'Час')) });
+  return game;
+}
+
+async function api(kind, id) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(`https://api.geekdo.com/api/${kind}?objectid=${id}&objecttype=thing`, { signal: AbortSignal.timeout(30000) }).catch(() => ({}));
+    if (res.ok) return (await res.json()).item;
+    if (attempt === 4) throw new Error(`BoardGameGeek ${id}: HTTP ${res.status ?? 'error'}`);
+    await sleep(4000 * attempt);
+  }
+}
+
+const TYPES = { strategygames: 'strategy', familygames: 'family', partygames: 'party', abstracts: 'abstract', thematic: 'thematic', cgs: 'card', childrensgames: 'kids', wargames: 'war' };
+
+// Games without a BoardGameGeek rank have no type there, so the genre from the post is used.
+const GENRES = [[/стратег|економ/i, 'strategy'], [/сімейн/i, 'family'], [/компан|шарад|асоц|вікторин|команд|творч/i, 'party'], [/логі|шах/i, 'abstract'], [/рольов|трилер/i, 'thematic'], [/дитяч/i, 'kids']];
+const typesOf = (genre = '') => GENRES.filter(([words]) => words.test(genre)).map(([, type]) => type);
+
+async function refresh(game) {
+  const [item, live] = [await api('geekitems', game.id), await api('dynamicinfo', game.id)];
+  game.name ??= item.name;
+  game.bgg = item.name;
+  game.year = Number(item.yearpublished) || undefined;
+  game.players = [Number(item.minplayers), Number(item.maxplayers)].map((n) => n || undefined);
+  game.players = game.players[0] ? [game.players[0], game.players[1] ?? game.players[0]] : undefined;
+  game.time = Number(item.maxplaytime) ? [Number(item.minplaytime) || Number(item.maxplaytime), Number(item.maxplaytime)] : undefined;
+  game.image = item.images?.previewthumb;
+  game.rating = Number(live.stats.average) ? Math.round(live.stats.average * 10) / 10 : undefined;
+  game.weight = Number(live.stats.avgweight) ? Math.round(live.stats.avgweight * 10) / 10 : undefined;
+  const ranks = live.rankinfo ?? [];
+  game.rank = Number(ranks.find((r) => r.rankobjectid === 1)?.rank) || undefined;
+  game.types = ranks.map((r) => TYPES[r.subdomain]).filter(Boolean);
+  if (!game.types.length) game.types = typesOf(game.genre);
+  const best = live.polls?.userplayers?.best?.[0];
+  game.best = best ? [best.min, best.max] : undefined;
+}
+
+const problems = [];
+try {
+  for (const post of await fetchPosts(state.channel, state.lastId)) {
+    const game = parsePost(post);
+    if (game && !games.some((g) => g.id === game.id)) games.push(game);
+    state.lastId = post.id;
+  }
+} catch (err) {
+  problems.push(`Telegram import stopped: ${err.message}`);
+}
+
+let failed = 0;
+for (const game of games) {
+  game.types ??= typesOf(game.genre);
+  if (!/^\d+$/.test(game.id)) continue;
+  try {
+    await refresh(game);
+  } catch (err) {
+    problems.push(err.message);
+    if (++failed === 5) break; // the site is down, the saved data stays
+  }
+  await sleep(150);
+}
+
+// The sheet is edited by hand: green means yes, red means no.
+try {
+  const sheet = await readSheet(state.sheet);
+  const find = (title) => {
+    const key = fold(state.aliases[title] ?? title);
+    return games.find((g) => g.id === state.aliases[title]) ?? games.find((g) => fold(g.name) === key) ?? games.find((g) => g.bgg && fold(g.bgg) === key);
+  };
+  const green = (cell) => {
+    const [r, g] = (cell?.color ?? '').match(/^FF(..)(..)/)?.slice(1).map((h) => parseInt(h, 16)) ?? [];
+    return g > r;
+  };
+  const listed = new Set();
+  for (const row of sheet.Games.slice(1)) {
+    const game = find(row.A.text);
+    if (!game) {
+      problems.push(`Not in the channel: ${row.A.text}`);
+      continue;
+    }
+    listed.add(game);
+    game.own = green(row.F) || undefined;
+    game.played = green(row.G) || undefined;
+  }
+  for (const game of games) {
+    if (!listed.has(game)) game.played = true; // newer posts are written after a game
+    delete game.wish;
+  }
+  for (const row of sheet.Wishlist.slice(1)) {
+    const game = find(row.A.text);
+    if (game) game.wish = Number(row.G?.text) || 1;
+  }
+  state.top = sheet['My Top 10'].slice(1).map((row) => find(row.B.text)?.id).filter(Boolean);
+} catch (err) {
+  problems.push(`The sheet was skipped: ${err.message}`);
+}
+
+if (!failed) state.updated = kyivDay(Date.now());
+await writeFile(FILE, JSON.stringify(state, null, 1) + '\n');
+for (const p of problems) console.log(`::warning::${p}`);
+console.log(`${games.length} games, ${games.filter((g) => g.own).length} owned, ${games.filter((g) => g.played).length} played, ${failed} not refreshed`);

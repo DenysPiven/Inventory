@@ -1,7 +1,8 @@
 // Adds new posts of the Telegram channel to data/log.txt. Run before build.mjs.
 // In a post, "+ Title" means seen without a date and "- Title" means planned.
 import { readFile, writeFile, appendFile } from 'node:fs/promises';
-import { fetchPosts, parseLine, findTitle } from './telegram.mjs';
+import { fetchPosts } from './channel.mjs';
+import { parseLine, findTitle } from './telegram.mjs';
 
 const path = (name) => new URL(`../data/${name}`, import.meta.url);
 const state = JSON.parse(await readFile(path('telegram.json'), 'utf8'));
@@ -19,7 +20,6 @@ try {
   process.exit(0);
 }
 
-const reactions = JSON.parse(await readFile(path('reactions.json'), 'utf8'));
 const { titles: library } = JSON.parse(await readFile(path('library.json'), 'utf8'));
 const kyivDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' });
 const groups = new Map();
@@ -31,7 +31,6 @@ for (const post of posts) {
   const checklist = items.filter((i) => i.mark).length > 1;
   try {
     const lines = [];
-    const ids = [];
     for (const item of items) {
       if (checklist && !item.mark) continue;
       const hit = await findTitle(item, library);
@@ -40,18 +39,15 @@ for (const post of posts) {
         continue;
       }
       if (!hit.sure) review.push(`- Please check: **${item.title}** was matched to [${hit.name} (${hit.year})](https://www.imdb.com/title/${hit.id}/) (post ${post.id})`);
-      ids.push(hit.id);
       const seasons = hit.series ? item.seasons ?? 'S1' : '';
       const day = item.mark === '+' ? 'undated' : item.mark && item.mark !== '*' ? 'planned' : kyivDay.format(new Date(post.time));
-      lines.push([day, [`${hit.name} (${hit.year})`, hit.id, seasons, item.rating !== undefined && `=${item.rating}`, !hit.sure && '?'].filter(Boolean).join(' ')]);
+      lines.push([day, [`${hit.name} (${hit.year})`, hit.id, seasons, item.favourite && '*', item.rating !== undefined && `=${item.rating}`, !hit.sure && '?'].filter(Boolean).join(' ')]);
     }
     for (const [day, line] of lines) {
       if (!groups.has(day)) groups.set(day, []);
       groups.get(day).push(line);
       added++;
     }
-    // A reaction is read once, together with its post; the latest one wins.
-    if (post.reactions.length) for (const id of ids) reactions[id] = post.reactions;
     state.lastId = post.id;
   } catch (err) {
     // Stop here: this post and the later ones are retried on the next run.
@@ -63,7 +59,6 @@ for (const post of posts) {
 
 if (groups.size) await appendFile(path('log.txt'), [...groups].map(([day, lines]) => `# ${day}\n${lines.join('\n')}\n`).join(''));
 
-await writeFile(path('reactions.json'), JSON.stringify(reactions, null, 1) + '\n');
 await writeFile(path('telegram.json'), JSON.stringify(state, null, 2) + '\n');
 if (review.length && process.env.REVIEW_FILE) await writeFile(process.env.REVIEW_FILE, review.join('\n') + '\n');
 console.log(`${posts.length} new posts, ${added} titles added, ${review.length} to check${failed ? ', stopped early' : ''}`);

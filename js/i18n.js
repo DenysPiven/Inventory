@@ -1,16 +1,14 @@
-export const LOCALES = { uk: 'uk-UA', en: 'en-GB' };
-
 export const STRINGS = {
   en: {
     brand: 'Kinoteka',
-    library: 'Library', top: 'Top 100', topHint: 'Ranked by my favourites and reactions in the channel, how often I rewatched it, series I watched to the end, and then the IMDb rating.', marked: 'favourite', finished: (n) => `all ${n}`, next: 'What’s next', stats: 'Stats',
+    library: 'Library', top: 'Top 100', topHint: 'Ranked by what I marked as a favourite, how often I rewatched it, series I watched to the end, and then the IMDb rating.', marked: 'favourite', finished: (n) => `all ${n}`, next: 'What’s next', stats: 'Stats',
     search: 'Search by title', all: 'All', films: 'Films', series: 'Series', anime: 'Anime',
     anyYear: 'All years', anyGenre: 'All genres', year: 'Year watched', genre: 'Genre', sort: 'Order',
     sorts: { recent: 'Recently watched', rating: 'IMDb rating', times: 'Most rewatched', newest: 'Newest releases', oldest: 'Oldest releases', title: 'By title' },
     nothing: 'Nothing found. Try another spelling or clear the filters.', clear: 'Clear filters',
     undated: 'Date unknown', season: 'Season', seasons: 'Seasons', ep: 'ep.',
     watched: 'Watched', onImdb: 'Open on IMDb', close: 'Close', unsure: 'The title in my notes was ambiguous, so this may be a different film.',
-    favourite: 'Favourite', reaction: 'My reaction', myRating: 'My rating', recap: 'recap', upTo: (n) => `episodes 1–${n}`,
+    favourite: 'Favourite', myRating: 'My rating', recap: 'recap', upTo: (n) => `episodes 1–${n}`,
     out: 'New seasons are out', outHint: 'Episodes released after the last one I watched.',
     sequels: 'Films with a sequel I haven’t seen', after: 'After', soon: 'Coming soon', planned: 'On the watchlist', empty: 'All caught up.',
     newEpisodes: (s, n) => `Season ${s}: ${n}`, premieres: (s, d) => `Season ${s}: ${d}`,
@@ -27,14 +25,14 @@ export const STRINGS = {
   },
   uk: {
     brand: 'Кінотека',
-    library: 'Бібліотека', top: 'Топ 100', topHint: 'За улюбленим і реакціями в каналі, кількістю повторних переглядів, додивленими до кінця серіалами, а далі за рейтингом IMDb.', marked: 'улюблене', finished: (n) => `усі ${n}`, next: 'Що далі', stats: 'Статистика',
+    library: 'Бібліотека', top: 'Топ 100', topHint: 'За позначками улюбленого, кількістю повторних переглядів, додивленими до кінця серіалами, а далі за рейтингом IMDb.', marked: 'улюблене', finished: (n) => `усі ${n}`, next: 'Що далі', stats: 'Статистика',
     search: 'Пошук за назвою', all: 'Усе', films: 'Фільми', series: 'Серіали', anime: 'Аніме',
     anyYear: 'Усі роки', anyGenre: 'Усі жанри', year: 'Рік перегляду', genre: 'Жанр', sort: 'Порядок',
     sorts: { recent: 'Нещодавно переглянуті', rating: 'Рейтинг IMDb', times: 'Найчастіше переглянуті', newest: 'Спершу новинки', oldest: 'Спершу старі', title: 'За назвою' },
     nothing: 'Нічого не знайдено. Спробуй інше написання або скинь фільтри.', clear: 'Скинути фільтри',
     undated: 'Дата невідома', season: 'Сезон', seasons: 'Сезони', ep: 'сер.',
     watched: 'Переглянуто', onImdb: 'Відкрити на IMDb', close: 'Закрити', unsure: 'Назва в нотатках була неоднозначна, тож це може бути інший фільм.',
-    favourite: 'Улюблене', reaction: 'Моя реакція', myRating: 'Моя оцінка', recap: 'переказ', upTo: (n) => `серії 1–${n}`,
+    favourite: 'Улюблене', myRating: 'Моя оцінка', recap: 'переказ', upTo: (n) => `серії 1–${n}`,
     out: 'Вийшли нові сезони', outHint: 'Серії, які вийшли після останньої переглянутої.',
     sequels: 'Фільми з непереглянутим продовженням', after: 'Після', soon: 'Скоро вийде', planned: 'У планах', empty: 'Усе переглянуто.',
     newEpisodes: (s, n) => `${s} сезон: ${n}`, premieres: (s, d) => `${s} сезон: ${d}`,
