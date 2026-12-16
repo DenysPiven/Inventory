@@ -23,7 +23,7 @@ const STRINGS = {
   },
 };
 const PAGE = 120;
-const state = { lang: savedLang(), show: 'played', platform: 'any', sort: 'hours', q: '', limit: PAGE };
+const state = { lang: savedLang(), show: 'all', platform: 'any', sort: 'hours', q: '', limit: PAGE };
 let data;
 const t = () => STRINGS[state.lang];
 const count = (n, unit) => plural(n, t()[unit], state.lang);
@@ -31,7 +31,7 @@ const hours = (n) => `${!n ? '<1' : n < 10 && n % 1 ? one(n, state.lang) : num(M
 const percent = (n) => `${Math.round(n)}%`;
 // PlayStation tells only roughly when a game was last played, so a date can be a year or a month.
 const date = (d) => (d.length === 4 ? `≈ ${d}` : d.length === 7 ? `≈ ${new Intl.DateTimeFormat(LOCALES[state.lang], { month: 'long', year: 'numeric' }).format(new Date(`${d}-15`)).replace(/ р\.$/, '')}` : new Intl.DateTimeFormat(LOCALES[state.lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`)).replace(/ р\.$/, ''));
-const is = { played: (g) => g.played, rest: (g) => !g.played, all: () => true };
+const is = { all: () => true, played: (g) => g.played, rest: (g) => !g.played };
 const total = (list) => list.reduce((sum, g) => sum + g.hours, 0);
 // "art" replaces a cover that Steam lists but does not have.
 const cover = (g) => (g.cover ? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.art ?? `${g.steam ?? g.id}/${g.cover}`}` : g.product && `https://store.playstation.com/store/api/chihiro/00_09_000/container/US/en/999/${g.product}/image?w=440&h=440`);
@@ -65,7 +65,7 @@ function merge(steam, more) {
 }
 
 const ORDERS = {
-  hours: (a, b) => b.hours - a.hours,
+  hours: (a, b) => Boolean(b.played) - Boolean(a.played) || b.hours - a.hours,
   last: (a, b) => (b.last ?? '').localeCompare(a.last ?? ''),
   liked: (a, b) => (b.liked ?? 0) - (a.liked ?? 0),
   year: (a, b) => (b.year ?? 0) - (a.year ?? 0),
@@ -73,7 +73,7 @@ const ORDERS = {
 };
 function selection() {
   const q = fold(state.q);
-  return data.games.filter((g) => (state.platform === 'any' || platforms(g).includes(state.platform)) && (q ? fold(g.name).includes(q) : is[state.show](g))).sort(ORDERS[state.sort]);
+  return data.games.filter((g) => (state.platform === 'any' || platforms(g).includes(state.platform)) && is[state.show](g) && fold(g.name).includes(q)).sort(ORDERS[state.sort]);
 }
 
 // Hours of a game that was only left running say nothing, so they are not shown.
@@ -84,7 +84,7 @@ const tile = (g) => `<a class="tile" href="#${g.id}">
 
 function results() {
   const list = selection();
-  const quiet = state.show === 'rest' && !fold(state.q);
+  const quiet = state.show === 'rest';
   $('#results').innerHTML = `<div class="total">${count(list.length, 'game')}</div>
     ${list.length ? `<div class="grid${quiet ? ' quiet' : ''}">${list.slice(0, state.limit).map(tile).join('')}</div>` : `<p class="empty">${t().none}</p>`}
     ${list.length > state.limit ? `<button type="button" class="button" data-more>${t().more}</button>` : ''}`;
