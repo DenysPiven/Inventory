@@ -121,6 +121,16 @@ async function findPreview(song) {
   return { apple: null };
 }
 
+// Deezer has some of the songs that Apple lacks. Its addresses live for minutes, so only the id is kept.
+async function findDeezer(song) {
+  const artist = song.artist.replace(/ feat\..*/, '');
+  const res = await fetch(`https://api.deezer.com/search?limit=10&q=${encodeURIComponent(`${artist} ${song.title.replace(/\(.*?\)/g, '')}`)}`, { signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error(`Deezer: HTTP ${res.status}`);
+  const same = ((await res.json()).data ?? []).find((x) => x.preview && Math.abs(x.duration - song.length) <= 5 && overlap(artist, x.artist.name) >= 0.5 && overlap(song.title, x.title) >= 0.6 && !extra(x.title, song.title));
+  await sleep(300);
+  return same?.id ?? null;
+}
+
 const folder = process.argv[2];
 if (folder) {
   const files = (await readdir(folder, { withFileTypes: true })).filter((f) => f.isFile() && /\.(mp3|m4a)$/i.test(f.name)).map((f) => f.name.normalize('NFC'));
@@ -158,6 +168,7 @@ try {
     Object.assign(song, found);
     console.log(`${song.key} => ${heard ?? 'no preview'}`);
   }
+  for (const song of state.songs) if (song.apple === null && song.deezer === undefined) song.deezer = await findDeezer(song);
   // Addresses of the previews change from time to time.
   const known = state.songs.filter((s) => s.apple);
   for (let i = 0; i < known.length; i += 150) {

@@ -54,3 +54,5 @@ button.player { padding: 0; border: 0; background: none; cursor: pointer; }
 .info h2 { font-size: clamp(22px, 6vw, 32px); overflow-wrap: anywhere; }
 .info ul { margin-top: 12px; }
 @media (min-width: 760px) { .selects { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 34px; padding-right: 20px; } .player { margin-left: 28px; } }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.video { display: block; width: calc(100% - 2 * var(--pad)); aspect-ratio: 16/9; margin: 64px var(--pad) 0; border: 0; border-radius: 3px; background: #1c1405; }

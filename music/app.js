@@ -7,8 +7,8 @@ const STRINGS = {
     none: 'Такої пісні в списку немає.', figures: 'У цифрах', straight: 'Стільки триватиме весь список, якщо слухати поспіль.',
     artists: 'Виконавців', ukCount: 'Українських пісень', oldest: 'Найстарша пісня', billion: 'Понад мільярд прослуховувань',
     byArtist: 'Найбільше пісень', byDecade: 'За десятиліттями', loved: 'Найпопулярніші у світі', hidden: 'Маловідомі знахідки', nineties: (d) => `${d}-ті`,
-    album: 'Альбом', sound: 'Звук', tap: 'Клацни будь-де, щоб почути уривки.', play: 'Слухати уривок', pause: 'Зупинити', apple: 'Повна пісня в Apple Music', year: 'Рік', length: 'Тривалість', plays: 'Прослуховувань на YouTube Music', close: 'Закрити', link: 'Слухати на YouTube Music',
-    updated: 'Оновлено', data: 'Обкладинки й прослуховування всіх слухачів: YouTube Music. Уривки: Apple Music. Роки: MusicBrainz.', failed: 'Список не завантажився. Онови сторінку.', min: 'хв', million: 'млн', billionShort: 'млрд', thousand: 'тис.',
+    album: 'Альбом', sound: 'Звук', tap: 'Клацни будь-де, щоб почути уривки.', play: 'Слухати уривок', pause: 'Зупинити', year: 'Рік', length: 'Тривалість', plays: 'Прослуховувань на YouTube Music', close: 'Закрити', listen: 'Слухати повністю', watch: 'Увімкнути',
+    updated: 'Оновлено', data: 'Обкладинки й прослуховування всіх слухачів: YouTube Music. Уривки: Apple Music і Deezer. Роки: MusicBrainz.', failed: 'Список не завантажився. Онови сторінку.', min: 'хв', million: 'млн', billionShort: 'млрд', thousand: 'тис.',
     song: { one: 'пісня', few: 'пісні', many: 'пісень', other: 'пісні' }, hour: { one: 'година', few: 'години', many: 'годин', other: 'години' }, performer: { one: 'виконавець', few: 'виконавці', many: 'виконавців', other: 'виконавця' },
   },
   en: {
@@ -17,8 +17,8 @@ const STRINGS = {
     none: 'No such song on the list.', figures: 'In numbers', straight: 'That is how long the whole list plays without a break.',
     artists: 'Artists', ukCount: 'Ukrainian songs', oldest: 'Oldest song', billion: 'Over a billion plays',
     byArtist: 'Most songs', byDecade: 'By decade', loved: 'Most played in the world', hidden: 'Little-known finds', nineties: (d) => `${d}s`,
-    album: 'Album', sound: 'Sound', tap: 'Click anywhere to hear the previews.', play: 'Play a preview', pause: 'Stop', apple: 'Full song on Apple Music', year: 'Year', length: 'Length', plays: 'Plays on YouTube Music', close: 'Close', link: 'Listen on YouTube Music',
-    updated: 'Updated', data: 'Covers and plays by all listeners: YouTube Music. Previews: Apple Music. Years: MusicBrainz.', failed: 'The list did not load. Reload the page.', min: 'min', million: 'M', billionShort: 'B', thousand: 'K',
+    album: 'Album', sound: 'Sound', tap: 'Click anywhere to hear the previews.', play: 'Play a preview', pause: 'Stop', year: 'Year', length: 'Length', plays: 'Plays on YouTube Music', close: 'Close', listen: 'Listen in full', watch: 'Play',
+    updated: 'Updated', data: 'Covers and plays by all listeners: YouTube Music. Previews: Apple Music and Deezer. Years: MusicBrainz.', failed: 'The list did not load. Reload the page.', min: 'min', million: 'M', billionShort: 'B', thousand: 'K',
     song: { one: 'song', other: 'songs' }, hour: { one: 'hour', other: 'hours' }, performer: { one: 'artist', other: 'artists' },
   },
 };
@@ -29,7 +29,8 @@ const t = () => STRINGS[state.lang];
 const count = (n, unit) => plural(n, t()[unit], state.lang);
 const is = { all: () => true, ukrainian: (s) => s.ukrainian, foreign: (s) => !s.ukrainian };
 const clock = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
-const cover = (s, size) => s.cover && `${s.cover}=w${size}-h${size}-l90-rj`;
+// Pictures of videos come in one size.
+const cover = (s, size) => s.cover && (s.cover.includes('ytimg.com') ? s.cover.split('?')[0] : `${s.cover}=w${size}-h${size}-l90-rj`);
 const date = (d) => new Intl.DateTimeFormat(LOCALES[state.lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`)).replace(/ р\.$/, '');
 function short(n) {
   const [value, unit] = n >= 1e9 ? [n / 1e9, t().billionShort] : n >= 1e6 ? [n / 1e6, t().million] : n >= 1e3 ? [n / 1e3, t().thousand] : [n, ''];
@@ -58,6 +59,7 @@ const audio = new Audio();
 audio.volume = 0.7;
 let playing; // the song the sound belongs to
 let waiting; // the song that starts in a moment
+let wanted; // the last song asked for, as an address can come late
 let timer;
 const bySlug = (slug) => data.songs.find((s) => s.slug === slug);
 const isOn = (s) => playing === s && !audio.paused;
@@ -70,12 +72,35 @@ for (const type of ['play', 'pause', 'ended']) audio.addEventListener(type, mark
 function stop() {
   clearTimeout(timer);
   waiting = undefined;
+  wanted = undefined;
   audio.pause();
 }
+// Deezer signs its addresses for a quarter of an hour, and only a script tag may ask for them.
+const fresh = new Map();
+function deezer(song) {
+  const known = fresh.get(song.deezer);
+  if (known && Date.now() - known.at < 6e5) return known.url;
+  const url = new Promise((done) => {
+    const name = `deezer${song.deezer}`;
+    const script = document.createElement('script');
+    const finish = (track) => { script.remove(); done(track?.preview); };
+    window[name] = finish;
+    script.onerror = () => { fresh.delete(song.deezer); finish(); };
+    script.src = `https://api.deezer.com/track/${song.deezer}?output=jsonp&callback=${name}`;
+    document.head.append(script);
+  });
+  fresh.set(song.deezer, { at: Date.now(), url });
+  return url;
+}
+const hasPreview = (s) => s.preview || s.deezer;
 async function play(song) {
-  if (!song?.preview || isOn(song)) return;
+  if (!song || !hasPreview(song) || isOn(song)) return;
+  audio.pause();
   playing = song;
-  audio.src = song.preview;
+  wanted = song;
+  const src = song.preview ?? await deezer(song);
+  if (!src || wanted !== song) return;
+  audio.src = src;
   try {
     await audio.play();
   } catch (err) {
@@ -120,12 +145,14 @@ function figures() {
 function card(x) {
   const s = t();
   const facts = [x.album && [s.album, x.album], x.year && [s.year, x.year], [s.length, clock(x.length)], x.plays && [s.plays, short(x.plays)]].filter(Boolean);
+  const playable = hasPreview(x) || x.id;
   return `<form method="dialog"><button class="close" aria-label="${s.close}">×</button></form>
-    <${x.preview ? `button type="button" aria-label="${isOn(x) ? s.pause : s.play}"` : 'span'} class="player${isOn(x) ? ' playing' : ''}" data-song="${x.slug}"><i class="disc"></i>${x.cover ? `<img src="${esc(cover(x, 544))}" alt="" referrerpolicy="no-referrer">` : ''}${x.preview ? '<i class="key"></i></button>' : '</span>'}
+    <${playable ? `button type="button" aria-label="${isOn(x) ? s.pause : hasPreview(x) ? s.play : s.watch}"` : 'span'} class="player${isOn(x) ? ' playing' : ''}" data-song="${x.slug}"><i class="disc"></i>${x.cover ? `<img src="${esc(cover(x, 544))}" alt="" referrerpolicy="no-referrer">` : ''}${playable ? '<i class="key"></i></button>' : '</span>'}
     <div class="info"><h2>${esc(x.title)}</h2><p class="other">${esc(x.artist)}</p>
       <ul>${facts.map(([k, v]) => `<li>${k}: <b>${esc(v)}</b></li>`).join('')}</ul>
-      ${x.id ? `<a class="button solid" href="https://music.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener">${s.link}</a>` : ''}
-      ${x.apple ? `<p class="hint"><a href="https://music.apple.com/us/song/${x.apple}" target="_blank" rel="noopener">${s.apple}</a></p>` : ''}</div>`;
+      <h3>${s.listen}</h3>
+      <p class="links">${x.id ? `<a class="button solid" href="https://music.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener">YouTube Music</a>` : ''}
+        <a class="button solid" href="https://open.spotify.com/search/${encodeURIComponent(`${lead(x)} ${x.title}`)}" target="_blank" rel="noopener">Spotify</a></p></div>`;
 }
 
 function render() {
@@ -162,7 +189,7 @@ export async function start() {
     const el = e.pointerType === 'mouse' && e.target.closest('.record');
     if (el && !el.contains(e.relatedTarget) && !$('#card').open) stop();
   });
-  on('close', stop, $('#card'));
+  on('close', () => { stop(); $('#card .video')?.remove(); }, $('#card'));
   on('click', (e) => {
     if ($('#hint')) $('#hint').textContent = '';
     // The sound has to start inside the tap itself, or phones refuse it.
@@ -175,7 +202,9 @@ export async function start() {
     if (!b) return;
     if (b.matches('.player')) {
       const own = bySlug(b.dataset.song);
-      if (isOn(own)) stop();
+      // A song without a preview plays in the official player, in place of the record.
+      if (!hasPreview(own)) b.outerHTML = `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${own.id}?autoplay=1&playsinline=1" title="${esc(own.title)}" allow="autoplay; encrypted-media; fullscreen"></iframe>`;
+      else if (isOn(own)) stop();
       else play(own);
     } else if ('sound' in b.dataset) {
       state.sound = !state.sound;

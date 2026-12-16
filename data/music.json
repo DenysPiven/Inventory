@@ -257,7 +257,8 @@
    "album": "OK ORCHESTRA",
    "plays": 648000000,
    "cover": "https://yt3.googleusercontent.com/7dwT1O8MQlICIMDZig_5p2W7AWNU_T4d8v4NDPFeL6VFYhCCfdtCZBcvdii4z9N2iKt-a9yyjuxoyw4f7A",
-   "apple": null
+   "apple": null,
+   "deezer": 1279525162
   },
   {
    "key": "Alessi Rose - That Could Be Me",
@@ -509,10 +510,14 @@
    "artist": "BIGCRAZYHUSAMHD",
    "title": "Banned",
    "length": 226,
-   "sure": false,
    "year": null,
-   "skip": true,
-   "apple": null
+   "apple": null,
+   "query": "Banned a minecraft song by BIGCRAZYHUSAMHD",
+   "id": "MSL5Ug9_OlQ",
+   "plays": 21000000,
+   "cover": "https://i.ytimg.com/vi/MSL5Ug9_OlQ/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3lquxFjgZ4JfAioJrxczLG9BYMnSQ",
+   "video": true,
+   "deezer": null
   },
   {
    "key": "Blackmore's Night - Magical World",
@@ -537,7 +542,8 @@
    "plays": 8600,
    "cover": "https://yt3.googleusercontent.com/LMFnXueS_g_stTvWDEW5EqSiYZt2mViYGBRCOIfbzOKaOzihXiEipEPHBoXsy7qQfpoQHHUIYmWvO_r_dg",
    "id": "hlSwUUz3MwA",
-   "apple": null
+   "apple": null,
+   "deezer": 95196284
   },
   {
    "key": "Blondie - Call Me",
@@ -897,7 +903,8 @@
    "length": 253,
    "sure": false,
    "skip": true,
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "Cristin Milioti - La Vie En Rose",
@@ -987,19 +994,22 @@
    "plays": 145000000,
    "cover": "https://yt3.googleusercontent.com/AcuZp9thOHCTV8HIlpS-_gRCnM8hVkwQ7oYwbyNl_9ZEVfSR_5x1-cqXYOaQDk7EsE_UUNAw6mVS15MueQ",
    "year": null,
-   "apple": null
+   "apple": null,
+   "deezer": 82115532
   },
   {
    "key": "doddleoddle - A Song About Acne",
    "artist": "doddleoddle",
    "title": "A Song About Acne",
    "length": 213,
-   "id": "gEdZFhCEjWI",
-   "album": "Human",
-   "plays": 12000000,
-   "cover": "https://yt3.googleusercontent.com/ahC9mBZ-bliJzCktEU8yVCT8v0RDksZIyO0VYi00Lk2YaPnpHzoq-Y9pkeBVVB-xPlKvKcP0EjqGAoU",
    "year": null,
-   "apple": null
+   "apple": null,
+   "query": "A Song About Acne With Charlie Mcdonnell dodie",
+   "id": "RYK5UwPq0cc",
+   "plays": 1600000,
+   "cover": "https://i.ytimg.com/vi/RYK5UwPq0cc/hqdefault.jpg",
+   "deezer": null,
+   "video": true
   },
   {
    "key": "Don McLean - American Pie",
@@ -1155,7 +1165,8 @@
    "cover": "https://i.ytimg.com/vi/9F1l6xXLSI0/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3kawiKXfMTd-uEF0ezCKJ-NtKwB5Q",
    "video": true,
    "year": null,
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "ELO - Mr. Blue Sky",
@@ -1195,7 +1206,8 @@
    "video": true,
    "year": null,
    "id": "tGo1PHe0hnY",
-   "apple": null
+   "apple": null,
+   "deezer": 2345531365
   },
   {
    "key": "Eurythmics - Sweet Dreams",
@@ -1259,7 +1271,8 @@
    "video": true,
    "year": null,
    "id": "xHKl3h88Sso",
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "fun. feat. Janelle Monáe - We Are Young",
@@ -1349,7 +1362,8 @@
    "plays": 559000000,
    "cover": "https://yt3.googleusercontent.com/UXFGtBhmxZd0cWbwgJCsaUvLH59uZe_T_9E1plQPi_zHBuPAHTuhzz_h8I-uIYaXJMKvVfRB7gcRJFI",
    "year": 2004,
-   "apple": null
+   "apple": null,
+   "deezer": 773367
   },
   {
    "key": "Green Day - Basket Case",
@@ -1374,7 +1388,8 @@
    "album": "Oh Love",
    "plays": 1600000000,
    "cover": "https://yt3.googleusercontent.com/s8hn5IcOQD3G51lISCMnTKABpT0omdEQiXFUc38JpByo0PB-n1SWY5a_wVJkSUHMDDb6stb0Ird_Zxyw",
-   "apple": null
+   "apple": null,
+   "deezer": 6611231
   },
   {
    "key": "Green Day - Good Riddance (Time of Your Life)",
@@ -1412,7 +1427,8 @@
    "plays": 190000000,
    "cover": "https://yt3.googleusercontent.com/UXFGtBhmxZd0cWbwgJCsaUvLH59uZe_T_9E1plQPi_zHBuPAHTuhzz_h8I-uIYaXJMKvVfRB7gcRJFI",
    "year": 2004,
-   "apple": null
+   "apple": null,
+   "deezer": 773379
   },
   {
    "key": "Green Day - Kill the DJ",
@@ -1437,7 +1453,8 @@
    "album": "Warning",
    "plays": 51000000,
    "cover": "https://yt3.googleusercontent.com/pBrG3kALY03Z1LpwhH1Oy5XMyHz9SKAjNxeBn2bGyaWZVrDOO27VLqmHxAMYN2Hq1uWySHMxgM_mM3AA",
-   "apple": null
+   "apple": null,
+   "deezer": 2657779
   },
   {
    "key": "Green Day - Wake Me Up When September Ends",
@@ -1540,7 +1557,8 @@
    "cover": "https://yt3.googleusercontent.com/Q2qOFNR9he3p0D8OUExD3rjgt9oI4COZx4N7lq63lNNSLQz8LRmmxScn7C-WkmuLndhGraFB5Cj3sT68gQ",
    "year": 2023,
    "id": "10YEKR6uzC4",
-   "apple": null
+   "apple": null,
+   "deezer": 3172114641
   },
   {
    "key": "James Blunt - You're Beautiful",
@@ -1977,10 +1995,14 @@
    "artist": "Lindee Link",
    "title": "You Thought I Used X-Ray",
    "length": 225,
-   "sure": false,
    "year": null,
-   "skip": true,
-   "apple": null
+   "apple": null,
+   "query": "You Thought I Used XRAY A Minecraft Song Parody ZexyZek",
+   "id": "JmNnQxJCo2w",
+   "album": "Minecraft Songs",
+   "plays": 1900,
+   "cover": "https://yt3.googleusercontent.com/GMA9zvs0ieY-D9om7q-k-87ypj19-3OtB000oUMj4ERI0M-6jFRxPP0v67GwVrr_8tBI23ZMuHjdeoMllQ",
+   "deezer": null
   },
   {
    "key": "Linkin Park - In the End",
@@ -2083,7 +2105,8 @@
    "cover": "https://i.ytimg.com/vi/931vR1c9yCs/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3k_nqhbgUpa6GZeXcA12tvRlY_s_g",
    "video": true,
    "year": null,
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "Madilyn Bailey - I Wrote a Song Using Only Hate Comments 2",
@@ -2095,7 +2118,8 @@
    "cover": "https://i.ytimg.com/vi/TMhWQeka5Lw/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3kvyESf-DdIYSzuauIDFHhK1GsaDQ",
    "video": true,
    "year": null,
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "Madilyn Bailey - I Wrote a Song Using Only Hate Comments 3",
@@ -2107,7 +2131,8 @@
    "cover": "https://i.ytimg.com/vi/ExYMc0bhGWI/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3kGgIHXV8rfqavIC_fhA6ydq95e2Q",
    "video": true,
    "year": null,
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "MAGIC! - Rude",
@@ -2264,7 +2289,8 @@
    "video": true,
    "year": null,
    "id": "qlQItNqYg80",
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "Miranda Cosgrove feat. Drake Bell - Leave It All to Me",
@@ -2577,7 +2603,8 @@
    "sure": false,
    "year": null,
    "id": "b-kB-Ytjcdg",
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "Peyton Parrish - I'll Make a Man Out of You",
@@ -2667,7 +2694,8 @@
    "video": true,
    "year": null,
    "id": "YM8G3ogHvLo",
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "Red Hot Chili Peppers - Californication",
@@ -2915,7 +2943,8 @@
    "plays": 30000000,
    "cover": "https://yt3.googleusercontent.com/dnX7PS_QubGZ7xbSoUt55U3eU-ci82R_TTIgASCLR3cs0FRTUfrb-e0s8YGV4Vbt9YNt7zFmAc2PhbzY",
    "year": 2006,
-   "apple": null
+   "apple": null,
+   "deezer": 2504052
   },
   {
    "key": "Scorpions - Wind of Change",
@@ -3085,7 +3114,8 @@
    "year": null,
    "id": "A7gQT8kPRTs",
    "sure": false,
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "South Park - Dreidel, Dreidel, Dreidel",
@@ -3098,7 +3128,8 @@
    "year": 1999,
    "album": "Mr. Hankey's Christmas Classics",
    "query": "South Park Dreidel Dreidel Dreidel",
-   "apple": null
+   "apple": null,
+   "deezer": 856494
   },
   {
    "key": "Spice Girls - Wannabe",
@@ -3410,7 +3441,8 @@
    "album": "Animal Vehicle",
    "plays": 53000000,
    "cover": "https://yt3.googleusercontent.com/9ZCc4qvN8b0Ws_Uay7UMtaYXBcQ79VDQsZX-l-Jf862PIbMkKCeyeaPEEOGb8NNzPw5iSCnux7qiLqvR",
-   "apple": null
+   "apple": null,
+   "deezer": 77313869
   },
   {
    "key": "The Beatles - Eleanor Rigby",
@@ -3916,7 +3948,8 @@
    "plays": 110000000,
    "cover": "https://yt3.googleusercontent.com/FvtcvRdBU3f_eeaEgw2DmwJmXTDsA4QrMvxpxGOe_-95RhjCzC0NenuLJjkADhHuxV5FQYd2keXBB0w",
    "year": 2019,
-   "apple": null
+   "apple": null,
+   "deezer": 644477952
   },
   {
    "key": "TOLOKA - Поки молоді",
@@ -3939,7 +3972,8 @@
    "sure": false,
    "year": null,
    "skip": true,
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "Train - Hey, Soul Sister",
@@ -4016,7 +4050,8 @@
    "cover": "https://i.ytimg.com/vi/VqdvMqGWX3A/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3nPoq-Bgq5Z1z6TsUeCsDPyQHMaWg",
    "video": true,
    "year": null,
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "Undertale - Megalovania",
@@ -4070,7 +4105,8 @@
    "cover": "https://i.ytimg.com/vi/2iJUpz7vNNE/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3l0Xm5BwYVTJVD2ziZF4x5fIRrdrg",
    "video": true,
    "year": null,
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "Undertale - Your Best Friend",
@@ -4138,7 +4174,8 @@
    "ukrainian": true,
    "id": "0ZY0KwoNDcU",
    "sure": false,
-   "apple": null
+   "apple": null,
+   "deezer": null
   },
   {
    "key": "WALK THE MOON - Shut Up and Dance",
