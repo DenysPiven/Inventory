@@ -1,5 +1,5 @@
 import { STRINGS, genreName } from './i18n.js';
-import { $, LOCALES, esc, fold, renderSections, savedLang, saveLang } from './common.js';
+import { $, LOCALES, esc, fold, renderSections, savedLang, saveLang, moreProjects } from './common.js';
 
 
 const FILTERS = { q: '', type: 'all', year: '', genre: '', sort: 'recent', months: false };
@@ -124,7 +124,7 @@ function renderShell() {
   $('#reel').innerHTML = recent.map((x) => `<a href="#${x.id}" aria-label="${esc(title(x))}"><img src="${esc(poster(x, 400) ?? '')}" alt="" width="200" height="300"></a>`).join('');
   $('#tabs').innerHTML = ['library', 'top', 'next', 'stats']
     .map((id) => `<a href="#${id}"${state.tab === id ? ' aria-current="page"' : ''}>${s[id]}</a>`).join('');
-  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.ratings}</p>`;
+  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.ratings}</p>${moreProjects(state.lang)}`;
 }
 
 function select(name, label, options) {

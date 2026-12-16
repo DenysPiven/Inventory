@@ -1,4 +1,4 @@
-import { $, LOCALES, esc, fold, num, one, plural, renderSections, rows, savedLang, saveLang, setupCard } from '../js/common.js';
+import { $, LOCALES, esc, fold, num, one, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
 
 const STRINGS = {
   uk: {
@@ -137,7 +137,7 @@ function render() {
     <div class="total"><span id="hint">${state.spines ? s.hint : ''}</span><button type="button" class="check" data-spines aria-pressed="${state.spines}">${s.spines}</button></div><p class="empty" id="none" hidden>${s.none}</p>
     <div id="shelves">${shelves()}</div>${figures()}`;
   search();
-  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p>`;
+  $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p>${moreProjects(state.lang)}`;
 }
 
 document.addEventListener('click', (e) => {

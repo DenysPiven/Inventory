@@ -34,6 +34,8 @@ export function renderSections(current, lang) {
   document.documentElement.lang = lang;
 }
 
+export const moreProjects = (lang) => `<a href="https://denyspiven.github.io/Side-Projects/">${lang === 'uk' ? 'Інші проєкти' : 'More projects'}</a>`;
+
 // A card opens for #id and closes back to the page.
 export function setupCard(find, render) {
   const card = $('#card');
