@@ -8,7 +8,7 @@ const STRINGS = {
     none: 'Такої гри в списку немає.', figures: 'У цифрах', h: 'год', hours: 'Награно', last: 'Останній запуск', done: 'Досягнення', year: 'Рік', liked: 'Схвальні відгуки', more: 'Показати ще',
     inPlayed: 'Грав', inRest: 'У бібліотеці, не грав', close: 'Закрити', link: 'Відкрити в Steam', psLink: 'Відкрити в PS Store', trophies: 'Трофеї', platform: 'Платформа', anywhere: 'Усі',
     library: 'Ігор у бібліотеці', share: 'З них зіграно', perfect: 'Пройдено на 100%', cs: 'Часу пішло на дві найбільші гри', longest: 'Найбільше годин', complete: 'Найбільше досягнень', loved: 'Найкращі відгуки в Steam', byYear: 'За роком виходу',
-    updated: 'Оновлено', data: 'Години, досягнення й обкладинки: Steam і PlayStation.', failed: 'Список не завантажився. Онови сторінку.',
+    updated: 'Оновлено', data: 'Години, досягнення й обкладинки: Steam, PlayStation і Battle.net.', failed: 'Список не завантажився. Онови сторінку.',
     game: { one: 'гра', few: 'гри', many: 'ігор', other: 'гри' }, hour: { one: 'година', few: 'години', many: 'годин', other: 'години' },
   },
   en: {
@@ -18,7 +18,7 @@ const STRINGS = {
     none: 'No such game on the list.', figures: 'In numbers', h: 'h', hours: 'Played for', last: 'Last launch', done: 'Achievements', year: 'Year', liked: 'Positive reviews', more: 'Show more',
     inPlayed: 'Played', inRest: 'In the library, not played', close: 'Close', link: 'Open on Steam', psLink: 'Open in PS Store', trophies: 'Trophies', platform: 'Platform', anywhere: 'All',
     library: 'Games in the library', share: 'Played of them', perfect: 'Completed to 100%', cs: 'Time spent on the two biggest games', longest: 'Most hours', complete: 'Most achievements', loved: 'Best Steam reviews', byYear: 'By release year',
-    updated: 'Updated', data: 'Hours, achievements and covers: Steam and PlayStation.', failed: 'The list did not load. Reload the page.',
+    updated: 'Updated', data: 'Hours, achievements and covers: Steam, PlayStation and Battle.net.', failed: 'The list did not load. Reload the page.',
     game: { one: 'game', other: 'games' }, hour: { one: 'hour', other: 'hours' },
   },
 };
@@ -34,7 +34,7 @@ const date = (d) => (d.length === 4 ? `≈ ${d}` : d.length === 7 ? `≈ ${new I
 const is = { all: () => true, played: (g) => g.played, rest: (g) => !g.played };
 const total = (list) => list.reduce((sum, g) => sum + g.hours, 0);
 // "art" replaces a cover that Steam lists but does not have.
-const cover = (g) => (g.cover ? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.art ?? `${g.steam ?? g.id}/${g.cover}`}` : g.product && `https://store.playstation.com/store/api/chihiro/00_09_000/container/US/en/999/${g.product}/image?w=440&h=440`);
+const cover = (g) => g.image ?? (g.cover ? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.art ?? `${g.steam ?? g.id}/${g.cover}`}` : g.product && `https://store.playstation.com/store/api/chihiro/00_09_000/container/US/en/999/${g.product}/image?w=440&h=440`);
 
 const BADGES = { ps5: 'PS5', bnet: 'Battle.net' }; // Steam is the default and has no badge
 // Where a game was played. A copy that was only tried does not count next to one that was played.

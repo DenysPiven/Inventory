@@ -16,7 +16,7 @@ Every section has its own page, but the menu swaps them in place (`js/main.js`),
 
 - `data/videogames.json` holds the Steam library. A game counts as played when it has at least two achievements or a hundred hours, because many games were only left running. `mine` corrects the guess: `"<app id>": true` or `false`.
 - `scripts/steam.mjs` refreshes it. Hours come from the Steam Web API when the `STEAM_KEY` secret is set, or from the Steam client when the script runs on my computer.
-- `data/moregames.json` holds games from other platforms, added by hand: `platform` is `ps5` or `bnet`, `hours` is 0 when it was less than one, `last` can be a day, a month or a year. `steam` is the same game on Steam and `product` is its PlayStation Store id; one of them gives the cover.
+- `data/moregames.json` holds games from other platforms, added by hand: `platform` is `ps5` or `bnet`, `hours` is 0 when it was less than one, `last` can be a day, a month or a year. `steam` is the same game on Steam and `product` is its PlayStation Store id; one of them gives the cover, or `image` holds its address.
 - `scripts/moregames.mjs` takes covers and review scores of these games from the Steam store.
 - A game found on several platforms is shown once, with the hours added up.
 
