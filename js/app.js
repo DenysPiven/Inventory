@@ -183,10 +183,9 @@ function renderNext() {
     if (later) soon.push([x, later]);
   }
   out.sort((a, b) => b[1].at(-1).date.localeCompare(a[1].at(-1).date));
-  soon.sort((a, b) => a[1].soon.localeCompare(b[1].soon));
   const today = new Date().toISOString().slice(0, 10);
   const sequels = data.sequels.filter((x) => x.released && x.released <= today).sort((a, b) => b.released.localeCompare(a.released));
-  const coming = data.sequels.filter((x) => x.released > today).sort((a, b) => a.released.localeCompare(b.released));
+  const coming = data.sequels.filter((x) => x.released > today);
   const plans = data.titles.filter((x) => x.planned);
   const block = (head, hint, tiles) => (tiles.length ? `<section class="block"><h2>${head}</h2>${hint ? `<p class="hint">${hint}</p>` : ''}${grid(tiles)}</section>` : '');
 
@@ -196,9 +195,9 @@ function renderNext() {
       return tile(x, `<span class="hot">${label}</span>`);
     })),
     block(s.soon, '', [
-      ...soon.map(([x, f]) => tile(x, `<span class="hot">${s.premieres(f.season, date(f.soon))}</span>`)),
-      ...coming.map((x) => tile(x, `<span class="hot">${date(x.released)}</span>`)),
-    ]),
+      ...soon.map(([x, f]) => [f.soon, x, s.premieres(f.season, date(f.soon))]),
+      ...coming.map((x) => [x.released, x, date(x.released)]),
+    ].sort((a, b) => a[0].localeCompare(b[0])).map(([, x, label]) => tile(x, `<span class="hot">${label}</span>`))),
     block(s.sequels, '', sequels.map((x) => tile(x, `<span>${x.year}. ${s.after}: ${esc(title(byId.get(x.after)))}</span>`))),
     block(s.planned, '', plans.map((x) => tile(x, `<span>${x.planned.length ? `${x.planned.length > 1 ? s.seasons : s.season} ${ranges(x.planned)}` : x.year}</span>${star(x.rating)}`))),
   ].join('') || `<p class="empty">${s.empty}</p>`;
