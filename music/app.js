@@ -173,7 +173,7 @@ function card(x) {
       <ul>${facts.map(([k, v]) => `<li>${k}: <b>${esc(v)}</b></li>`).join('')}</ul>
       <h3>${s.listen}</h3>
       <p class="links">${x.id ? `<a class="button solid" href="https://music.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener">YouTube Music</a>` : ''}
-        <a class="button solid" href="https://open.spotify.com/search/${encodeURIComponent(`${lead(x)} ${x.title}`)}" target="_blank" rel="noopener">Spotify</a></p></div>`;
+        <a class="button spotify" href="https://open.spotify.com/search/${encodeURIComponent(`${lead(x)} ${x.title}`)}" target="_blank" rel="noopener">Spotify</a></p></div>`;
 }
 
 function render() {
