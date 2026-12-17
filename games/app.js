@@ -3,20 +3,20 @@ import { $, LOCALES, esc, fold, load, num, on, one, plural, renderSections, rows
 const STRINGS = {
   uk: {
     brand: 'Настілки', played: 'Грав', own: 'Маю', wish: 'Вішліст', all: 'Усі', search: 'Назва гри', sort: 'Порядок',
-    sorts: { want: 'Найбажаніші', new: 'Спершу нові', rating: 'Рейтинг BGG', price: 'Спершу дорогі', cheap: 'Спершу дешеві', hard: 'Спершу складні', title: 'За назвою' },
+    sorts: { new: 'Спершу нові', rating: 'Рейтинг BGG', price: 'Спершу дорогі', cheap: 'Спершу дешеві', hard: 'Спершу складні', title: 'За назвою' },
     none: 'Такої гри в списку немає.', top: 'Мій топ 10', figures: 'У цифрах', min: 'хв', bestFor: 'найкраще',
     weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', added: 'У списку з', price: 'Ціна', time: 'Тривалість', players: 'Гравців', free: 'безкоштовно', bc: 'до н. е.',
-    isOwn: 'є в мене', isPlayed: 'грав', notPlayed: 'ще не грав', wished: (n) => `у вішлісті, хочу на ${n} з 10`, wishBadge: (n) => `${n} з 10`, ownBadge: 'маю', close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру',
+    isOwn: 'є в мене', isPlayed: 'грав', notPlayed: 'ще не грав', wished: 'у вішлісті', ownBadge: 'маю', close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру',
     worth: 'Коштує моя колекція', wishWorth: 'Коштує вішліст', hundred: 'Зіграно з топ-100 BGG', average: 'Середній рейтинг BGG', dear: 'Найдорожчі в колекції', heavy: 'Найскладніші, у які грав', best: 'Найвищий рейтинг BGG', old: 'Найдавніші',
     updated: 'Оновлено', data: 'Рейтинги й коробки: BoardGameGeek. Ціни приблизні, з моєї таблиці.', failed: 'Список не завантажився. Онови сторінку.',
     game: { one: 'гра', few: 'гри', many: 'ігор', other: 'гри' },
   },
   en: {
     brand: 'Board games', played: 'Played', own: 'Owned', wish: 'Wishlist', all: 'All', search: 'Game title', sort: 'Order',
-    sorts: { want: 'Most wanted', new: 'Newest first', rating: 'BGG rating', price: 'Most expensive first', cheap: 'Cheapest first', hard: 'Most complex first', title: 'By title' },
+    sorts: { new: 'Newest first', rating: 'BGG rating', price: 'Most expensive first', cheap: 'Cheapest first', hard: 'Most complex first', title: 'By title' },
     none: 'No such game on the list.', top: 'My top 10', figures: 'In numbers', min: 'min', bestFor: 'best with',
     weight: 'Complexity', of5: 'of 5', rank: 'BGG rank', year: 'Year', added: 'On the list since', price: 'Price', time: 'Playing time', players: 'Players', free: 'free', bc: 'BC',
-    isOwn: 'I own it', isPlayed: 'played', notPlayed: 'not played yet', wished: (n) => `on the wishlist, ${n} of 10`, wishBadge: (n) => `${n} of 10`, ownBadge: 'owned', close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game',
+    isOwn: 'I own it', isPlayed: 'played', notPlayed: 'not played yet', wished: 'on the wishlist', ownBadge: 'owned', close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game',
     worth: 'My collection costs', wishWorth: 'The wishlist costs', hundred: 'Played from the BGG top 100', average: 'Average BGG rating', dear: 'Most expensive I own', heavy: 'Most complex I have played', best: 'Highest on BGG', old: 'Oldest',
     updated: 'Updated', data: 'Ratings and boxes: BoardGameGeek. Prices are approximate, from my own sheet.', failed: 'The list did not load. Reload the page.',
     game: { one: 'game', other: 'games' },
@@ -38,7 +38,6 @@ const money = (n) => `${num(n, state.lang)} ₴`;
 const price = (g) => (g.price === undefined ? '' : g.price === 0 ? t().free : typeof g.price === 'number' ? money(g.price) : state.lang === 'uk' ? g.price.toLowerCase() : PRICE_WORDS[g.price] ?? g.price);
 
 const ORDERS = {
-  want: (a, b) => b.wish - a.wish,
   new: (a, b) => b.order - a.order,
   rating: (a, b) => (b.rating ?? 0) - (a.rating ?? 0),
   price: (a, b) => cost(b) - cost(a),
@@ -48,7 +47,7 @@ const ORDERS = {
 };
 function selection() {
   const q = fold(state.q);
-  return data.games.filter((g) => (q ? fold(`${g.name} ${g.bgg ?? ''}`).includes(q) : is[state.show](g))).sort(ORDERS[q && state.sort === 'want' ? 'new' : state.sort]);
+  return data.games.filter((g) => (q ? fold(`${g.name} ${g.bgg ?? ''}`).includes(q) : is[state.show](g))).sort(ORDERS[state.sort]);
 }
 
 const star = (g) => (g.rating ? `<b class="imdb" aria-label="BGG ${g.rating}">★ ${one(g.rating, state.lang)}</b>` : '');
@@ -57,8 +56,8 @@ const tile = (g, badge = '') => `<a class="tile" href="#${g.id}">
   <span class="name">${esc(g.name)}</span>
   <span class="meta">${star(g)}${price(g) ? `<span>${esc(price(g))}</span>` : ''}</span></a>`;
 
-const sortOptions = () => Object.entries(t().sorts).filter(([k]) => k !== 'want' || state.show === 'wish').map(([k, text]) => `<option value="${k}"${state.sort === k ? ' selected' : ''}>${text}</option>`).join('');
-const badge = (g) => (state.show === 'wish' && g.wish ? `<i class="home">${t().wishBadge(g.wish)}</i>` : state.show !== 'own' && g.own ? `<i class="home">${t().ownBadge}</i>` : '');
+const sortOptions = () => Object.entries(t().sorts).map(([k, text]) => `<option value="${k}"${state.sort === k ? ' selected' : ''}>${text}</option>`).join('');
+const badge = (g) => (state.show !== 'own' && g.own ? `<i class="home">${t().ownBadge}</i>` : '');
 
 function results() {
   const list = selection();
@@ -86,7 +85,7 @@ const date = (d) => new Intl.DateTimeFormat(LOCALES[state.lang], { day: 'numeric
 
 function card(g) {
   const s = t();
-  const status = [g.own && s.isOwn, g.played ? s.isPlayed : s.notPlayed, g.wish && !g.own && s.wished(g.wish)].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase());
+  const status = [g.own && s.isOwn, g.played ? s.isPlayed : s.notPlayed, g.wish && !g.own && s.wished].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase());
   const best = g.best && span(g.best);
   const facts = [
     price(g) && [s.price, price(g)],
@@ -133,9 +132,9 @@ export async function start() {
       saveLang(state.lang);
       render();
     } else if (b.dataset.show) {
+      if (b.dataset.show === 'wish') state.sort = 'rating';
+      else if (state.show === 'wish') state.sort = 'new';
       state.show = b.dataset.show;
-      if (state.show === 'wish') state.sort = 'want';
-      else if (state.sort === 'want') state.sort = 'new';
       for (const el of document.querySelectorAll('[data-show]')) el.setAttribute('aria-pressed', el === b);
       $('[name=sort]').innerHTML = sortOptions();
       results();
