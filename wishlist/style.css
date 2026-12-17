@@ -19,9 +19,7 @@ html[data-section=wishlist] .reel { display: block; }
 .bow .loop { transform-origin: 600px 105px; animation: tie .9s cubic-bezier(.2, .9, .3, 1.15) both; }
 @keyframes tie { from { transform: scale(.1); } }
 main { padding-top: 12px; }
-.filters { grid-template-columns: 1fr; }
-.filters select { background: #c3ece6; }
-.selects label:last-child { grid-column: auto; }
+.filters input, .filters select { background: #c3ece6; }
 .grid { gap: 22px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tile { color: inherit; }
 .poster { aspect-ratio: 1; background: #fff; border-radius: 6px; }
@@ -47,4 +45,4 @@ dialog > img { aspect-ratio: 1; object-fit: contain; background: #fff; }
 /* Board games show a rating next to the price. */
 .meta { gap: 0 10px; justify-content: flex-start; }
 .scores { gap: 4px 18px; }
-@media (min-width: 760px) { .selects { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 30px 20px; } }
+@media (min-width: 760px) { .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 30px 20px; } }

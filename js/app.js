@@ -136,10 +136,10 @@ function renderLibrary() {
   const s = t();
   const genres = [...new Set(seen().flatMap((x) => x.genres))].map((g) => [g, genreName(g, state.lang)]).sort((a, b) => a[1].localeCompare(b[1], state.lang));
   $('#main').innerHTML = `<form class="filters" id="filters">
-      <input type="search" name="q" value="${esc(state.q)}" placeholder="${s.search}" aria-label="${s.search}" autocomplete="off" enterkeyhint="search">
       <div class="types" role="group">${['all', 'films', 'series', 'cartoons', 'anime']
         .map((type) => `<button type="button" data-type="${type}" aria-pressed="${state.type === type}">${s[type]}</button>`).join('')}</div>
       <div class="selects">
+        <label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
         ${select('year', s.year, [['', s.anyYear], ...years().map((y) => [y, y])])}
         ${select('genre', s.genre, [['', s.anyGenre], ...genres])}
         ${select('sort', s.sort, Object.entries(s.sorts))}

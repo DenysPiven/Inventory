@@ -71,7 +71,8 @@ main { max-width: 1400px; margin: auto; padding: 20px var(--pad) 40px; outline: 
 .types button { flex: 1 1 auto; min-height: 46px; padding: 0 2px; border: 0; background: none; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; }
 .types [aria-pressed=true] { color: var(--subtitle); border-color: var(--subtitle); }
 .selects { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.selects label:last-child { grid-column: 1 / -1; }
+/* With an odd number of fields the search takes the whole first row on a phone. */
+.selects label:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .selects span { display: block; font-size: 14px; color: var(--muted); padding-bottom: 3px; }
 .total { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: 12px 0 0; color: var(--muted); }
 .check { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
@@ -176,9 +177,8 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; margin-r
 @media (hover: hover) { .tile:hover img { transform: scale(1.05); } }
 @media (min-width: 760px) {
   .reel a { flex-basis: 170px; } .reel { min-height: 263px; }
-  .filters { grid-template-columns: 1fr 1fr; align-items: end; }
-  .selects { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
-  .selects label:last-child { grid-column: auto; }
+  .selects { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .selects label:first-child:nth-last-child(odd) { grid-column: auto; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 16px; }
   .facts { grid-template-columns: repeat(4, 1fr); }
   .columns { grid-template-columns: 1fr 1fr; gap: 44px 60px; }

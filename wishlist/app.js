@@ -2,14 +2,14 @@ import { $, esc, load, num, on, one, plural, renderSections, savedLang, saveLang
 
 const STRINGS = {
   uk: {
-    brand: 'Вішліст', tagline: 'Обери, що подарувати або зробити разом', password: 'Пароль', open: 'Відкрити', wrong: 'Пароль не підходить.',
+    brand: 'Вішліст', tagline: 'Обери, що подарувати або зробити разом', search: 'Назва', password: 'Пароль', open: 'Відкрити', wrong: 'Пароль не підходить.',
     types: { all: 'Усе', things: 'Речі', life: 'Враження', games: 'Настілки' }, budget: 'Бюджет', any: 'Будь-який', upTo: 'до', sort: 'Порядок',
     sorts: { mixed: 'Упереміш', cheap: 'Спершу дешевші', dear: 'Спершу дорожчі' }, none: 'Для вражень ціни ще немає. Вибери будь-який бюджет.',
     buy: 'Де купити', more: 'Докладніше', bgg: 'Відкрити на BoardGameGeek', photo: 'Фото та ліцензія: Вікісховище', close: 'Закрити',
     prices: 'Ціни станом на 17 грудня 2026 року.', failed: 'Список не завантажився. Онови сторінку.', wish: { one: 'бажання', few: 'бажання', many: 'бажань', other: 'бажання' },
   },
   en: {
-    brand: 'Wishlist', tagline: 'Pick a present or something to do together', password: 'Password', open: 'Open', wrong: 'That password does not fit.',
+    brand: 'Wishlist', tagline: 'Pick a present or something to do together', search: 'Title', password: 'Password', open: 'Open', wrong: 'That password does not fit.',
     types: { all: 'All', things: 'Things', life: 'Experiences', games: 'Board games' }, budget: 'Budget', any: 'Any', upTo: 'up to', sort: 'Order',
     sorts: { mixed: 'Mixed', cheap: 'Cheapest first', dear: 'Dearest first' }, none: 'Experiences have no prices yet. Choose any budget.',
     buy: 'Where to buy', more: 'Read more', bgg: 'Open on BoardGameGeek', photo: 'Photo and licence: Wikimedia Commons', close: 'Close',
@@ -18,7 +18,7 @@ const STRINGS = {
 };
 const BOW = `<svg class="bow" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b3122f" d="M-900 88h3000v36H-900z"/><path fill="#d4304c" d="M-900 94h3000v5H-900z"/><g class="loop"><path fill="#960f27" d="M590 110 520 205l34-6 14 10 46-92zM610 110l70 95-34-6-14 10-46-92z"/><path fill="#b3122f" d="M600 105C560 30 470 0 448 40c-18 34 6 100 34 104 40 6 90-16 118-39zM600 105c40-75 130-105 152-65 18 34-6 100-34 104-40 6-90-16-118-39z"/><path fill="#7a0b1f" d="M590 103c-40-38-88-58-104-40-12 15 2 48 18 50 26 3 62-2 86-10zM610 103c40-38 88-58 104-40 12 15-2 48-18 50-26 3-62-2-86-10z"/><rect x="578" y="80" width="44" height="50" rx="10" fill="#d4304c"/></g></svg>`;
 const KEY = 'wishlist-password';
-const state = { lang: savedLang(), type: 'all', budget: '', sort: 'mixed' };
+const state = { lang: savedLang(), type: 'all', budget: '', sort: 'mixed', q: '' };
 let locked;
 let personal;
 let wishes;
@@ -56,7 +56,8 @@ const tile = (w) => `<a class="tile${w.photo ? ' photo' : ''}" href="#${w.id}"><
 
 function results() {
   const limit = Number(state.budget);
-  const list = wishes.filter((w) => (state.type === 'all' || w.group === state.type) && (!limit || (w.price && w.price <= limit))).sort(ORDERS[state.sort]);
+  const q = state.q.trim().toLowerCase();
+  const list = wishes.filter((w) => (q ? `${w.title} ${w.en ?? ''}`.toLowerCase().includes(q) : state.type === 'all' || w.group === state.type) && (!limit || (w.price && w.price <= limit))).sort(ORDERS[state.sort]);
   $('#results').innerHTML = `<div class="total">${plural(list.length, t().wish, state.lang)}</div>
     ${list.length ? `<div class="grid">${list.map(tile).join('')}</div>` : `<p class="empty">${t().none}</p>`}`;
 }
@@ -86,7 +87,8 @@ function render() {
   const options = (items, now) => items.map(([k, text]) => `<option value="${k}"${k === now ? ' selected' : ''}>${text}</option>`).join('');
   $('#main').innerHTML = `<form class="filters" id="filters">
       <div class="types" role="group">${Object.entries(s.types).map(([k, text]) => `<button type="button" data-type="${k}" aria-pressed="${state.type === k}">${text}</button>`).join('')}</div>
-      <div class="selects"><label><span>${s.budget}</span><select name="budget">${options([['', s.any], ...[500, 1000, 2000, 5000].map((n) => [`${n}`, `${s.upTo} ${num(n, state.lang)} ₴`])], state.budget)}</select></label>
+      <div class="selects"><label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
+        <label><span>${s.budget}</span><select name="budget">${options([['', s.any], ...[500, 1000, 2000, 5000].map((n) => [`${n}`, `${s.upTo} ${num(n, state.lang)} ₴`])], state.budget)}</select></label>
         <label><span>${s.sort}</span><select name="sort">${options(Object.entries(s.sorts), state.sort)}</select></label></div>
     </form>
     <div id="results" aria-live="polite"></div>`;
@@ -114,7 +116,7 @@ export async function start() {
       results();
     }
   });
-  on('change', (e) => {
+  on('input', (e) => {
     if (!e.target.closest('#filters')) return;
     state[e.target.name] = e.target.value;
     results();

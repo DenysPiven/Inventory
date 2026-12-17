@@ -12,10 +12,7 @@
 h1 { text-shadow: none; padding-top: 22px; text-wrap: balance; }
 #tagline { text-shadow: none; }
 main { padding-top: 8px; }
-.filters { grid-template-columns: 1fr; margin-bottom: 10px; }
-.group { display: flex; border-bottom: 1px solid var(--line); }
-.group button { flex: 1; min-height: 46px; padding: 0 4px; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 600; cursor: pointer; }
-.group [aria-pressed=true] { color: var(--subtitle); border-color: var(--subtitle); }
+.filters { margin-bottom: 10px; }
 
 /* A shelf is a wrapped row of spines. The plank repeats with the row height. */
 .case { padding-top: 22px; }
@@ -57,4 +54,4 @@ main { padding-top: 8px; }
 dialog::backdrop { background: #050c1ad9; }
 dialog > img { aspect-ratio: auto; }
 .rows i { background: var(--shelf); }
-@media (min-width: 760px) { :root { --row: 250px; } .filters { grid-template-columns: 1fr 1fr; } .shelf { gap: 0 4px; } .covers { --row: 250px; gap: 0 14px; } .covers .book { width: 150px; } }
+@media (min-width: 760px) { :root { --row: 250px; } .shelf { gap: 0 4px; } .covers { --row: 250px; gap: 0 14px; } .covers .book { width: 150px; } }

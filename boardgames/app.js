@@ -133,8 +133,8 @@ function render() {
     <form class="filters" id="filters">
       <div class="types" role="group">${Object.entries(s.shows).map(([k, text]) => `<button type="button" data-show="${k}" aria-pressed="${state.show === k}">${text}</button>`).join('')}</div>
       <div class="selects"><label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
-        <label><span>${s.sort}</span><select name="sort">${sortOptions()}</select></label>
-        <label><span>${s.budget}</span><select name="budget">${budgetOptions()}</select></label></div>
+        <label><span>${s.budget}</span><select name="budget">${budgetOptions()}</select></label>
+        <label><span>${s.sort}</span><select name="sort">${sortOptions()}</select></label></div>
     </form>
     <div id="results" aria-live="polite"></div>
     ${figures()}`;

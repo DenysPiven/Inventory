@@ -2,7 +2,7 @@ import { $, LOCALES, esc, fold, load, num, on, one, plural, renderSections, rows
 
 const STRINGS = {
   uk: {
-    brand: 'Книжки', search: 'Назва або автор', year: 'За роками', author: 'За авторами', kind: 'За типом', none: 'Нічого не знайдено.',
+    brand: 'Книжки', search: 'Назва або автор', order: 'Порядок', year: 'За роками', author: 'За авторами', kind: 'За типом', none: 'Нічого не знайдено.',
     plan: 'Ще прочитаю', many: 'Інші автори', read: 'Прочитано', again: 'Перечитано', books: 'Книжки', comics: 'Комікси', close: 'Закрити', link: 'Відкрити на Goodreads', unsure: 'Назва була неоднозначна, тож це може бути інша книжка.',
     favourite: 'Улюблене', myRating: 'Моя оцінка', published: 'перше видання', bc: 'до н. е.', figures: 'У цифрах', stack: (m) => `Якщо скласти все в одну стопку, вийде приблизно ${m} м.`,
     authors: 'Автори за сторінками', longest: 'Найдовші книжки', best: 'Найвищий рейтинг Goodreads', oldest: 'Найдавніші', average: 'Середній Goodreads', people: 'Автори',
@@ -10,7 +10,7 @@ const STRINGS = {
     book: { one: 'книжка', few: 'книжки', many: 'книжок', other: 'книжки' }, comic: { one: 'комікс', few: 'комікси', many: 'коміксів', other: 'коміксу' }, page: { one: 'сторінка', few: 'сторінки', many: 'сторінок', other: 'сторінки' },
   },
   en: {
-    brand: 'Books', search: 'Title or author', year: 'By year', author: 'By author', kind: 'By type', none: 'Nothing found.',
+    brand: 'Books', search: 'Title or author', order: 'Order', year: 'By year', author: 'By author', kind: 'By type', none: 'Nothing found.',
     plan: 'Still to read', many: 'Other authors', read: 'Read', again: 'Read again', books: 'Books', comics: 'Comics', close: 'Close', link: 'Open on Goodreads', unsure: 'The title was ambiguous, so this may be a different book.',
     favourite: 'Favourite', myRating: 'My rating', published: 'first published', bc: 'BC', figures: 'In numbers', stack: (m) => `Stacked up, they would stand about ${m} m tall.`,
     authors: 'Authors by pages', longest: 'Longest books', best: 'Highest on Goodreads', oldest: 'Oldest', average: 'Average Goodreads', people: 'Authors',
@@ -143,8 +143,8 @@ function render() {
   document.title = s.brand;
   $('#brand').textContent = s.brand;
   $('#tagline').textContent = `${counts(done())}, ${count(pages(done().filter(isBook)), 'page')}`;
-  $('#main').innerHTML = `<form class="filters" id="filters"><input type="search" name="q" value="${esc(state.q)}" placeholder="${s.search}" aria-label="${s.search}" autocomplete="off" enterkeyhint="search">
-      <div class="group" role="group">${['year', 'author', 'kind'].map((g) => `<button type="button" data-group="${g}" aria-pressed="${state.group === g}">${s[g]}</button>`).join('')}</div></form>
+  $('#main').innerHTML = `<form class="filters" id="filters"><div class="selects"><label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
+      <label><span>${s.order}</span><select name="group">${['year', 'author', 'kind'].map((g) => `<option value="${g}"${state.group === g ? ' selected' : ''}>${s[g]}</option>`).join('')}</select></label></div></form>
     <div class="total"><span id="hint">${state.spines ? s.hint : ''}</span><button type="button" class="check" data-spines aria-pressed="${state.spines}">${s.spines}</button></div><p class="empty" id="none" hidden>${s.none}</p>
     <div id="shelves">${shelves()}</div>${figures()}`;
   search();
@@ -165,11 +165,6 @@ export async function start() {
       $('#hint').textContent = state.spines ? t().hint : '';
       $('#shelves').innerHTML = shelves();
       search();
-    } else if (b?.dataset.group) {
-      state.group = b.dataset.group;
-      for (const el of document.querySelectorAll('[data-group]')) el.setAttribute('aria-pressed', el === b);
-      $('#shelves').innerHTML = shelves();
-      search();
     }
   });
   // Keeps the cover that opens over a spine inside the shelf.
@@ -181,6 +176,12 @@ export async function start() {
     const shelf = el.parentElement.getBoundingClientRect();
     const left = spine.left + spine.width / 2 - 75;
     img.style.left = `${Math.max(shelf.left, Math.min(left, shelf.right - 150)) - spine.left}px`;
+  });
+  on('change', (e) => {
+    if (e.target.name !== 'group') return;
+    state.group = e.target.value;
+    $('#shelves').innerHTML = shelves();
+    search();
   });
   on('input', (e) => {
     if (e.target.name !== 'q') return;

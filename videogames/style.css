@@ -19,9 +19,6 @@ h1 { font-size: clamp(46px, 14vw, 170px); text-shadow: none; padding-top: 18px; 
 @keyframes lit { from { background: var(--off); } 40% { background: #fff; } }
 .wall + .hint { margin-bottom: 26px; }
 
-.filters { grid-template-columns: 1fr; }
-.selects label:last-child { grid-column: auto; }
-.selects label:first-child { grid-column: 1 / -1; }
 .meta { justify-content: flex-start; gap: 0 10px; }
 .meta b { color: var(--ink); }
 .platform { display: inline-block; padding: 2px 6px; background: #f1f4ee; color: #101318; font-size: 13px; font-weight: 800; line-height: 1.2; }
@@ -34,4 +31,4 @@ h1 { font-size: clamp(46px, 14vw, 170px); text-shadow: none; padding-top: 18px; 
 .figures { margin-top: 52px; }
 .columns { margin-top: 44px; }
 dialog::backdrop { background: #07090ce0; }
-@media (min-width: 760px) { .selects { grid-template-columns: 2fr 1fr 1fr; } .selects label:first-child { grid-column: auto; } .wall { grid-template-columns: repeat(auto-fill, minmax(13px, 1fr)); gap: 4px; } .quiet { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } }
+@media (min-width: 760px) { .wall { grid-template-columns: repeat(auto-fill, minmax(13px, 1fr)); gap: 4px; } .quiet { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } }

@@ -17,9 +17,7 @@ h1 { font-size: var(--size); text-shadow: none; padding-top: 26px; }
 .hero::before { top: var(--edge); width: min(118vw, 900px); aspect-ratio: 1; background: conic-gradient(from 20deg, #fff0 0 8%, #ffffff30 13%, #fff0 18% 56%, #ffffff26 62%, #fff0 68%), var(--vinyl); animation: turn 9s linear infinite; }
 @keyframes turn { to { rotate: 360deg; } }
 
-.filters { grid-template-columns: 1fr; }
 .filters input, .filters select { background: #f6cf6d; }
-.selects label:last-child { grid-column: auto; }
 .solid { color: #fff3d6; }
 .close { background: #f6cf6d; }
 
@@ -53,7 +51,7 @@ button.player { padding: 0; border: 0; background: none; cursor: pointer; }
 .info { padding-top: 22px; }
 .info h2 { font-size: clamp(22px, 6vw, 32px); overflow-wrap: anywhere; }
 .info ul { margin-top: 12px; }
-@media (min-width: 760px) { .selects { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 34px; padding-right: 20px; } .player { margin-left: 28px; } }
+@media (min-width: 760px) { .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 34px; padding-right: 20px; } .player { margin-left: 28px; } }
 .spotify { border-color: #1ed760; background: #1ed760; color: #121212; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .video { display: block; width: calc(100% - 2 * var(--pad)); aspect-ratio: 16/9; margin: 64px var(--pad) 0; border: 0; border-radius: 3px; background: #1c1405; }
