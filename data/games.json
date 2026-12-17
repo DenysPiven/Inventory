@@ -5974,7 +5974,8 @@
    "image": "https://cf.geekdo-images.com/wRdcRQLEpIrSPsKJvUb2dA__previewthumb/img/EWHpkcDDq4dAFgteBOQzwdwlJXo=/fit-in/300x320/filters:strip_icc()/pic9443515.jpg",
    "rating": 8.8,
    "weight": 2,
-   "wish": 8.8
+   "wish": 8.8,
+   "price": 2260
   },
   {
    "id": "451527",
@@ -5994,7 +5995,8 @@
    "image": "https://cf.geekdo-images.com/qFcYoN5JBAu6AJSsy_7h3g__previewthumb/img/IEmhUqAycZJP5Bv6qphH93thvCM=/fit-in/300x320/filters:strip_icc()/pic9472155.jpg",
    "rating": 8.5,
    "weight": 2.3,
-   "wish": 8.5
+   "wish": 8.5,
+   "price": 2040
   }
  ]
 }

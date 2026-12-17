@@ -127,7 +127,7 @@ try {
   for (const row of sheet.Wishlist.slice(1)) {
     const game = find(row.A.text);
     if (!game) continue;
-    game.wish = Number(row.G?.text) || 1;
+    game.wish = Number(row.F?.text) || 1;
     if (game.price === undefined) setPrice(game, row.B?.text);
   }
   state.top = sheet['My Top 10'].slice(1).map((row) => find(row.B.text)?.id).filter(Boolean);
