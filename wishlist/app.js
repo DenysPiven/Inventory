@@ -3,17 +3,17 @@ import { $, esc, load, num, on, plural, renderSections, savedLang, saveLang, set
 const STRINGS = {
   uk: {
     brand: 'Вішліст', tagline: 'Обери, що подарувати або зробити разом', password: 'Пароль', open: 'Відкрити', wrong: 'Пароль не підходить.',
-    types: { all: 'Усе', things: 'Речі', games: 'Настілки', life: 'Враження' }, budget: 'Бюджет', any: 'Будь-який', upTo: 'до', sort: 'Порядок',
+    types: { all: 'Усе', things: 'Речі', life: 'Враження' }, budget: 'Бюджет', any: 'Будь-який', upTo: 'до', sort: 'Порядок',
     sorts: { mixed: 'Упереміш', cheap: 'Спершу дешевші', dear: 'Спершу дорожчі' }, none: 'Для вражень ціни ще немає. Вибери будь-який бюджет.',
-    players: 'Гравців', time: 'Час', min: 'хв', buy: 'Де купити', find: 'Знайти в магазинах', more: 'Докладніше', about: 'Про гру', photo: 'Фото та ліцензія: Вікісховище', close: 'Закрити',
-    prices: 'Ціни на речі станом на 17 грудня 2026 року, на настілки приблизні.', failed: 'Список не завантажився. Онови сторінку.', wish: { one: 'бажання', few: 'бажання', many: 'бажань', other: 'бажання' },
+    buy: 'Де купити', more: 'Докладніше', photo: 'Фото та ліцензія: Вікісховище', close: 'Закрити',
+    prices: 'Ціни станом на 17 грудня 2026 року.', failed: 'Список не завантажився. Онови сторінку.', wish: { one: 'бажання', few: 'бажання', many: 'бажань', other: 'бажання' },
   },
   en: {
     brand: 'Wishlist', tagline: 'Pick a present or something to do together', password: 'Password', open: 'Open', wrong: 'That password does not fit.',
-    types: { all: 'All', things: 'Things', games: 'Board games', life: 'Experiences' }, budget: 'Budget', any: 'Any', upTo: 'up to', sort: 'Order',
+    types: { all: 'All', things: 'Things', life: 'Experiences' }, budget: 'Budget', any: 'Any', upTo: 'up to', sort: 'Order',
     sorts: { mixed: 'Mixed', cheap: 'Cheapest first', dear: 'Dearest first' }, none: 'Experiences have no prices yet. Choose any budget.',
-    players: 'Players', time: 'Time', min: 'min', buy: 'Where to buy', find: 'Find in shops', more: 'Read more', about: 'About the game', photo: 'Photo and licence: Wikimedia Commons', close: 'Close',
-    prices: 'Prices of things are from 17 December 2026, prices of board games are rough.', failed: 'The list did not load. Reload the page.', wish: { one: 'wish', other: 'wishes' },
+    buy: 'Where to buy', more: 'Read more', photo: 'Photo and licence: Wikimedia Commons', close: 'Close',
+    prices: 'Prices are from 17 December 2026.', failed: 'The list did not load. Reload the page.', wish: { one: 'wish', other: 'wishes' },
   },
 };
 const BOW = `<svg class="bow" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b3122f" d="M-900 88h3000v36H-900z"/><path fill="#d4304c" d="M-900 94h3000v5H-900z"/><g class="loop"><path fill="#960f27" d="M590 110 520 205l34-6 14 10 46-92zM610 110l70 95-34-6-14 10-46-92z"/><path fill="#b3122f" d="M600 105C560 30 470 0 448 40c-18 34 6 100 34 104 40 6 90-16 118-39zM600 105c40-75 130-105 152-65 18 34-6 100-34 104-40 6-90-16-118-39z"/><path fill="#7a0b1f" d="M590 103c-40-38-88-58-104-40-12 15 2 48 18 50 26 3 62-2 86-10zM610 103c40-38 88-58 104-40 12 15-2 48-18 50-26 3-62-2-86-10z"/><rect x="578" y="80" width="44" height="50" rx="10" fill="#d4304c"/></g></svg>`;
@@ -23,8 +23,7 @@ let locked;
 let wishes;
 const t = () => STRINGS[state.lang];
 const title = (w) => (state.lang === 'en' && w.en) || w.title;
-const span = ([a, b]) => (b === 99 ? `${a}+` : !b || a === b ? a : `${a}–${b}`);
-const price = (w) => (w.price ? `${w.group === 'games' ? '≈ ' : ''}${num(w.price, state.lang)} ₴` : '');
+const price = (w) => (w.price ? `${num(w.price, state.lang)} ₴` : '');
 
 const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 async function unlock(password) {
@@ -53,14 +52,10 @@ function results() {
 
 function card(w) {
   const s = t();
-  const facts = [w.players && [s.players, span(w.players)], w.time && [s.time, `${span(w.time)} ${s.min}`]].filter(Boolean);
-  const label = { games: s.find, things: s.buy, life: s.more }[w.group];
   return `<form method="dialog"><button class="close" aria-label="${s.close}">×</button></form>
     <img${w.photo ? ' class="photo big"' : ''} src="${esc(w.img)}" alt="" referrerpolicy="no-referrer">
     <div class="head"><h2>${esc(title(w))}</h2><p class="scores">${price(w)}</p></div>
-    <div class="info">${facts.length ? `<ul>${facts.map(([k, v]) => `<li>${k}: <b>${v}</b></li>`).join('')}</ul>` : ''}
-      <div class="links">${w.link ? `<a class="button solid" href="${esc(w.link)}" target="_blank" rel="noopener">${label}</a>` : ''}
-      ${w.about ? `<a class="button" href="${esc(w.about)}" target="_blank" rel="noopener">${s.about}</a>` : ''}</div>
+    <div class="info"><div class="links">${w.link ? `<a class="button solid" href="${esc(w.link)}" target="_blank" rel="noopener">${w.group === 'things' ? s.buy : s.more}</a>` : ''}</div>
       ${w.credit ? `<p class="credit"><a href="${esc(w.credit)}" target="_blank" rel="noopener">${s.photo}</a></p>` : ''}</div>`;
 }
 
