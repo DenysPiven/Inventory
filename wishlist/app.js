@@ -88,7 +88,7 @@ function render() {
   $('#main').innerHTML = `<form class="filters" id="filters">
       <div class="types" role="group">${Object.entries(s.types).map(([k, text]) => `<button type="button" data-type="${k}" aria-pressed="${state.type === k}">${text}</button>`).join('')}</div>
       <div class="selects"><label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
-        <label><span>${s.budget}</span><select name="budget">${options([['', s.any], ...[500, 1000, 2000, 5000].map((n) => [`${n}`, `${s.upTo} ${num(n, state.lang)} ₴`])], state.budget)}</select></label>
+        <label><span>${s.budget}</span><select name="budget">${options([['', s.any], ...[500, 1000, 1500, 2000, 5000].map((n) => [`${n}`, `${s.upTo} ${num(n, state.lang)} ₴`])], state.budget)}</select></label>
         <label><span>${s.sort}</span><select name="sort">${options(Object.entries(s.sorts), state.sort)}</select></label></div>
     </form>
     <div id="results" aria-live="polite"></div>`;
