@@ -52,7 +52,8 @@ const ORDERS = {
   cheap: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9),
   dear: (a, b) => (b.price ?? 0) - (a.price ?? 0),
 };
-const tile = (w) => `<a class="tile${w.photo ? ' photo' : ''}" href="#${w.id}"><span class="poster"><img src="${esc(w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+// The tile links to the shop or the game, so Ctrl or Cmd opens it in a new tab; a plain click opens the card.
+const tile = (w) => `<a class="tile${w.photo ? ' photo' : ''}" href="${esc(w.link || `#${w.id}`)}" data-id="${esc(w.id)}" target="_blank" rel="noopener"><span class="poster"><img src="${esc(w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
   <span class="name">${esc(title(w))}</span><span class="meta">${star(w)}${price(w) ? `<span>${price(w)}</span>` : ''}</span></a>`;
 
 const sortOptions = () => Object.entries(t().sorts).filter(([k]) => k !== 'rating' || state.type === 'games')
@@ -109,6 +110,12 @@ async function show(list) {
 export async function start() {
   state.lang = savedLang();
   on('click', (e) => {
+    const tileLink = e.target.closest('.tile[data-id]');
+    if (tileLink && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.button === 0) {
+      e.preventDefault();
+      location.hash = tileLink.dataset.id;
+      return;
+    }
     const b = e.target.closest('button');
     if (b?.dataset.lang) {
       state.lang = b.dataset.lang;
