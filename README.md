@@ -77,4 +77,4 @@ Ratings and posters come from IMDb and Cinemeta, Ukrainian titles and sequels fr
 
 ## Wishlist
 
-- `WISHLIST_PASSWORD=... node scripts/wishlist.mjs` encrypts `.local/wishlist/site.json` into `data/wishlist.json`. The readable list is never committed.
+- `WISHLIST_PASSWORD=... node scripts/wishlist.mjs` encrypts `.local/wishlist/site.json` into `data/wishlist.json`. The readable list is never committed. The Board games filter of the wishlist shows the wanted board games from `data/games.json`.

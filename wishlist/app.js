@@ -1,18 +1,18 @@
-import { $, esc, load, num, on, plural, renderSections, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
+import { $, esc, load, num, on, one, plural, renderSections, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
 
 const STRINGS = {
   uk: {
     brand: 'Вішліст', tagline: 'Обери, що подарувати або зробити разом', password: 'Пароль', open: 'Відкрити', wrong: 'Пароль не підходить.',
-    types: { all: 'Усе', things: 'Речі', life: 'Враження' }, budget: 'Бюджет', any: 'Будь-який', upTo: 'до', sort: 'Порядок',
+    types: { all: 'Усе', things: 'Речі', life: 'Враження', games: 'Настілки' }, budget: 'Бюджет', any: 'Будь-який', upTo: 'до', sort: 'Порядок',
     sorts: { mixed: 'Упереміш', cheap: 'Спершу дешевші', dear: 'Спершу дорожчі' }, none: 'Для вражень ціни ще немає. Вибери будь-який бюджет.',
-    buy: 'Де купити', more: 'Докладніше', photo: 'Фото та ліцензія: Вікісховище', close: 'Закрити',
+    buy: 'Де купити', more: 'Докладніше', bgg: 'Відкрити на BoardGameGeek', photo: 'Фото та ліцензія: Вікісховище', close: 'Закрити',
     prices: 'Ціни станом на 17 грудня 2026 року.', failed: 'Список не завантажився. Онови сторінку.', wish: { one: 'бажання', few: 'бажання', many: 'бажань', other: 'бажання' },
   },
   en: {
     brand: 'Wishlist', tagline: 'Pick a present or something to do together', password: 'Password', open: 'Open', wrong: 'That password does not fit.',
-    types: { all: 'All', things: 'Things', life: 'Experiences' }, budget: 'Budget', any: 'Any', upTo: 'up to', sort: 'Order',
+    types: { all: 'All', things: 'Things', life: 'Experiences', games: 'Board games' }, budget: 'Budget', any: 'Any', upTo: 'up to', sort: 'Order',
     sorts: { mixed: 'Mixed', cheap: 'Cheapest first', dear: 'Dearest first' }, none: 'Experiences have no prices yet. Choose any budget.',
-    buy: 'Where to buy', more: 'Read more', photo: 'Photo and licence: Wikimedia Commons', close: 'Close',
+    buy: 'Where to buy', more: 'Read more', bgg: 'Open on BoardGameGeek', photo: 'Photo and licence: Wikimedia Commons', close: 'Close',
     prices: 'Prices are from 17 December 2026.', failed: 'The list did not load. Reload the page.', wish: { one: 'wish', other: 'wishes' },
   },
 };
@@ -20,10 +20,21 @@ const BOW = `<svg class="bow" viewBox="0 0 1200 210" preserveAspectRatio="xMidYM
 const KEY = 'wishlist-password';
 const state = { lang: savedLang(), type: 'all', budget: '', sort: 'mixed' };
 let locked;
+let personal;
 let wishes;
 const t = () => STRINGS[state.lang];
 const title = (w) => (state.lang === 'en' && w.en) || w.title;
 const price = (w) => (w.price ? `${num(w.price, state.lang)} ₴` : '');
+const star = (w) => (w.rating ? `<b class="imdb" aria-label="BGG ${w.rating}">★ ${one(w.rating, state.lang)}</b>` : '');
+
+// The board game wishlist comes from the board game section, best rated first.
+async function boardGames() {
+  const data = await load('games').catch(() => ({ games: [] }));
+  return data.games.filter((g) => g.wish && !g.own).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).map((g) => ({
+    id: `bgg-${g.id}`, title: g.name, group: 'games', price: typeof g.price === 'number' ? g.price : undefined,
+    img: g.image, link: g.url ?? `https://boardgamegeek.com/boardgame/${g.id}`, rating: g.rating,
+  }));
+}
 
 const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 async function unlock(password) {
@@ -41,7 +52,7 @@ const ORDERS = {
   dear: (a, b) => (b.price ?? 0) - (a.price ?? 0),
 };
 const tile = (w) => `<a class="tile${w.photo ? ' photo' : ''}" href="#${w.id}"><span class="poster"><img src="${esc(w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
-  <span class="name">${esc(title(w))}</span><span class="meta">${price(w)}</span></a>`;
+  <span class="name">${esc(title(w))}</span><span class="meta">${star(w)}${price(w) ? `<span>${price(w)}</span>` : ''}</span></a>`;
 
 function results() {
   const limit = Number(state.budget);
@@ -54,8 +65,8 @@ function card(w) {
   const s = t();
   return `<form method="dialog"><button class="close" aria-label="${s.close}">×</button></form>
     <img${w.photo ? ' class="photo big"' : ''} src="${esc(w.img)}" alt="" referrerpolicy="no-referrer">
-    <div class="head"><h2>${esc(title(w))}</h2><p class="scores">${price(w)}</p></div>
-    <div class="info"><div class="links">${w.link ? `<a class="button solid" href="${esc(w.link)}" target="_blank" rel="noopener">${w.group === 'things' ? s.buy : s.more}</a>` : ''}</div>
+    <div class="head"><h2>${esc(title(w))}</h2><p class="scores">${star(w)}${price(w) ? `<span>${price(w)}</span>` : ''}</p></div>
+    <div class="info"><div class="links">${w.link ? `<a class="button solid" href="${esc(w.link)}" target="_blank" rel="noopener">${w.group === 'things' ? s.buy : w.group === 'games' ? s.bgg : s.more}</a>` : ''}</div>
       ${w.credit ? `<p class="credit"><a href="${esc(w.credit)}" target="_blank" rel="noopener">${s.photo}</a></p>` : ''}</div>`;
 }
 
@@ -82,8 +93,9 @@ function render() {
   results();
 }
 
-function show(list) {
-  wishes = list;
+async function show(list) {
+  personal = list;
+  wishes = [...list, ...await boardGames()];
   render();
   setupCard((id) => wishes.find((w) => w.id === id), card);
 }
@@ -118,7 +130,7 @@ export async function start() {
     try {
       const list = await unlock(password);
       remember(password);
-      if (e.target.isConnected) show(list);
+      if (e.target.isConnected) await show(list);
     } catch {
       if (e.target.isConnected) $('#wrong').textContent = t().wrong;
     }
@@ -134,7 +146,7 @@ export async function start() {
     return;
   }
   const saved = remembered();
-  if (!wishes && saved) wishes = await unlock(saved).catch(() => undefined);
-  if (wishes) show(wishes);
+  if (!personal && saved) personal = await unlock(saved).catch(() => undefined);
+  if (personal) await show(personal);
   else render();
 }

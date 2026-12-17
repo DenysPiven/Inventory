@@ -44,4 +44,7 @@ dialog > img { aspect-ratio: 1; object-fit: contain; background: #fff; }
 .lock input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; font-size: 18px; border: 1px solid var(--line); border-radius: 6px; background: #c3ece6; }
 .lock button:disabled { opacity: .6; }
 .lock p { min-height: 1.5em; margin-top: 10px; color: var(--subtitle); font-weight: 600; }
+/* Board games show a rating next to the price. */
+.meta { gap: 0 10px; justify-content: flex-start; }
+.scores { gap: 4px 18px; }
 @media (min-width: 760px) { .selects { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 30px 20px; } }
