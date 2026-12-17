@@ -1,4 +1,4 @@
-import { $, LOCALES, esc, fold, load, num, on, onLeave, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
+import { $, LOCALES, ROOT, esc, fold, load, num, on, onLeave, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
 
 const STRINGS = {
   uk: {
@@ -94,8 +94,6 @@ function deezer(song) {
   return url;
 }
 const hasPreview = (s) => s.preview || s.deezer;
-// "noclip" in the data keeps the video of a song off the page.
-const hasClip = (s) => s.id && !s.noclip;
 async function play(song) {
   if (!song || !hasPreview(song) || isOn(song)) return;
   audio.pause();
@@ -103,7 +101,7 @@ async function play(song) {
   wanted = song;
   const src = song.preview ?? await deezer(song);
   if (!src || wanted !== song) return;
-  audio.src = src;
+  audio.src = new URL(src, ROOT); // a few previews are stored on this site
   try {
     await audio.play();
   } catch (err) {
@@ -119,7 +117,7 @@ function hover(song, el) {
     play(song);
     return;
   }
-  if (!hasClip(song)) return;
+  if (!song.id) return;
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {
     $('#hint').textContent = t().tap;
     return;
@@ -168,7 +166,7 @@ function figures() {
 function card(x) {
   const s = t();
   const facts = [x.album && [s.album, x.album], x.year && [s.year, x.year], [s.length, clock(x.length)], x.plays && [s.plays, short(x.plays)]].filter(Boolean);
-  const playable = hasPreview(x) || hasClip(x);
+  const playable = hasPreview(x) || x.id;
   return `<form method="dialog"><button class="close" aria-label="${s.close}">×</button></form>
     <${playable ? `button type="button" aria-label="${isOn(x) ? s.pause : hasPreview(x) ? s.play : s.watch}"` : 'span'} class="player${isOn(x) ? ' playing' : ''}" data-song="${x.slug}"><i class="disc"></i>${x.cover ? `<img src="${esc(cover(x, 544))}" alt="" referrerpolicy="no-referrer">` : ''}${playable ? '<i class="key"></i></button>' : '</span>'}
     <div class="info"><h2>${esc(x.title)}</h2><p class="other">${esc(x.artist)}</p>

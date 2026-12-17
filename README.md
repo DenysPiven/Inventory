@@ -22,10 +22,10 @@ Every section has its own page, but the menu swaps them in place (`js/main.js`),
 
 ## Music
 
-- `node scripts/music.mjs "<folder>"` adds new songs from a folder of `Artist - Title.mp3` files and drops the removed ones. Subfolders are never read and no audio is published.
+- `node scripts/music.mjs "<folder>"` adds new songs from a folder of `Artist - Title.mp3` files and drops the removed ones. Subfolders are never read and no full songs are published.
 - Without a folder it refreshes covers and play counts from YouTube Music. Years come from MusicBrainz.
-- A record plays an official half-minute preview from Apple Music under the mouse or when it is opened. The files stay on their servers; `apple` holds the id of the song there, `null` means it has no preview. `deezer` fills some of the gaps, and the rest play in a YouTube player over the sleeve or inside the card.
-- In `data/music.json`, `query` searches for a song under another name and `skip` marks one that YouTube Music does not have. `noclip` keeps its video off the page. Files listed in `hidden` stay off the site.
+- A record plays an official half-minute preview from Apple Music under the mouse or when it is opened. The files stay on their servers, except for a short excerpt in `music/previews/` of a song that has no preview anywhere; `apple` holds the id of the song there, `null` means it has no preview. `deezer` fills some of the gaps, and the rest play in a YouTube player over the sleeve or inside the card.
+- In `data/music.json`, `query` searches for a song under another name and `skip` marks one that YouTube Music does not have. Files listed in `hidden` stay off the site.
 
 ## Books and board games
 
