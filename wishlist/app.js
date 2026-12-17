@@ -4,14 +4,14 @@ const STRINGS = {
   uk: {
     brand: 'Вішліст', tagline: 'Обери, що подарувати або зробити разом', search: 'Назва', password: 'Пароль', open: 'Відкрити', wrong: 'Пароль не підходить.',
     types: { all: 'Усе', things: 'Речі', games: 'Настілки', life: 'Враження' }, budget: 'Бюджет', any: 'Будь-який', upTo: 'до', sort: 'Порядок',
-    sorts: { mixed: 'Упереміш', cheap: 'Спершу дешевші', dear: 'Спершу дорожчі' }, none: 'Для вражень ціни ще немає. Вибери будь-який бюджет.',
+    sorts: { rating: 'За рейтингом BGG', dear: 'Спершу дорожчі', cheap: 'Спершу дешевші', mixed: 'Упереміш' }, none: 'Для вражень ціни ще немає. Вибери будь-який бюджет.',
     buy: 'Де купити', more: 'Докладніше', bgg: 'Відкрити на BoardGameGeek', photo: 'Фото та ліцензія: Вікісховище', close: 'Закрити',
     prices: 'Ціни станом на 17 грудня 2026 року.', failed: 'Список не завантажився. Онови сторінку.', wish: { one: 'бажання', few: 'бажання', many: 'бажань', other: 'бажання' },
   },
   en: {
     brand: 'Wishlist', tagline: 'Pick a present or something to do together', search: 'Title', password: 'Password', open: 'Open', wrong: 'That password does not fit.',
     types: { all: 'All', things: 'Things', games: 'Board games', life: 'Experiences' }, budget: 'Budget', any: 'Any', upTo: 'up to', sort: 'Order',
-    sorts: { mixed: 'Mixed', cheap: 'Cheapest first', dear: 'Dearest first' }, none: 'Experiences have no prices yet. Choose any budget.',
+    sorts: { rating: 'By BGG rating', dear: 'Dearest first', cheap: 'Cheapest first', mixed: 'Mixed' }, none: 'Experiences have no prices yet. Choose any budget.',
     buy: 'Where to buy', more: 'Read more', bgg: 'Open on BoardGameGeek', photo: 'Photo and licence: Wikimedia Commons', close: 'Close',
     prices: 'Prices are from 17 December 2026.', failed: 'The list did not load. Reload the page.', wish: { one: 'wish', other: 'wishes' },
   },
@@ -47,12 +47,16 @@ const remembered = () => { try { return localStorage.getItem(KEY); } catch { ret
 const remember = (password) => { try { localStorage.setItem(KEY, password); } catch { /* storage can be unavailable */ } };
 
 const ORDERS = {
+  rating: (a, b) => (b.rating ?? 0) - (a.rating ?? 0),
   mixed: () => 0,
   cheap: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9),
   dear: (a, b) => (b.price ?? 0) - (a.price ?? 0),
 };
 const tile = (w) => `<a class="tile${w.photo ? ' photo' : ''}" href="#${w.id}"><span class="poster"><img src="${esc(w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
   <span class="name">${esc(title(w))}</span><span class="meta">${star(w)}${price(w) ? `<span>${price(w)}</span>` : ''}</span></a>`;
+
+const sortOptions = () => Object.entries(t().sorts).filter(([k]) => k !== 'rating' || state.type === 'games')
+  .map(([k, text]) => `<option value="${k}"${k === state.sort ? ' selected' : ''}>${text}</option>`).join('');
 
 function results() {
   const limit = Number(state.budget);
@@ -89,7 +93,7 @@ function render() {
       <div class="types" role="group">${Object.entries(s.types).map(([k, text]) => `<button type="button" data-type="${k}" aria-pressed="${state.type === k}">${text}</button>`).join('')}</div>
       <div class="selects"><label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
         <label><span>${s.budget}</span><select name="budget">${options([['', s.any], ...[500, 1000, 1500, 2000, 5000].map((n) => [`${n}`, `${s.upTo} ${num(n, state.lang)} ₴`])], state.budget)}</select></label>
-        <label><span>${s.sort}</span><select name="sort">${options(Object.entries(s.sorts), state.sort)}</select></label></div>
+        <label><span>${s.sort}</span><select name="sort">${sortOptions()}</select></label></div>
     </form>
     <div id="results" aria-live="polite"></div>`;
   results();
@@ -111,7 +115,11 @@ export async function start() {
       saveLang(state.lang);
       render();
     } else if (b?.dataset.type) {
+      // Board games open best rated first; the rating order exists only for them.
+      if (b.dataset.type === 'games') state.sort = 'rating';
+      else if (state.sort === 'rating') state.sort = 'dear';
       state.type = b.dataset.type;
+      $('[name=sort]').innerHTML = sortOptions();
       for (const el of document.querySelectorAll('[data-type]')) el.setAttribute('aria-pressed', el === b);
       results();
     }
