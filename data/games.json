@@ -2818,7 +2818,8 @@
     3
    ],
    "played": true,
-   "price": 800
+   "price": 800,
+   "own": true
   },
   {
    "id": "265381",
@@ -3065,7 +3066,8 @@
     1
    ],
    "price": 1500,
-   "wish": 7.6
+   "wish": 7.6,
+   "played": true
   },
   {
    "id": "346703",
@@ -3751,7 +3753,8 @@
    "image": "https://cf.geekdo-images.com/-2jHfeJRp1u_V0Snfxn-fQ__previewthumb/img/B4_nuWa_QfrQmUD2xaUPaEzCJPw=/fit-in/300x320/filters:strip_icc()/pic6904322.jpg",
    "rating": 6.7,
    "played": true,
-   "price": 2000
+   "price": 2000,
+   "own": true
   },
   {
    "id": "148228",
@@ -4885,7 +4888,8 @@
     6
    ],
    "price": 1600,
-   "wish": 6.7
+   "wish": 6.7,
+   "played": true
   },
   {
    "id": "307002",

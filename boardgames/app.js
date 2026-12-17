@@ -2,7 +2,7 @@ import { $, LOCALES, esc, fold, load, num, on, one, plural, renderSections, rows
 
 const STRINGS = {
   uk: {
-    brand: 'Настілки', played: 'Грав', own: 'Маю', show: 'Показати', shows: { all: 'Усі', played: 'Грав', unplayed: 'Не грав', own: 'Маю', notOwn: 'Не маю' }, search: 'Назва гри', sort: 'Порядок', budget: 'Ціна до', any: 'Будь-яка',
+    brand: 'Настілки', played: 'Грав', own: 'Маю', shows: { all: 'Усі', played: 'Грав', unplayed: 'Не грав', own: 'Маю', notOwn: 'Не маю' }, search: 'Назва гри', sort: 'Порядок', budget: 'Ціна до', any: 'Будь-яка',
     sorts: { new: 'Спершу нові', rating: 'Рейтинг BGG', price: 'Спершу дорогі', cheap: 'Спершу дешеві', hard: 'Спершу складні', title: 'За назвою' },
     none: 'Такої гри в списку немає.', top: 'Мій топ', figures: 'У цифрах', min: 'хв', bestFor: 'найкраще',
     weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', added: 'У списку з', price: 'Ціна', time: 'Тривалість', players: 'Гравців', free: 'безкоштовно', bc: 'до н. е.',
@@ -12,7 +12,7 @@ const STRINGS = {
     game: { one: 'гра', few: 'гри', many: 'ігор', other: 'гри' },
   },
   en: {
-    brand: 'Board games', played: 'Played', own: 'Owned', show: 'Show', shows: { all: 'All', played: 'Played', unplayed: 'Not played', own: 'Owned', notOwn: 'Not owned' }, search: 'Game title', sort: 'Order', budget: 'Price up to', any: 'Any',
+    brand: 'Board games', played: 'Played', own: 'Owned', shows: { all: 'All', played: 'Played', unplayed: 'Not played', own: 'Owned', notOwn: 'Not owned' }, search: 'Game title', sort: 'Order', budget: 'Price up to', any: 'Any',
     sorts: { new: 'Newest first', rating: 'BGG rating', price: 'Most expensive first', cheap: 'Cheapest first', hard: 'Most complex first', title: 'By title' },
     none: 'No such game on the list.', top: 'My top', figures: 'In numbers', min: 'min', bestFor: 'best with',
     weight: 'Complexity', of5: 'of 5', rank: 'BGG rank', year: 'Year', added: 'On the list since', price: 'Price', time: 'Playing time', players: 'Players', free: 'free', bc: 'BC',
@@ -131,8 +131,8 @@ function render() {
   $('#tagline').textContent = `${count(total('all'))}, ${s.played.toLowerCase()} ${total('played')}, ${s.own.toLowerCase()} ${total('own')}`;
   $('#main').innerHTML = `<section class="best"><h2>${s.top}</h2><div class="podium">${data.top.map((id, i) => tile(data.games.find((g) => g.id === id), `<i class="rank">${i + 1}</i>`)).join('')}</div></section>
     <form class="filters" id="filters">
-      <div class="selects"><label><span>${s.show}</span><select name="show">${Object.entries(s.shows).map(([k, text]) => `<option value="${k}"${state.show === k ? ' selected' : ''}>${text}</option>`).join('')}</select></label>
-        <label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
+      <div class="types" role="group">${Object.entries(s.shows).map(([k, text]) => `<button type="button" data-show="${k}" aria-pressed="${state.show === k}">${text}</button>`).join('')}</div>
+      <div class="selects"><label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
         <label><span>${s.sort}</span><select name="sort">${sortOptions()}</select></label>
         <label><span>${s.budget}</span><select name="budget">${budgetOptions()}</select></label></div>
     </form>
@@ -151,6 +151,10 @@ export async function start() {
       state.lang = b.dataset.lang;
       saveLang(state.lang);
       render();
+    } else if (b.dataset.show) {
+      state.show = b.dataset.show;
+      for (const el of document.querySelectorAll('[data-show]')) el.setAttribute('aria-pressed', el === b);
+      results();
     }
   });
   on('input', (e) => {
