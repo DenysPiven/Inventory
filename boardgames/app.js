@@ -5,7 +5,7 @@ const STRINGS = {
     brand: 'Настілки', played: 'Грав', own: 'Маю', wish: 'Вішліст', all: 'Усі', search: 'Назва гри', sort: 'Порядок', budget: 'Ціна до', any: 'Будь-яка',
     sorts: { new: 'Спершу нові', rating: 'Рейтинг BGG', price: 'Спершу дорогі', cheap: 'Спершу дешеві', hard: 'Спершу складні', title: 'За назвою' },
     none: 'Такої гри в списку немає.', top: 'Мій топ 10', figures: 'У цифрах', min: 'хв', bestFor: 'найкраще',
-    weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', added: 'У списку з', price: 'Ціна', time: 'Тривалість', players: 'Гравців', free: 'безкоштовно', bc: 'до н. е.', sum: 'Своя сума, ₴', mine: 'своя сума', whole: 'Лише ціле число гривень, без копійок.',
+    weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', added: 'У списку з', price: 'Ціна', time: 'Тривалість', players: 'Гравців', free: 'безкоштовно', bc: 'до н. е.',
     isOwn: 'є в мене', isPlayed: 'грав', notPlayed: 'ще не грав', wished: 'у вішлісті', boxes: (n) => `Мої коробки: ${n}`, noBoxes: (n) => `Чого ще немає: ${n}`, custom: 'кастом', soon: (y) => `вийде у ${y}`, ownBadge: 'маю', close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру',
     worth: 'Коштує моя колекція', wishWorth: 'Коштує вішліст', hundred: 'Зіграно з топ-100 BGG', average: 'Середній рейтинг BGG', dear: 'Найдорожчі в колекції', heavy: 'Найскладніші, у які грав', best: 'Найвищий рейтинг BGG', old: 'Найдавніші',
     updated: 'Оновлено', data: 'Рейтинги й коробки: BoardGameGeek. Ціни приблизні, з моєї таблиці.', failed: 'Список не завантажився. Онови сторінку.',
@@ -15,7 +15,7 @@ const STRINGS = {
     brand: 'Board games', played: 'Played', own: 'Owned', wish: 'Wishlist', all: 'All', search: 'Game title', sort: 'Order', budget: 'Price up to', any: 'Any',
     sorts: { new: 'Newest first', rating: 'BGG rating', price: 'Most expensive first', cheap: 'Cheapest first', hard: 'Most complex first', title: 'By title' },
     none: 'No such game on the list.', top: 'My top 10', figures: 'In numbers', min: 'min', bestFor: 'best with',
-    weight: 'Complexity', of5: 'of 5', rank: 'BGG rank', year: 'Year', added: 'On the list since', price: 'Price', time: 'Playing time', players: 'Players', free: 'free', bc: 'BC', sum: 'Own amount, ₴', mine: 'own amount', whole: 'Whole hryvnias only, a number without decimals.',
+    weight: 'Complexity', of5: 'of 5', rank: 'BGG rank', year: 'Year', added: 'On the list since', price: 'Price', time: 'Playing time', players: 'Players', free: 'free', bc: 'BC',
     isOwn: 'I own it', isPlayed: 'played', notPlayed: 'not played yet', wished: 'on the wishlist', boxes: (n) => `My boxes: ${n}`, noBoxes: (n) => `Not mine yet: ${n}`, custom: 'custom', soon: (y) => `out in ${y}`, ownBadge: 'owned', close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game',
     worth: 'My collection costs', wishWorth: 'The wishlist costs', hundred: 'Played from the BGG top 100', average: 'Average BGG rating', dear: 'Most expensive I own', heavy: 'Most complex I have played', best: 'Highest on BGG', old: 'Oldest',
     updated: 'Updated', data: 'Ratings and boxes: BoardGameGeek. Prices are approximate, from my own sheet.', failed: 'The list did not load. Reload the page.',
@@ -25,10 +25,8 @@ const STRINGS = {
 // Prices that are words in the sheet.
 const PRICE_WORDS = { 'Безцінно': 'priceless', 'Всі гроші': 'all the money' };
 
-const state = { lang: savedLang(), show: 'played', sort: 'new', q: '', max: '' };
+const state = { lang: savedLang(), show: 'played', sort: 'new', q: '', budget: '' };
 const BUDGETS = [300, 500, 1000, 1500, 2000, 3000, 5000];
-// A budget is a whole number of hryvnias; anything else leaves the list unfiltered.
-const whole = (text) => /^\d+$/.test(text.trim());
 let data;
 const t = () => STRINGS[state.lang];
 const count = (n) => plural(n, t().game, state.lang);
@@ -50,7 +48,7 @@ const ORDERS = {
 };
 function selection() {
   const q = fold(state.q);
-  const max = whole(state.max) ? Number(state.max) : 0;
+  const max = Number(state.budget);
   return data.games.filter((g) => (q && !g.wishOnly ? fold(`${g.name} ${g.bgg ?? ''}`).includes(q) : is[state.show](g)) && (!max || (typeof g.price === 'number' && g.price <= max))).sort(ORDERS[state.sort]);
 }
 
@@ -119,21 +117,8 @@ function card(g) {
       <a class="button solid" href="${esc(g.url ?? `https://boardgamegeek.com/boardgame/${g.id}`)}" target="_blank" rel="noopener">${g.url ? s.other : s.link}</a></div>`;
 }
 
-function budgetOptions() {
-  const s = t();
-  const custom = whole(state.max) && !BUDGETS.includes(Number(state.max));
-  return [['', s.any], ...BUDGETS.map((n) => [`${n}`, money(n)]), ...(custom ? [[state.max, s.mine]] : [])]
-    .map(([v, text]) => `<option value="${v}"${v === state.max || (custom && text === s.mine) ? ' selected' : ''}>${text}</option>`).join('');
-}
-
-// The typed amount and the list of amounts show the same budget.
-function checkBudget() {
-  const ok = !state.max || whole(state.max);
-  const input = $('[name=max]');
-  input.setAttribute('aria-invalid', !ok);
-  $('#max-error').textContent = ok ? '' : t().whole;
-  $('[name=budget]').innerHTML = budgetOptions();
-}
+const budgetOptions = () => [['', t().any], ...BUDGETS.map((n) => [`${n}`, money(n)])]
+  .map(([v, text]) => `<option value="${v}"${v === state.budget ? ' selected' : ''}>${text}</option>`).join('');
 
 function render() {
   const s = t();
@@ -147,13 +132,10 @@ function render() {
       <div class="types" role="group">${Object.keys(is).map((k) => `<button type="button" data-show="${k}" aria-pressed="${state.show === k}">${s[k]}</button>`).join('')}</div>
       <div class="selects"><label><span>${s.search}</span><input type="search" name="q" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"></label>
         <label><span>${s.sort}</span><select name="sort">${sortOptions()}</select></label>
-        <label><span>${s.budget}</span><select name="budget">${budgetOptions()}</select></label>
-        <label><span>${s.sum}</span><input type="text" name="max" value="${esc(state.max)}" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" enterkeyhint="done" aria-describedby="max-error"></label>
-        <p class="error" id="max-error" role="alert"></p></div>
+        <label><span>${s.budget}</span><select name="budget">${budgetOptions()}</select></label></div>
     </form>
     <div id="results" aria-live="polite"></div>
     ${figures()}`;
-  checkBudget();
   results();
   $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.data}</p>${moreProjects(state.lang)}`;
 }
@@ -178,12 +160,7 @@ export async function start() {
   });
   on('input', (e) => {
     if (!e.target.closest('#filters')) return;
-    const { name, value } = e.target;
-    if (name === 'budget') {
-      state.max = value;
-      $('[name=max]').value = value;
-    } else state[name] = value;
-    if (name === 'budget' || name === 'max') checkBudget();
+    state[e.target.name] = e.target.value;
     results();
   });
   on('submit', (e) => {

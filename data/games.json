@@ -3623,7 +3623,8 @@
     8
    ],
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "own": true
   },
   {
    "id": "195043",
