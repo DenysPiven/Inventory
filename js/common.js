@@ -49,11 +49,15 @@ export const SECTIONS = [
   { id: 'games', data: 'games', color: '#0d4030', path: 'games/', uk: 'Настілки', en: 'Board games' },
   { id: 'videogames', data: 'videogames', color: '#101318', path: 'videogames/', uk: '<span>Відео</span>ігри', en: '<span>Video </span>games' },
   { id: 'music', data: 'music', color: '#e8ac22', path: 'music/', uk: 'Музика', en: 'Music' },
+  { id: 'wishlist', data: 'wishlist', color: '#8fd8ce', path: 'wishlist/', uk: 'Вішліст', en: 'Wishlist' },
 ];
 export function renderSections(current, lang) {
   const menu = $('#sections');
   menu.setAttribute('aria-label', lang === 'uk' ? 'Розділи' : 'Sections');
   menu.innerHTML = SECTIONS.map((s) => `<a href="${new URL(s.path, ROOT)}"${s.id === current ? ' aria-current="page"' : ''}>${s[lang]}</a>`).join('');
+  // On a phone the last sections start outside the screen.
+  const open = $('[aria-current]', menu);
+  if (open) menu.scrollLeft = open.offsetLeft + open.offsetWidth - menu.offsetLeft - menu.clientWidth;
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
   document.documentElement.lang = lang;
 }

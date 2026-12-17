@@ -7,6 +7,7 @@ My personal archive in sections, in Ukrainian and English:
 - **[Board games](https://denyspiven.github.io/Inventory/games/)**: everything I have played, own or want, with prices and BoardGameGeek ratings.
 - **[Video games](https://denyspiven.github.io/Inventory/videogames/)**: hours and achievements, and a wall with a pixel for every game in the library.
 - **[Music](https://denyspiven.github.io/Inventory/music/)**: my favourite songs as records in their sleeves.
+- **[Wishlist](https://denyspiven.github.io/Inventory/wishlist/)**: presents and things to do together, opened with a password.
 
 Movies, books and board games follow public Telegram channels. Everything updates itself once a week.
 
@@ -73,3 +74,7 @@ python3 -m http.server 4173
 ```
 
 Ratings and posters come from IMDb and Cinemeta, Ukrainian titles and sequels from Wikidata. Posters belong to their owners.
+
+## Wishlist
+
+- `WISHLIST_PASSWORD=... node scripts/wishlist.mjs` encrypts `.local/wishlist/site.json` into `data/wishlist.json`. The readable list is never committed.

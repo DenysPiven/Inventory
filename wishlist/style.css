@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light;
+  --velvet: #8fd8ce;
+  --velvet-deep: #7accc1;
+  --line: #3c8f86;
+  --ink: #06282a;
+  --muted: #164a4a;
+  --subtitle: #8a0f22;
+}
+/* A ribbon runs across the wrapping paper and is tied in a bow above the list. */
+.hero { padding-bottom: 0; }
+h1 { padding-left: 0; padding-right: 0; }
+h1 { text-shadow: none; padding-top: 26px; }
+#tagline { text-shadow: none; max-width: 34ch; margin: auto; text-wrap: balance; }
+/* The bow is drawn over the empty strip that the other sections use for covers. */
+.reel { display: block; min-height: 0; padding: 0; margin-top: 12px; overflow: hidden; }
+html[data-section=wishlist] .reel { display: block; }
+.bow { display: block; width: 100%; height: clamp(120px, 22vw, 210px); }
+.bow .loop { transform-origin: 600px 105px; animation: tie .9s cubic-bezier(.2, .9, .3, 1.15) both; }
+@keyframes tie { from { transform: scale(.1); } }
+main { padding-top: 12px; }
+.filters { grid-template-columns: 1fr; }
+.filters select { background: #c3ece6; }
+.selects label:last-child { grid-column: auto; }
+.grid { gap: 22px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile { color: inherit; }
+.poster { aspect-ratio: 1; background: #fff; border-radius: 6px; }
+.poster img { object-fit: contain; padding: 8px; }
+.photo .poster img, .photo.big { object-fit: cover; padding: 0; }
+.name { font-size: 17px; }
+.meta { font-size: 16px; font-weight: 600; }
+.close { background: #c3ece6; }
+.solid { color: #fff; }
+dialog::backdrop { background: #06282ad9; }
+dialog > img { aspect-ratio: 1; object-fit: contain; background: #fff; }
+.info { padding-top: 18px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.credit { margin-top: 18px; font-size: 15px; }
+.credit a { display: inline-block; line-height: 44px; }
+/* The password opens the list. */
+.lock { max-width: 420px; margin: 24px auto 0; }
+.lock label { display: block; padding-bottom: 8px; font-weight: 600; }
+.lock div { display: flex; gap: 10px; }
+.lock input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; font-size: 18px; border: 1px solid var(--line); border-radius: 6px; background: #c3ece6; }
+.lock button:disabled { opacity: .6; }
+.lock p { min-height: 1.5em; margin-top: 10px; color: var(--subtitle); font-weight: 600; }
+@media (min-width: 760px) { .selects { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 30px 20px; } }
