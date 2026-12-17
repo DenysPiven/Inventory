@@ -6,7 +6,7 @@ const STRINGS = {
     sorts: { new: 'Спершу нові', rating: 'Рейтинг BGG', price: 'Спершу дорогі', cheap: 'Спершу дешеві', hard: 'Спершу складні', title: 'За назвою' },
     none: 'Такої гри в списку немає.', top: 'Мій топ 10', figures: 'У цифрах', min: 'хв', bestFor: 'найкраще',
     weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', added: 'У списку з', price: 'Ціна', time: 'Тривалість', players: 'Гравців', free: 'безкоштовно', bc: 'до н. е.',
-    isOwn: 'є в мене', isPlayed: 'грав', notPlayed: 'ще не грав', wished: 'у вішлісті', boxes: (n) => `Мої коробки: ${n}`, ownBadge: 'маю', close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру',
+    isOwn: 'є в мене', isPlayed: 'грав', notPlayed: 'ще не грав', wished: 'у вішлісті', boxes: (n) => `Мої коробки: ${n}`, noBoxes: (n) => `Чого ще немає: ${n}`, custom: 'кастом, оригіналу немає', soon: (y) => `вийде у ${y}`, ownBadge: 'маю', close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру',
     worth: 'Коштує моя колекція', wishWorth: 'Коштує вішліст', hundred: 'Зіграно з топ-100 BGG', average: 'Середній рейтинг BGG', dear: 'Найдорожчі в колекції', heavy: 'Найскладніші, у які грав', best: 'Найвищий рейтинг BGG', old: 'Найдавніші',
     updated: 'Оновлено', data: 'Рейтинги й коробки: BoardGameGeek. Ціни приблизні, з моєї таблиці.', failed: 'Список не завантажився. Онови сторінку.',
     game: { one: 'гра', few: 'гри', many: 'ігор', other: 'гри' },
@@ -16,7 +16,7 @@ const STRINGS = {
     sorts: { new: 'Newest first', rating: 'BGG rating', price: 'Most expensive first', cheap: 'Cheapest first', hard: 'Most complex first', title: 'By title' },
     none: 'No such game on the list.', top: 'My top 10', figures: 'In numbers', min: 'min', bestFor: 'best with',
     weight: 'Complexity', of5: 'of 5', rank: 'BGG rank', year: 'Year', added: 'On the list since', price: 'Price', time: 'Playing time', players: 'Players', free: 'free', bc: 'BC',
-    isOwn: 'I own it', isPlayed: 'played', notPlayed: 'not played yet', wished: 'on the wishlist', boxes: (n) => `My boxes: ${n}`, ownBadge: 'owned', close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game',
+    isOwn: 'I own it', isPlayed: 'played', notPlayed: 'not played yet', wished: 'on the wishlist', boxes: (n) => `My boxes: ${n}`, noBoxes: (n) => `Not mine yet: ${n}`, custom: 'custom copy, not the original', soon: (y) => `out in ${y}`, ownBadge: 'owned', close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game',
     worth: 'My collection costs', wishWorth: 'The wishlist costs', hundred: 'Played from the BGG top 100', average: 'Average BGG rating', dear: 'Most expensive I own', heavy: 'Most complex I have played', best: 'Highest on BGG', old: 'Oldest',
     updated: 'Updated', data: 'Ratings and boxes: BoardGameGeek. Prices are approximate, from my own sheet.', failed: 'The list did not load. Reload the page.',
     game: { one: 'game', other: 'games' },
@@ -83,6 +83,16 @@ function figures() {
 
 const date = (d) => new Intl.DateTimeFormat(LOCALES[state.lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`)).replace(/ р\.$/, '');
 
+// A game with many sets lists the boxes I own, then the rest: custom copies and boxes I do not have.
+function boxes(list) {
+  const s = t();
+  const box = (b) => `<a class="${b.have ? '' : 'missing'}" href="https://boardgamegeek.com/boardgame/${b.id}" target="_blank" rel="noopener"><img src="${esc(b.image)}" alt="" loading="lazy"><span>${esc(b.name)}</span>${b.have === 'custom' ? `<small>${s.custom}</small>` : b.year ? `<small>${s.soon(b.year)}</small>` : ''}</a>`;
+  const mine = list.filter((b) => b.have === true);
+  const rest = list.filter((b) => b.have !== true).sort((a, b) => (b.have === 'custom') - (a.have === 'custom'));
+  return `<h3>${s.boxes(mine.length)}</h3><div class="boxes">${mine.map(box).join('')}</div>
+    <h3>${s.noBoxes(rest.length)}</h3><div class="boxes">${rest.map(box).join('')}</div>`;
+}
+
 function card(g) {
   const s = t();
   const status = [g.own && s.isOwn, g.played ? s.isPlayed : s.notPlayed, g.wish && !g.own && s.wished].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase());
@@ -100,7 +110,7 @@ function card(g) {
       <p class="scores">${star(g)}</p></div>
     <div class="info"><p class="hot">${status}</p>
       <ul>${facts.map(([k, v]) => `<li>${k}: <b>${esc(v)}</b></li>`).join('')}</ul>
-      ${g.boxes ? `<h3>${s.boxes(g.boxes.length)}</h3><div class="boxes">${g.boxes.map((b) => `<a href="https://boardgamegeek.com/boardgame/${b.id}" target="_blank" rel="noopener"><img src="${esc(b.image)}" alt="" loading="lazy"><span>${esc(b.name)}</span></a>`).join('')}</div>` : ''}
+      ${g.boxes ? boxes(g.boxes) : ''}
       <a class="button solid" href="${esc(g.url ?? `https://boardgamegeek.com/boardgame/${g.id}`)}" target="_blank" rel="noopener">${g.url ? s.other : s.link}</a></div>`;
 }
 

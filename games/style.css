@@ -32,3 +32,5 @@ dialog > img { aspect-ratio: auto; max-height: 300px; object-fit: contain; objec
 .boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 14px 10px; margin: 6px 0 24px; }
 .boxes a { color: inherit; text-decoration: none; font-size: 13px; line-height: 1.25; }
 .boxes img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: 6px; }
+.boxes small { display: block; margin-top: 3px; color: var(--subtitle); font-size: 12px; }
+.boxes .missing img { opacity: .55; }

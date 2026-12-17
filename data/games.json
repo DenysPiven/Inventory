@@ -3372,7 +3372,7 @@
   },
   {
    "id": "274637",
-   "name": "Unmatched: Battle of Legends, Volume 1",
+   "name": "Unmatched",
    "added": "2024-10-21",
    "bgg": "Unmatched: Battle of Legends, Volume One",
    "year": 2019,
@@ -3399,127 +3399,179 @@
     {
      "id": "274637",
      "name": "Battle of Legends, Volume One",
-     "image": "https://cf.geekdo-images.com/4AlLbprNustr9G7pbkGRuw__previewthumb/img/JBoCumG_wViKK8rqOWQ5AROIsN8=/fit-in/300x320/filters:strip_icc()/pic4621579.jpg"
+     "image": "https://cf.geekdo-images.com/4AlLbprNustr9G7pbkGRuw__previewthumb/img/JBoCumG_wViKK8rqOWQ5AROIsN8=/fit-in/300x320/filters:strip_icc()/pic4621579.jpg",
+     "have": true
     },
     {
      "id": "274638",
      "name": "Robin Hood vs. Bigfoot",
-     "image": "https://cf.geekdo-images.com/5Fr8QPIazZRgEMnN2bwJ0g__previewthumb/img/MkBkksE_j9VcB7u1hb4Al6QhmSo=/fit-in/300x320/filters:strip_icc()/pic4621589.jpg"
+     "image": "https://cf.geekdo-images.com/5Fr8QPIazZRgEMnN2bwJ0g__previewthumb/img/MkBkksE_j9VcB7u1hb4Al6QhmSo=/fit-in/300x320/filters:strip_icc()/pic4621589.jpg",
+     "have": true
     },
     {
      "id": "279645",
      "name": "Bruce Lee",
-     "image": "https://cf.geekdo-images.com/cf_wHvigAEd-BWqC9O37GA__previewthumb/img/EeB4Dq1ktZjG7bJQpRydDx45peA=/fit-in/300x320/filters:strip_icc()/pic4746270.jpg"
+     "image": "https://cf.geekdo-images.com/cf_wHvigAEd-BWqC9O37GA__previewthumb/img/EeB4Dq1ktZjG7bJQpRydDx45peA=/fit-in/300x320/filters:strip_icc()/pic4746270.jpg",
+     "have": true
     },
     {
      "id": "284777",
      "name": "Jurassic Park – InGen vs Raptors",
-     "image": "https://cf.geekdo-images.com/qCMsj-DHIvGcynErPfiClQ__previewthumb/img/f8F3SZvS8CF2PhFsbeG_IH3xv_k=/fit-in/300x320/filters:strip_icc()/pic4854152.jpg"
+     "image": "https://cf.geekdo-images.com/qCMsj-DHIvGcynErPfiClQ__previewthumb/img/f8F3SZvS8CF2PhFsbeG_IH3xv_k=/fit-in/300x320/filters:strip_icc()/pic4854152.jpg",
+     "have": true
     },
     {
      "id": "294484",
      "name": "Cobble & Fog",
-     "image": "https://cf.geekdo-images.com/iyIO6udRfIn0xM1rIxyO2g__previewthumb/img/KQC2nC9f-eqS4C3P7uXhl8ZFoBU=/fit-in/300x320/filters:strip_icc()/pic5056685.jpg"
+     "image": "https://cf.geekdo-images.com/iyIO6udRfIn0xM1rIxyO2g__previewthumb/img/KQC2nC9f-eqS4C3P7uXhl8ZFoBU=/fit-in/300x320/filters:strip_icc()/pic5056685.jpg",
+     "have": true
     },
     {
      "id": "315060",
      "name": "Buffy the Vampire Slayer",
-     "image": "https://cf.geekdo-images.com/rSsFqioXQFqfTBE0XW9Eyw__previewthumb/img/ZHzLOI7ho0B5y6BgrtFvzAKpRlc=/fit-in/300x320/filters:strip_icc()/pic5549274.jpg"
+     "image": "https://cf.geekdo-images.com/rSsFqioXQFqfTBE0XW9Eyw__previewthumb/img/ZHzLOI7ho0B5y6BgrtFvzAKpRlc=/fit-in/300x320/filters:strip_icc()/pic5549274.jpg",
+     "have": "custom"
     },
     {
      "id": "325635",
      "name": "Little Red Riding Hood vs. Beowulf",
-     "image": "https://cf.geekdo-images.com/7CFgBadtCNf5Mzi1nsrL2Q__previewthumb/img/3KUf0fNUCZJgHquwfCV04PjX3bA=/fit-in/300x320/filters:strip_icc()/pic5822480.jpg"
+     "image": "https://cf.geekdo-images.com/7CFgBadtCNf5Mzi1nsrL2Q__previewthumb/img/3KUf0fNUCZJgHquwfCV04PjX3bA=/fit-in/300x320/filters:strip_icc()/pic5822480.jpg",
+     "have": true
     },
     {
      "id": "335386",
      "name": "Deadpool",
-     "image": "https://cf.geekdo-images.com/H3Zv6hbRQnrvLax8YpNrVA__previewthumb/img/aSooKCps-C7UBR1dfmQy-WDsFIo=/fit-in/300x320/filters:strip_icc()/pic6086605.jpg"
+     "image": "https://cf.geekdo-images.com/H3Zv6hbRQnrvLax8YpNrVA__previewthumb/img/aSooKCps-C7UBR1dfmQy-WDsFIo=/fit-in/300x320/filters:strip_icc()/pic6086605.jpg",
+     "have": "custom"
     },
     {
      "id": "335764",
      "name": "Battle of Legends, Volume Two",
-     "image": "https://cf.geekdo-images.com/_N9ueJu-Vaq656p7HSI9sw__previewthumb/img/iVh805C68rIWkBUY9sS2rMEhxYE=/fit-in/300x320/filters:strip_icc()/pic6267930.jpg"
+     "image": "https://cf.geekdo-images.com/_N9ueJu-Vaq656p7HSI9sw__previewthumb/img/iVh805C68rIWkBUY9sS2rMEhxYE=/fit-in/300x320/filters:strip_icc()/pic6267930.jpg",
+     "have": true
     },
     {
      "id": "284778",
      "name": "Jurassic Park – Dr. Sattler vs. T. Rex",
-     "image": "https://cf.geekdo-images.com/S1WeubXem2VgJHfCkkcQgA__previewthumb/img/J-JdcWuPN3EQPdtx4T2P9v8KlLc=/fit-in/300x320/filters:strip_icc()/pic6838081.png"
+     "image": "https://cf.geekdo-images.com/S1WeubXem2VgJHfCkkcQgA__previewthumb/img/J-JdcWuPN3EQPdtx4T2P9v8KlLc=/fit-in/300x320/filters:strip_icc()/pic6838081.png",
+     "have": true
     },
     {
      "id": "326933",
      "name": "Redemption Row",
-     "image": "https://cf.geekdo-images.com/XJMvbKMR47CvYkkXdjnjrw__previewthumb/img/aXMWmAWXOXcuy1VSjmCyxHyDRbE=/fit-in/300x320/filters:strip_icc()/pic5855222.jpg"
+     "image": "https://cf.geekdo-images.com/XJMvbKMR47CvYkkXdjnjrw__previewthumb/img/aXMWmAWXOXcuy1VSjmCyxHyDRbE=/fit-in/300x320/filters:strip_icc()/pic5855222.jpg",
+     "have": true
     },
     {
      "id": "326934",
      "name": "Hell's Kitchen",
-     "image": "https://cf.geekdo-images.com/agYSj-3SR-qMvNeQZ08zLA__previewthumb/img/c5l4VujMZh_yewBsJcsp4QkSbH8=/fit-in/300x320/filters:strip_icc()/pic5855220.jpg"
+     "image": "https://cf.geekdo-images.com/agYSj-3SR-qMvNeQZ08zLA__previewthumb/img/c5l4VujMZh_yewBsJcsp4QkSbH8=/fit-in/300x320/filters:strip_icc()/pic5855220.jpg",
+     "have": true
     },
     {
      "id": "354544",
      "name": "Houdini vs. The Genie",
-     "image": "https://cf.geekdo-images.com/hKve9gkleO4Kp9T1vnJVEg__previewthumb/img/7lwbfjK_olQIKFrb9v0Ec_5x5Yc=/fit-in/300x320/filters:strip_icc()/pic6918007.jpg"
+     "image": "https://cf.geekdo-images.com/hKve9gkleO4Kp9T1vnJVEg__previewthumb/img/7lwbfjK_olQIKFrb9v0Ec_5x5Yc=/fit-in/300x320/filters:strip_icc()/pic6918007.jpg",
+     "have": true
     },
     {
      "id": "326936",
      "name": "Teen Spirit",
-     "image": "https://cf.geekdo-images.com/bknTHvLMqPTC4GxsMkYvAA__previewthumb/img/v7ElZsqrQBHUswaVmQ8BBmy5L18=/fit-in/300x320/filters:strip_icc()/pic7248461.jpg"
+     "image": "https://cf.geekdo-images.com/bknTHvLMqPTC4GxsMkYvAA__previewthumb/img/v7ElZsqrQBHUswaVmQ8BBmy5L18=/fit-in/300x320/filters:strip_icc()/pic7248461.jpg",
+     "have": true
     },
     {
      "id": "326937",
      "name": "For King and Country",
-     "image": "https://cf.geekdo-images.com/g4M_mRTZooBmPq7z97M-jg__previewthumb/img/5XLgOjAt-pIrESiO4iICgzB-vWI=/fit-in/300x320/filters:strip_icc()/pic7091998.jpg"
+     "image": "https://cf.geekdo-images.com/g4M_mRTZooBmPq7z97M-jg__previewthumb/img/5XLgOjAt-pIrESiO4iICgzB-vWI=/fit-in/300x320/filters:strip_icc()/pic7091998.jpg",
+     "have": true
     },
     {
      "id": "381297",
-     "name": "Unmatched Adventures: Tales to Amaze",
-     "image": "https://cf.geekdo-images.com/pDiHT-n1xpW71Ck_wiR8_g__previewthumb/img/3skmjIDB8WyX4nDd6MkHlm4BbpI=/fit-in/300x320/filters:strip_icc()/pic7375477.png"
+     "name": "Adventures: Tales to Amaze",
+     "image": "https://cf.geekdo-images.com/pDiHT-n1xpW71Ck_wiR8_g__previewthumb/img/3skmjIDB8WyX4nDd6MkHlm4BbpI=/fit-in/300x320/filters:strip_icc()/pic7375477.png",
+     "have": true
     },
     {
      "id": "383467",
      "name": "Brains and Brawn",
-     "image": "https://cf.geekdo-images.com/mglq0PQqyQs0yRmPZCO8lA__previewthumb/img/ev1V7Olt_zyjyLIwD5CfriYIq2s=/fit-in/300x320/filters:strip_icc()/pic7437241.jpg"
+     "image": "https://cf.geekdo-images.com/mglq0PQqyQs0yRmPZCO8lA__previewthumb/img/ev1V7Olt_zyjyLIwD5CfriYIq2s=/fit-in/300x320/filters:strip_icc()/pic7437241.jpg",
+     "have": true
     },
     {
      "id": "383469",
      "name": "Sun's Origin",
-     "image": "https://cf.geekdo-images.com/i7n6LkRIskDq1438AgO0VA__previewthumb/img/hAaSjaIMWrDyGS2G0I4jXFcqd8k=/fit-in/300x320/filters:strip_icc()/pic7437242.jpg"
+     "image": "https://cf.geekdo-images.com/i7n6LkRIskDq1438AgO0VA__previewthumb/img/hAaSjaIMWrDyGS2G0I4jXFcqd8k=/fit-in/300x320/filters:strip_icc()/pic7437242.jpg",
+     "have": true
     },
     {
      "id": "415945",
      "name": "Slings and Arrows",
-     "image": "https://cf.geekdo-images.com/Xwf7MpziRPWrrY6ZPxU-Mg__previewthumb/img/1DcZa_HJ2GgN7fEBbuJtAUA7QGM=/fit-in/300x320/filters:strip_icc()/pic8074963.jpg"
+     "image": "https://cf.geekdo-images.com/Xwf7MpziRPWrrY6ZPxU-Mg__previewthumb/img/1DcZa_HJ2GgN7fEBbuJtAUA7QGM=/fit-in/300x320/filters:strip_icc()/pic8074963.jpg",
+     "have": true
     },
     {
      "id": "411860",
      "name": "The Witcher – Steel and Silver",
-     "image": "https://cf.geekdo-images.com/Vjy4oPIY0knUxVWoKt6o4g__previewthumb/img/s10Fp3x72le0t2oD-4uqVNARzs4=/fit-in/300x320/filters:strip_icc()/pic8419480.jpg"
+     "image": "https://cf.geekdo-images.com/Vjy4oPIY0knUxVWoKt6o4g__previewthumb/img/s10Fp3x72le0t2oD-4uqVNARzs4=/fit-in/300x320/filters:strip_icc()/pic8419480.jpg",
+     "have": true
     },
     {
      "id": "411861",
      "name": "The Witcher – Realms Fall",
-     "image": "https://cf.geekdo-images.com/TksQfRZfS3cVO5qO7kTNsw__previewthumb/img/24w57mT_pLBAg0wsgv8iUyU4_gY=/fit-in/300x320/filters:strip_icc()/pic8419452.jpg"
+     "image": "https://cf.geekdo-images.com/TksQfRZfS3cVO5qO7kTNsw__previewthumb/img/24w57mT_pLBAg0wsgv8iUyU4_gY=/fit-in/300x320/filters:strip_icc()/pic8419452.jpg",
+     "have": true
     },
     {
      "id": "425276",
-     "name": "Unmatched Adventures: Teenage Mutant Ninja Turtles",
-     "image": "https://cf.geekdo-images.com/MInoTd4lhv0tBwTePOZ3DQ__previewthumb/img/ob4GFcyPKzU0FZ5ExO8BuHCQVUc=/fit-in/300x320/filters:strip_icc()/pic9553060.jpg"
+     "name": "Adventures: Teenage Mutant Ninja Turtles",
+     "image": "https://cf.geekdo-images.com/MInoTd4lhv0tBwTePOZ3DQ__previewthumb/img/ob4GFcyPKzU0FZ5ExO8BuHCQVUc=/fit-in/300x320/filters:strip_icc()/pic9553060.jpg",
+     "have": true
     },
     {
      "id": "428308",
      "name": "Lee vs Ali",
-     "image": "https://cf.geekdo-images.com/0cKAx_d2KTNWMktH0EKmzg__previewthumb/img/iy50icgJG535NkCJfoTMMZSURIg=/fit-in/300x320/filters:strip_icc()/pic9258569.jpg"
+     "image": "https://cf.geekdo-images.com/0cKAx_d2KTNWMktH0EKmzg__previewthumb/img/iy50icgJG535NkCJfoTMMZSURIg=/fit-in/300x320/filters:strip_icc()/pic9258569.jpg",
+     "have": true
     },
     {
      "id": "429397",
-     "name": "Unmatched Adventures: Teenage Mutant Ninja Turtles – Shredder vs Krang",
+     "name": "Adventures: Teenage Mutant Ninja Turtles – Shredder vs Krang",
      "image": "https://cf.geekdo-images.com/d4wyxOxuRzVz1lrky-I7MA__previewthumb/img/bvA9WZ9L44R6O-c_Mlq5GJrvGHk=/fit-in/300x320/filters:strip_icc()/pic8897095.jpg"
     },
     {
      "id": "439765",
      "name": "Battle of Legends, Volume Three",
-     "image": "https://cf.geekdo-images.com/L1IaHLvM_Ii0IvixFFZm8g__previewthumb/img/RZsKtJt3KVrQ6h94UDrzPNjWCB0=/fit-in/300x320/filters:strip_icc()/pic8721897.jpg"
+     "image": "https://cf.geekdo-images.com/L1IaHLvM_Ii0IvixFFZm8g__previewthumb/img/RZsKtJt3KVrQ6h94UDrzPNjWCB0=/fit-in/300x320/filters:strip_icc()/pic8721897.jpg",
+     "have": true
+    },
+    {
+     "id": "451527",
+     "name": "Stars and Stripes",
+     "image": "https://cf.geekdo-images.com/qFcYoN5JBAu6AJSsy_7h3g__previewthumb/img/IEmhUqAycZJP5Bv6qphH93thvCM=/fit-in/300x320/filters:strip_icc()/pic9472155.jpg"
+    },
+    {
+     "id": "451703",
+     "name": "Hellboy",
+     "image": "https://cf.geekdo-images.com/wRdcRQLEpIrSPsKJvUb2dA__previewthumb/img/EWHpkcDDq4dAFgteBOQzwdwlJXo=/fit-in/300x320/filters:strip_icc()/pic9443515.jpg"
+    },
+    {
+     "id": "475970",
+     "name": "Once Upon a Time",
+     "image": "https://cf.geekdo-images.com/Vvp0sHLuPX20cblQXdJzTQ__previewthumb/img/huWAhgAVdZe5ZLMKnOfCYuHOn1g=/fit-in/300x320/filters:strip_icc()/pic9889535.jpg",
+     "year": 2027
+    },
+    {
+     "id": "475971",
+     "name": "Adventures: A Study in Terror",
+     "image": "https://cf.geekdo-images.com/zxVVmggfpHJpmnJY9j-k1w__previewthumb/img/7kn_r9OwMSpWvdCjyx_J0kF29o0=/fit-in/300x320/filters:strip_icc()/pic1657689.jpg",
+     "year": 2027
+    },
+    {
+     "id": "475972",
+     "name": "Slay the Spire",
+     "image": "https://cf.geekdo-images.com/zxVVmggfpHJpmnJY9j-k1w__previewthumb/img/7kn_r9OwMSpWvdCjyx_J0kF29o0=/fit-in/300x320/filters:strip_icc()/pic1657689.jpg",
+     "year": 2028
     }
    ]
   },
