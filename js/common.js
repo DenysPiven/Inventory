@@ -46,7 +46,7 @@ export function load(name) {
 export const SECTIONS = [
   { id: 'films', data: 'library', color: '#4a0b17', path: '', uk: 'Фільми', en: 'Movies' },
   { id: 'books', data: 'books', color: '#12284a', path: 'books/', uk: 'Книжки', en: 'Books' },
-  { id: 'games', data: 'games', color: '#0d4030', path: 'games/', uk: 'Настілки', en: 'Board games' },
+  { id: 'games', data: 'games', color: '#0d4030', path: 'boardgames/', uk: 'Настілки', en: 'Board games' },
   { id: 'videogames', data: 'videogames', color: '#101318', path: 'videogames/', uk: '<span>Відео</span>ігри', en: '<span>Video </span>games' },
   { id: 'music', data: 'music', color: '#e8ac22', path: 'music/', uk: 'Музика', en: 'Music' },
   { id: 'wishlist', data: 'wishlist', color: '#8fd8ce', path: 'wishlist/', uk: 'Вішліст', en: 'Wishlist' },

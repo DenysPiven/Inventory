@@ -4,7 +4,7 @@ My personal archive in sections, in Ukrainian and English:
 
 - **[Movies](https://denyspiven.github.io/Inventory/)**: every movie, series and anime I have watched, with dates, ratings, yearly stats and new seasons to catch up on.
 - **[Books](https://denyspiven.github.io/Inventory/books/)**: covers on a shelf, or spines as thick as the books, with my notes.
-- **[Board games](https://denyspiven.github.io/Inventory/games/)**: everything I have played, own or want, with prices and BoardGameGeek ratings.
+- **[Board games](https://denyspiven.github.io/Inventory/boardgames/)**: everything I have played, own or want, with prices and BoardGameGeek ratings.
 - **[Video games](https://denyspiven.github.io/Inventory/videogames/)**: hours and achievements, and a wall with a pixel for every game in the library.
 - **[Music](https://denyspiven.github.io/Inventory/music/)**: my favourite songs as records in their sleeves.
 - **[Wishlist](https://denyspiven.github.io/Inventory/wishlist/)**: presents and things to do together, opened with a password.

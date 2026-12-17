@@ -34,3 +34,8 @@ dialog > img { aspect-ratio: auto; max-height: 300px; object-fit: contain; objec
 .boxes img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: 6px; }
 .boxes small { display: block; margin-top: 3px; color: var(--subtitle); font-size: 12px; }
 .boxes .missing img { opacity: .55; }
+.filters .error { grid-column: 1 / -1; margin: -4px 0 0; color: #ffb4a2; font-size: 14px; }
+.filters .error:empty { display: none; }
+.filters input[aria-invalid=true] { border-color: #ffb4a2; }
+.selects label:last-of-type { grid-column: auto; }
+@media (min-width: 760px) { .selects { grid-template-columns: repeat(4, 1fr); } }
