@@ -6,7 +6,7 @@ const STRINGS = {
     sorts: { new: 'Спершу нові', rating: 'Рейтинг BGG', price: 'Спершу дорогі', cheap: 'Спершу дешеві', hard: 'Спершу складні', title: 'За назвою' },
     none: 'Такої гри в списку немає.', top: 'Мій топ 10', figures: 'У цифрах', min: 'хв', bestFor: 'найкраще',
     weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', added: 'У списку з', price: 'Ціна', time: 'Тривалість', players: 'Гравців', free: 'безкоштовно', bc: 'до н. е.',
-    isOwn: 'є в мене', isPlayed: 'грав', notPlayed: 'ще не грав', wished: 'у вішлісті', ownBadge: 'маю', close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру',
+    isOwn: 'є в мене', isPlayed: 'грав', notPlayed: 'ще не грав', wished: 'у вішлісті', boxes: (n) => `Мої коробки: ${n}`, ownBadge: 'маю', close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру',
     worth: 'Коштує моя колекція', wishWorth: 'Коштує вішліст', hundred: 'Зіграно з топ-100 BGG', average: 'Середній рейтинг BGG', dear: 'Найдорожчі в колекції', heavy: 'Найскладніші, у які грав', best: 'Найвищий рейтинг BGG', old: 'Найдавніші',
     updated: 'Оновлено', data: 'Рейтинги й коробки: BoardGameGeek. Ціни приблизні, з моєї таблиці.', failed: 'Список не завантажився. Онови сторінку.',
     game: { one: 'гра', few: 'гри', many: 'ігор', other: 'гри' },
@@ -16,7 +16,7 @@ const STRINGS = {
     sorts: { new: 'Newest first', rating: 'BGG rating', price: 'Most expensive first', cheap: 'Cheapest first', hard: 'Most complex first', title: 'By title' },
     none: 'No such game on the list.', top: 'My top 10', figures: 'In numbers', min: 'min', bestFor: 'best with',
     weight: 'Complexity', of5: 'of 5', rank: 'BGG rank', year: 'Year', added: 'On the list since', price: 'Price', time: 'Playing time', players: 'Players', free: 'free', bc: 'BC',
-    isOwn: 'I own it', isPlayed: 'played', notPlayed: 'not played yet', wished: 'on the wishlist', ownBadge: 'owned', close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game',
+    isOwn: 'I own it', isPlayed: 'played', notPlayed: 'not played yet', wished: 'on the wishlist', boxes: (n) => `My boxes: ${n}`, ownBadge: 'owned', close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game',
     worth: 'My collection costs', wishWorth: 'The wishlist costs', hundred: 'Played from the BGG top 100', average: 'Average BGG rating', dear: 'Most expensive I own', heavy: 'Most complex I have played', best: 'Highest on BGG', old: 'Oldest',
     updated: 'Updated', data: 'Ratings and boxes: BoardGameGeek. Prices are approximate, from my own sheet.', failed: 'The list did not load. Reload the page.',
     game: { one: 'game', other: 'games' },
@@ -32,7 +32,7 @@ const count = (n) => plural(n, t().game, state.lang);
 // 99 stands for an open range such as "4+".
 const span = ([a, b] = []) => (!a ? '' : b === 99 ? `${a}+` : a === b || !b ? `${a}` : `${a}–${b}`);
 const year = (y) => (y < 0 ? `${-y} ${t().bc}` : y);
-const is = { played: (g) => g.played, own: (g) => g.own, wish: (g) => g.wish && !g.own, all: () => true };
+const is = { played: (g) => g.played, own: (g) => g.own, wish: (g) => g.wish && !g.own, all: (g) => !g.wishOnly };
 const cost = (g) => (typeof g.price === 'number' ? g.price : 0);
 const money = (n) => `${num(n, state.lang)} ₴`;
 const price = (g) => (g.price === undefined ? '' : g.price === 0 ? t().free : typeof g.price === 'number' ? money(g.price) : state.lang === 'uk' ? g.price.toLowerCase() : PRICE_WORDS[g.price] ?? g.price);
@@ -47,7 +47,7 @@ const ORDERS = {
 };
 function selection() {
   const q = fold(state.q);
-  return data.games.filter((g) => (q ? fold(`${g.name} ${g.bgg ?? ''}`).includes(q) : is[state.show](g))).sort(ORDERS[state.sort]);
+  return data.games.filter((g) => (q && !g.wishOnly ? fold(`${g.name} ${g.bgg ?? ''}`).includes(q) : is[state.show](g))).sort(ORDERS[state.sort]);
 }
 
 const star = (g) => (g.rating ? `<b class="imdb" aria-label="BGG ${g.rating}">★ ${one(g.rating, state.lang)}</b>` : '');
@@ -100,6 +100,7 @@ function card(g) {
       <p class="scores">${star(g)}</p></div>
     <div class="info"><p class="hot">${status}</p>
       <ul>${facts.map(([k, v]) => `<li>${k}: <b>${esc(v)}</b></li>`).join('')}</ul>
+      ${g.boxes ? `<h3>${s.boxes(g.boxes.length)}</h3><div class="boxes">${g.boxes.map((b) => `<a href="https://boardgamegeek.com/boardgame/${b.id}" target="_blank" rel="noopener"><img src="${esc(b.image)}" alt="" loading="lazy"><span>${esc(b.name)}</span></a>`).join('')}</div>` : ''}
       <a class="button solid" href="${esc(g.url ?? `https://boardgamegeek.com/boardgame/${g.id}`)}" target="_blank" rel="noopener">${g.url ? s.other : s.link}</a></div>`;
 }
 
@@ -109,7 +110,7 @@ function render() {
   document.title = s.brand;
   $('#brand').textContent = s.brand;
   const total = (k) => data.games.filter(is[k]).length;
-  $('#tagline').textContent = `${count(data.games.length)}, ${s.played.toLowerCase()} ${total('played')}, ${s.own.toLowerCase()} ${total('own')}`;
+  $('#tagline').textContent = `${count(total('all'))}, ${s.played.toLowerCase()} ${total('played')}, ${s.own.toLowerCase()} ${total('own')}`;
   $('#main').innerHTML = `<section class="best"><h2>${s.top}</h2><div class="podium">${data.top.map((id, i) => tile(data.games.find((g) => g.id === id), `<i class="rank">${i + 1}</i>`)).join('')}</div></section>
     <form class="filters" id="filters">
       <div class="types" role="group">${Object.keys(is).map((k) => `<button type="button" data-show="${k}" aria-pressed="${state.show === k}">${s[k]}</button>`).join('')}</div>

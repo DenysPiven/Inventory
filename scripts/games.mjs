@@ -121,7 +121,7 @@ try {
     setPrice(game, row.B?.text);
   }
   for (const game of games) {
-    if (!listed.has(game)) game.played = true; // newer posts are written after a game
+    if (!listed.has(game) && !game.wishOnly) game.played = true; // newer posts are written after a game
     delete game.wish;
   }
   for (const row of sheet.Wishlist.slice(1)) {
