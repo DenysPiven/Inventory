@@ -271,15 +271,6 @@
   "en": "Air purifier"
  },
  {
-  "id": "e_photo",
-  "title": "Професійна фотосесія",
-  "group": "life",
-  "photo": true,
-  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Photograph_of_a_Photographer.jpg/960px-Photograph_of_a_Photographer.jpg",
-  "en": "Professional photo shoot",
-  "credit": "https://commons.wikimedia.org/wiki/File:Photograph_of_a_Photographer.jpg"
- },
- {
   "id": "plants",
   "title": "LEGO Щасливі рослини",
   "group": "things",
@@ -314,15 +305,6 @@
   "link": "https://prom.ua/ua/m1080008134476233409-aromadifuzor-uvlazhnitel-vozduha.html",
   "img": "https://images.prom.ua/6868992366_w640_h640_aromadifuzor-uvlazhnitel-vozduha.jpg",
   "en": "Fireplace aroma diffuser"
- },
- {
-  "id": "e_skating",
-  "title": "Ковзанка",
-  "group": "life",
-  "photo": true,
-  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Rockefeller-ice.jpg/960px-Rockefeller-ice.jpg",
-  "en": "Ice skating",
-  "credit": "https://commons.wikimedia.org/wiki/File:Rockefeller-ice.jpg"
  },
  {
   "id": "vinyl",
