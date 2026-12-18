@@ -2,14 +2,14 @@ import { $, esc, load, num, on, one, plural, renderSections, savedLang, saveLang
 
 const STRINGS = {
   uk: {
-    brand: 'Вішліст', tagline: 'Обери, що подарувати або зробити разом', search: 'Назва', password: 'Пароль', open: 'Відкрити', wrong: 'Пароль не підходить.',
+    brand: 'Вішліст', tagline: 'Обери, що подарувати або зробити разом', search: 'Назва',
     types: { all: 'Усе', things: 'Речі', games: 'Настілки', life: 'Враження' }, budget: 'Бюджет', any: 'Будь-який', upTo: 'до', sort: 'Порядок',
     sorts: { rating: 'За рейтингом BGG', dear: 'Спершу дорожчі', cheap: 'Спершу дешевші', mixed: 'Упереміш' }, none: 'Для вражень ціни ще немає. Вибери будь-який бюджет.',
     buy: 'Де купити', more: 'Докладніше', bgg: 'Відкрити на BoardGameGeek', photo: 'Фото та ліцензія: Вікісховище', close: 'Закрити',
     prices: 'Ціни станом на 17 грудня 2026 року.', failed: 'Список не завантажився. Онови сторінку.', wish: { one: 'бажання', few: 'бажання', many: 'бажань', other: 'бажання' },
   },
   en: {
-    brand: 'Wishlist', tagline: 'Pick a present or something to do together', search: 'Title', password: 'Password', open: 'Open', wrong: 'That password does not fit.',
+    brand: 'Wishlist', tagline: 'Pick a present or something to do together', search: 'Title',
     types: { all: 'All', things: 'Things', games: 'Board games', life: 'Experiences' }, budget: 'Budget', any: 'Any', upTo: 'up to', sort: 'Order',
     sorts: { rating: 'By BGG rating', dear: 'Dearest first', cheap: 'Cheapest first', mixed: 'Mixed' }, none: 'Experiences have no prices yet. Choose any budget.',
     buy: 'Where to buy', more: 'Read more', bgg: 'Open on BoardGameGeek', photo: 'Photo and licence: Wikimedia Commons', close: 'Close',
@@ -17,9 +17,7 @@ const STRINGS = {
   },
 };
 const BOW = `<svg class="bow" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#b3122f" d="M-900 88h3000v36H-900z"/><path fill="#d4304c" d="M-900 94h3000v5H-900z"/><g class="loop"><path fill="#960f27" d="M590 110 520 205l34-6 14 10 46-92zM610 110l70 95-34-6-14 10-46-92z"/><path fill="#b3122f" d="M600 105C560 30 470 0 448 40c-18 34 6 100 34 104 40 6 90-16 118-39zM600 105c40-75 130-105 152-65 18 34-6 100-34 104-40 6-90-16-118-39z"/><path fill="#7a0b1f" d="M590 103c-40-38-88-58-104-40-12 15 2 48 18 50 26 3 62-2 86-10zM610 103c40-38 88-58 104-40 12 15-2 48-18 50-26 3-62-2-86-10z"/><rect x="578" y="80" width="44" height="50" rx="10" fill="#d4304c"/></g></svg>`;
-const KEY = 'wishlist-password';
 const state = { lang: savedLang(), type: 'all', budget: '', sort: 'dear', q: '' };
-let locked;
 let personal;
 let wishes;
 const t = () => STRINGS[state.lang];
@@ -36,15 +34,6 @@ async function boardGames() {
   }));
 }
 
-const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
-async function unlock(password) {
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(locked.salt), iterations: locked.iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  const body = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(locked.iv) }, key, bytes(locked.body));
-  return JSON.parse(new TextDecoder().decode(body));
-}
-const remembered = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-const remember = (password) => { try { localStorage.setItem(KEY, password); } catch { /* storage can be unavailable */ } };
 
 const ORDERS = {
   rating: (a, b) => (b.rating ?? 0) - (a.rating ?? 0),
@@ -84,11 +73,7 @@ function render() {
   $('#tagline').textContent = s.tagline;
   $('#reel').innerHTML = BOW;
   $('#footer').innerHTML = `${wishes ? `<p>${s.prices}</p>` : ''}${moreProjects(state.lang)}`;
-  if (!wishes) {
-    $('#main').innerHTML = `<form class="lock" id="lock"><label for="password">${s.password}</label>
-      <div><input id="password" type="password" inputmode="numeric" autocomplete="off" required><button class="button solid">${s.open}</button></div><p id="wrong" role="alert"></p></form>`;
-    return;
-  }
+  if (!wishes) return;
   const options = (items, now) => items.map(([k, text]) => `<option value="${k}"${k === now ? ' selected' : ''}>${text}</option>`).join('');
   $('#main').innerHTML = `<form class="filters" id="filters">
       <div class="types" role="group">${Object.entries(s.types).map(([k, text]) => `<button type="button" data-type="${k}" aria-pressed="${state.type === k}">${text}</button>`).join('')}</div>
@@ -136,34 +121,19 @@ export async function start() {
     state[e.target.name] = e.target.value;
     results();
   });
-  on('submit', async (e) => {
-    if (e.target.id === 'filters') e.preventDefault();
-    if (e.target.id !== 'lock') return;
+  on('submit', (e) => {
+    if (e.target.id !== 'filters') return;
     e.preventDefault();
-    const button = $('button', e.target);
-    const password = $('#password').value.trim();
-    button.disabled = true;
-    $('#wrong').textContent = '';
-    try {
-      const list = await unlock(password);
-      remember(password);
-      if (e.target.isConnected) await show(list);
-    } catch {
-      if (e.target.isConnected) $('#wrong').textContent = t().wrong;
-    }
-    button.disabled = false;
+    document.activeElement.blur();
   });
 
   try {
-    locked ??= await load('wishlist');
+    personal ??= await load('wishlist');
   } catch (err) {
     console.error(err);
     render();
     $('#main').innerHTML = `<p class="empty">${t().failed}</p>`;
     return;
   }
-  const saved = remembered();
-  if (!personal && saved) personal = await unlock(saved).catch(() => undefined);
-  if (personal) await show(personal);
-  else render();
+  await show(personal);
 }
