@@ -32,7 +32,7 @@ Every section has its own page, but the menu swaps them in place (`js/main.js`),
 
 - `data/books.json` and `data/games.json` hold everything the sections show, including the channel and the last imported post.
 - A book post is `Title - Author`; text after an empty line becomes my note. In a list, `-` is a book still to read, and it moves to the shelf when the post is edited to `+`.
-- A board game post needs a BoardGameGeek link or a `Жанр:` line. Which games are owned, played or wanted is read from the colours of a Google Sheet (green is yes, red is no); the script never writes to it. Prices in hryvnias come from the same sheet. A game without a BoardGameGeek page keeps the photo from its post. `aliases` in `data/games.json` links sheet titles that are spelled differently. A game added by hand with `wishOnly` appears only on the wishlist, and `boxes` lists the boxes of a game with many sets.
+- A board game post needs a BoardGameGeek link or a `Жанр:` line. Which games are owned, played or wanted is read from the colours of a Google Sheet (green is yes, red is no); this script never writes to it and finds the columns by their titles. New games are added to the sheet once a week by an Apps Script inside it. Prices in hryvnias come from the same sheet. A game without a BoardGameGeek page keeps the photo from its post. `aliases` in `data/games.json` links sheet titles that are spelled differently. A game added by hand with `wishOnly` appears only on the wishlist, and `boxes` lists the boxes of a game with many sets.
 - `scripts/books.mjs` uses Goodreads, `scripts/games.mjs` uses BoardGameGeek. Neither needs a key.
 
 ## Movies

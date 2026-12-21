@@ -108,6 +108,11 @@ try {
     const price = text.match(/^\d+/)?.[0] ?? text;
     game.price = price === '' ? undefined : /^\d/.test(price) ? Number(price) : price;
   };
+  // Columns are found by their titles, so they can be moved or removed.
+  const columns = (rows) => Object.fromEntries(Object.entries(rows[0]).map(([letter, cell]) => [cell.text, letter]));
+  const main = columns(sheet.Games);
+  if (!main.Own || !main.Played) throw new Error('no Own or Played column');
+  const wanted = columns(sheet.Wishlist);
   const listed = new Set();
   for (const row of sheet.Games.slice(1)) {
     const game = find(row.A.text);
@@ -116,9 +121,9 @@ try {
       continue;
     }
     listed.add(game);
-    game.own = green(row.F) || undefined;
-    game.played = green(row.G) || undefined;
-    setPrice(game, row.B?.text);
+    game.own = green(row[main.Own]) || undefined;
+    game.played = green(row[main.Played]) || undefined;
+    setPrice(game, row[main['Ціна (грн)']]?.text);
   }
   for (const game of games) {
     if (!listed.has(game) && !game.wishOnly) game.played = true; // newer posts are written after a game
@@ -127,8 +132,8 @@ try {
   for (const row of sheet.Wishlist.slice(1)) {
     const game = find(row.A.text);
     if (!game) continue;
-    game.wish = Number(row.F?.text) || 1;
-    if (game.price === undefined) setPrice(game, row.B?.text);
+    game.wish = Number(row[wanted.Rating]?.text) || 1;
+    if (game.price === undefined) setPrice(game, row[wanted['Ціна (грн)']]?.text);
   }
   state.top = sheet['My Top 10'].slice(1).map((row) => find(row.B.text)?.id).filter(Boolean);
 } catch (err) {
