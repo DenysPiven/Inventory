@@ -1,6 +1,6 @@
 {
  "channel": "BoardGamesDP",
- "lastId": 372,
+ "lastId": 373,
  "sheet": "1yBBgPMi_hLSuXr6w9Hrp9aC8QxbmMwyHGi9jPvNoCjA",
  "updated": "2026-12-21",
  "aliases": {
@@ -6087,7 +6087,33 @@
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 2600
+  },
+  {
+   "id": "434654",
+   "name": "Toy Battle",
+   "added": "2026-12-21",
+   "bgg": "Toy Battle",
+   "year": 2025,
+   "players": [
+    2,
+    2
+   ],
+   "time": [
+    15,
+    15
+   ],
+   "image": "https://cf.geekdo-images.com/GuhpuTKFteZEIhPTFvEpJw__previewthumb/img/7q5Vv5tU8si9v3ueQRHXpOM5OgA=/fit-in/300x320/filters:strip_icc()/pic8589750.jpg",
+   "rating": 7.8,
+   "weight": 1.5,
+   "rank": 237,
+   "best": [
+    2,
+    2
+   ],
+   "played": true,
+   "price": 1275
   }
  ]
 }
