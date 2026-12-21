@@ -1,4 +1,5 @@
 // Imports board games from the Telegram channel, their state from the Google Sheet and details from BoardGameGeek.
+// With FULL=1 the details of all the games are refreshed, not only of the new ones.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fetchPost, fetchPosts } from './channel.mjs';
 import { readSheet } from './sheet.mjs';
@@ -83,6 +84,7 @@ for (const game of games) {
     if (!game.image) await savePhoto(game).catch((err) => problems.push(err.message));
     continue;
   }
+  if (game.bgg && !process.env.FULL) continue;
   try {
     await refresh(game);
   } catch (err) {

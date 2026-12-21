@@ -1,6 +1,7 @@
 // Matches my favourite songs with YouTube Music: covers, albums and public play counts.
 // Run on my computer to pick up new files: node scripts/music.mjs "<folder with songs>"
-// Subfolders are never read. Without a folder only the saved songs are refreshed.
+// Subfolders are never read. Without a folder only the addresses of the previews are refreshed.
+// With FULL=1 the covers and play counts of all the songs are refreshed too.
 import { execFile } from 'node:child_process';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
@@ -147,6 +148,7 @@ if (folder) {
 let failed = 0;
 for (const song of state.songs) {
   if (song.skip) continue; // not on YouTube Music
+  if (song.id && !process.env.FULL) continue;
   try {
     const hit = await match(song);
     if (!hit) throw new Error('nothing found');

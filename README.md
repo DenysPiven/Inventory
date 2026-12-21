@@ -9,7 +9,7 @@ My personal archive in sections, in Ukrainian and English:
 - **[Music](https://denyspiven.github.io/Inventory/music/)**: my favourite songs as records in their sleeves.
 - **[Wishlist](https://denyspiven.github.io/Inventory/wishlist/)**: presents and things to do together.
 
-Movies, books and board games follow public Telegram channels. Everything updates itself once a week.
+Movies, books and board games follow public Telegram channels. New posts, new seasons and the sheet are checked once a week; ratings of the older books and board games and play counts of the songs once a month.
 
 Every section has its own page, but the menu swaps them in place (`js/main.js`), without reloading.
 
@@ -24,7 +24,7 @@ Every section has its own page, but the menu swaps them in place (`js/main.js`),
 ## Music
 
 - `node scripts/music.mjs "<folder>"` adds new songs from a folder of `Artist - Title.mp3` files and drops the removed ones. Subfolders are never read and no full songs are published.
-- Without a folder it refreshes covers and play counts from YouTube Music. Years come from MusicBrainz.
+- Without a folder it refreshes the addresses of the previews, and with `FULL=1` also covers and play counts from YouTube Music. Years come from MusicBrainz.
 - A record plays an official half-minute preview from Apple Music under the mouse or when it is opened. The files stay on their servers, except for a short excerpt in `music/previews/` of a song that has no preview anywhere; `apple` holds the id of the song there, `null` means it has no preview. `deezer` fills some of the gaps, and the rest play in a YouTube player over the sleeve or inside the card.
 - In `data/music.json`, `query` searches for a song under another name and `skip` marks one that YouTube Music does not have. Files listed in `hidden` stay off the site.
 
@@ -33,7 +33,7 @@ Every section has its own page, but the menu swaps them in place (`js/main.js`),
 - `data/books.json` and `data/games.json` hold everything the sections show, including the channel and the last imported post.
 - A book post is `Title - Author`; text after an empty line becomes my note. In a list, `-` is a book still to read, and it moves to the shelf when the post is edited to `+`.
 - A board game post needs a BoardGameGeek link or a `Жанр:` line. Which games are owned, played or wanted is read from the colours of a Google Sheet (green is yes, red is no); this script never writes to it and finds the columns by their titles. New games are added to the sheet once a week by an Apps Script inside it. Prices in hryvnias come from the same sheet. A game without a BoardGameGeek page keeps the photo from its post. `aliases` in `data/games.json` links sheet titles that are spelled differently. A game added by hand with `wishOnly` appears only on the wishlist, and `boxes` lists the boxes of a game with many sets.
-- `scripts/books.mjs` uses Goodreads, `scripts/games.mjs` uses BoardGameGeek. Neither needs a key.
+- `scripts/books.mjs` uses Goodreads, `scripts/games.mjs` uses BoardGameGeek. Neither needs a key. They load details only for new entries; `FULL=1` refreshes everything.
 
 ## Movies
 
@@ -62,7 +62,7 @@ Use the original or English title and the release year. The full syntax (partial
 - `data/overrides.json` fixes individual titles by IMDb id: `uk`, `en`, `runtime`, `ignoreSeasons`, `skip` (hide a sequel), `next` (ids of sequels Wikidata does not link).
 - `data/telegram.json` holds the channel and the last imported post.
 - `data/library.json` is generated and is the only data file the site loads.
-- A GitHub Action imports new posts and rebuilds everything once a week and after each push, so new seasons appear without any work.
+- A GitHub Action imports new posts and rebuilds the library once a week and after each push, so new seasons appear without any work. On the first Monday of a month, or when started by hand with `full`, it also refreshes all books, board games and songs.
 
 ## Development
 

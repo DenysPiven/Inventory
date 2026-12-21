@@ -1,4 +1,5 @@
-// Imports new posts of the Telegram channel into data/books.json and refreshes ratings from Goodreads.
+// Imports new posts of the Telegram channel into data/books.json and takes their details from Goodreads.
+// With FULL=1 the details of all the books are refreshed, not only of the new ones.
 import { readFile, writeFile, appendFile } from 'node:fs/promises';
 import { fetchPosts, fetchPost } from './channel.mjs';
 import { findBook, fetchBook } from './goodreads.mjs';
@@ -120,7 +121,7 @@ try {
 let failed = 0;
 let inRow = 0;
 for (const book of books) {
-  if (!/^\d+$/.test(book.id)) continue;
+  if (!/^\d+$/.test(book.id) || (book.genres && !process.env.FULL)) continue;
   try {
     const info = await fetchBook(book.id);
     for (const key of ['year', 'pages', 'rating', 'cover', 'kind', 'genres']) {

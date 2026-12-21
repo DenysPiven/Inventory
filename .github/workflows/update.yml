@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '17 5 * * 1'
   workflow_dispatch:
+    inputs:
+      full:
+        description: Refresh the details of all books, board games and songs
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,12 +42,15 @@ jobs:
       - name: Update books, board games, Steam and music
         if: github.event_name != 'push'
         run: |
+          # Old books, board games and songs hardly change, so they are refreshed on the first Monday of a month.
+          if [ "$ASKED_FULL" = true ] || { [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date +%-d)" -le 7 ]; }; then export FULL=1; fi
           node scripts/books.mjs
           node scripts/games.mjs
           node scripts/steam.mjs
           node scripts/moregames.mjs
           node scripts/music.mjs
         env:
+          ASKED_FULL: ${{ inputs.full }}
           STEAM_KEY: ${{ secrets.STEAM_KEY }}
           REVIEW_FILE: ${{ runner.temp }}/review.md
       - name: Save the refreshed data
