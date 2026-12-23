@@ -9,6 +9,7 @@
 .hero { padding-bottom: 20px; background: radial-gradient(120% 90% at 50% 0, #17614a, transparent 70%); }
 h1 { font-size: clamp(50px, 15vw, 180px); text-shadow: 0 4px 0 #06201a; padding-top: 18px; }
 #tagline { text-shadow: none; }
+.collection { display: inline-flex; align-items: center; min-height: 44px; color: var(--subtitle); font-size: 18px; font-weight: 600; text-underline-offset: 4px; }
 main { padding-top: 4px; }
 
 .types button { font-size: 16px; padding: 0 2px; }

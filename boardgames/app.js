@@ -6,7 +6,7 @@ const STRINGS = {
     sorts: { rating: 'Рейтинг BGG', new: 'Спершу нові', price: 'Спершу дорогі', cheap: 'Спершу дешеві', hard: 'Спершу складні', title: 'За назвою' },
     none: 'Такої гри в списку немає.', top: 'Мій топ 10', figures: 'У цифрах', min: 'хв', bestFor: 'найкраще',
     weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', added: 'У списку з', price: 'Ціна', time: 'Тривалість', players: 'Гравців', free: 'безкоштовно', bc: 'до н. е.',
-    isOwn: 'є в мене', isPlayed: 'грав', notPlayed: 'ще не грав', wished: 'у вішлісті', boxes: (n) => `Мої коробки: ${n}`, noBoxes: (n) => `Чого ще немає: ${n}`, custom: 'кастом', soon: (y) => `вийде у ${y}`, ownBadge: 'маю', close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру',
+    isOwn: 'є в мене', isPlayed: 'грав', notPlayed: 'ще не грав', wished: 'у вішлісті', boxes: (n) => `Мої коробки: ${n}`, noBoxes: (n) => `Чого ще немає: ${n}`, custom: 'кастом', soon: (y) => `вийде у ${y}`, ownBadge: 'маю', close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру', collection: 'Моя колекція на BGG',
     worth: 'Коштує моя колекція', wishWorth: 'Коштує вішліст', hundred: 'Зіграно з топ-100 BGG', average: 'Середній рейтинг BGG', dear: 'Найдорожчі в колекції', heavy: 'Найскладніші, у які грав', best: 'Найвищий рейтинг BGG', old: 'Найдавніші',
     updated: 'Оновлено', data: 'Рейтинги й коробки: BoardGameGeek. Ціни приблизні, з моєї таблиці.', failed: 'Список не завантажився. Онови сторінку.',
     game: { one: 'гра', few: 'гри', many: 'ігор', other: 'гри' },
@@ -16,7 +16,7 @@ const STRINGS = {
     sorts: { rating: 'BGG rating', new: 'Newest first', price: 'Most expensive first', cheap: 'Cheapest first', hard: 'Most complex first', title: 'By title' },
     none: 'No such game on the list.', top: 'My top 10', figures: 'In numbers', min: 'min', bestFor: 'best with',
     weight: 'Complexity', of5: 'of 5', rank: 'BGG rank', year: 'Year', added: 'On the list since', price: 'Price', time: 'Playing time', players: 'Players', free: 'free', bc: 'BC',
-    isOwn: 'I own it', isPlayed: 'played', notPlayed: 'not played yet', wished: 'on the wishlist', boxes: (n) => `My boxes: ${n}`, noBoxes: (n) => `Not mine yet: ${n}`, custom: 'custom', soon: (y) => `out in ${y}`, ownBadge: 'owned', close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game',
+    isOwn: 'I own it', isPlayed: 'played', notPlayed: 'not played yet', wished: 'on the wishlist', boxes: (n) => `My boxes: ${n}`, noBoxes: (n) => `Not mine yet: ${n}`, custom: 'custom', soon: (y) => `out in ${y}`, ownBadge: 'owned', close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game', collection: 'My collection on BGG',
     worth: 'My collection costs', wishWorth: 'The wishlist costs', hundred: 'Played from the BGG top 100', average: 'Average BGG rating', dear: 'Most expensive I own', heavy: 'Most complex I have played', best: 'Highest on BGG', old: 'Oldest',
     updated: 'Updated', data: 'Ratings and boxes: BoardGameGeek. Prices are approximate, from my own sheet.', failed: 'The list did not load. Reload the page.',
     game: { one: 'game', other: 'games' },
@@ -26,6 +26,7 @@ const STRINGS = {
 const PRICE_WORDS = { 'Безцінно': 'priceless', 'Всі гроші': 'all the money' };
 
 const state = { lang: savedLang(), show: 'all', sort: 'rating', q: '', budget: '' };
+const COLLECTION = 'https://boardgamegeek.com/collection/user/PivDen2000?subtype=boardgame&ff=1';
 const BUDGETS = [300, 500, 1000, 1500, 2000, 3000, 5000];
 let data;
 const t = () => STRINGS[state.lang];
@@ -63,9 +64,11 @@ const tile = (g, badge = '') => `<a class="tile" href="#${g.id}">
 const sortOptions = () => Object.entries(t().sorts).map(([k, text]) => `<option value="${k}"${state.sort === k ? ' selected' : ''}>${text}</option>`).join('');
 const badge = (g) => (state.show !== 'own' && g.own ? `<i class="home">${t().ownBadge}</i>` : '');
 
+const collectionLink = (filter = '') => `<a class="collection" href="${esc(COLLECTION + filter)}" target="_blank" rel="noopener">${t().collection} ↗</a>`;
+
 function results() {
   const list = selection();
-  $('#results').innerHTML = `<div class="total">${count(list.length)}</div>
+  $('#results').innerHTML = `<div class="total">${count(list.length)}${state.show === 'own' ? collectionLink('&own=1') : ''}</div>
     ${list.length ? `<div class="grid">${list.map((g) => tile(g, badge(g))).join('')}</div>` : `<p class="empty">${t().none}</p>`}`;
 }
 
@@ -128,7 +131,7 @@ function render() {
   document.title = s.brand;
   $('#brand').textContent = s.brand;
   const total = (k) => data.games.filter(is[k]).length;
-  $('#tagline').textContent = `${count(total('all'))}, ${s.played.toLowerCase()} ${total('played')}, ${s.own.toLowerCase()} ${total('own')}`;
+  $('#tagline').innerHTML = `${count(total('all'))}, ${s.played.toLowerCase()} ${total('played')}, ${s.own.toLowerCase()} ${total('own')}<br>${collectionLink()}`;
   $('#main').innerHTML = `<section class="best"><h2>${s.top}</h2><div class="podium">${data.top.map((id, i) => tile(data.games.find((g) => g.id === id), `<i class="rank">${i + 1}</i>`)).join('')}</div></section>
     <form class="filters" id="filters">
       <div class="types" role="group">${Object.entries(s.shows).map(([k, text]) => `<button type="button" data-show="${k}" aria-pressed="${state.show === k}">${text}</button>`).join('')}</div>
