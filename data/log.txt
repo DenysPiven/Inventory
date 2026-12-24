@@ -13,6 +13,45 @@
 //   > english || українська note for the line above
 
 # 2017
+The Shawshank Redemption (1994) tt0111161
+Forrest Gump (1994) tt0109830
+The Green Mile (1999) tt0120689
+The Lion King (1994) tt0110357
+Fullmetal Alchemist (2003) tt0421357 S1
+WALL·E (2008) tt0910970
+Up (2009) tt1049413
+Finding Nemo (2003) tt0266543
+Die Hard (1988) tt0095016
+SpongeBob SquarePants (1999) tt0206512 S1-10
+Mad Max: Fury Road (2015) tt1392190
+Ratatouille (2007) tt0382932
+Inside Out (2015) tt2096673
+The Iron Giant (1999) tt0129167
+The Revenant (2015) tt1663202
+The Incredibles (2004) tt0317705
+Zootopia (2016) tt2948356
+Beauty and the Beast (1991) tt0101414
+Avatar (2009) tt0499549
+The Nightmare Before Christmas (1993) tt0107688
+Home Alone (1990) tt0099785
+The Curious Case of Benjamin Button (2008) tt0421715
+The Hateful Eight (2015) tt3460252
+Edward Scissorhands (1990) tt0099487
+Big Hero 6 (2014) tt2245084
+Ghostbusters (1984) tt0087332
+Cowboy Bebop: The Movie (2001) tt0275277
+Ocean's Eleven (2001) tt0240772
+Tangled (2010) tt0398286
+Lost in Translation (2003) tt0335266
+Wreck-It Ralph (2012) tt1772341
+Mulan (1998) tt0120762
+Moana (2016) tt3521164
+The Little Mermaid (1989) tt0097757
+Ice Age (2002) tt0268380
+Frozen (2013) tt2294629
+Hercules (1997) tt0119282
+Tarzan (1999) tt0120855
+The Polar Express (2004) tt0338348
 Harry Potter and the Order of the Phoenix (2007) tt0373889
 Harry Potter and the Half-Blood Prince (2009) tt0417741
 Harry Potter and the Deathly Hallows: Part 1 (2010) tt0926084
@@ -1283,6 +1322,9 @@ The Reincarnation of the Strongest Exorcist in Another World (2023) S1
 // Seen, but the exact date is unknown (from checklists posted in August 2026).
 // A title that also has a dated entry above is not counted again.
 # undated
+Demon Slayer: Kimetsu no Yaiba - The Movie: Mugen Train (2020) tt11032374
+Toy Story 4 (2019) tt1979376
+Toy Story 5 (2026) tt29355505
 Iron Man (2008)
 The Incredible Hulk (2008)
 Iron Man 2 (2010)

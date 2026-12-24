@@ -3,7 +3,7 @@ import { $, LOCALES, esc, fold, load, on, renderSections, savedLang, saveLang, m
 
 
 const FILTERS = { q: '', type: 'all', year: '', genre: '', sort: 'recent', months: false };
-const REC_FILTERS = { recQ: '', recType: 'all', recGenre: '', recActor: '', recDecade: '' };
+const REC_FILTERS = { recQ: '', recType: 'all', recGenre: '', recActor: '', recDecade: '', recStudio: '' };
 const state = { lang: savedLang(), tab: 'library', statsYear: '', ...FILTERS, ...REC_FILTERS };
 let data;
 let byId;
@@ -243,7 +243,10 @@ const pickedText = () => data.recommendations.filter((x) => picks.has(x.id)).map
 
 // The long list from data/top.json loads after the page, the hand-picked one comes with the library.
 function addTop(top) {
-  for (const x of data.recommendations) x.actors = top.cast[x.id];
+  for (const x of data.recommendations) {
+    x.actors = top.cast[x.id];
+    if (x.genres.includes('Animation')) x.studio = top.studios?.[x.id];
+  }
   const known = new Set([...data.titles, ...data.recommendations].map((x) => x.id));
   for (const x of top.titles) {
     if (known.has(x.id)) continue;
@@ -274,6 +277,7 @@ function renderRecommendations() {
   const byName = (a, b) => a[1].localeCompare(b[1], state.lang);
   const genres = [...new Set(list.flatMap((x) => x.genres))].map((g) => [g, genreName(g, state.lang)]).sort(byName);
   const decades = [...new Set(list.map((x) => Math.floor(x.year / 10) * 10))].sort((a, b) => b - a).map((d) => [String(d), `${d}–${d + 9}`]);
+  const studios = [...new Set(list.map((x) => x.studio).filter(Boolean))].sort().map((name) => [name, `${name} (${list.filter((x) => x.studio === name).length})`]);
   const actors = (data.actors ?? []).map((a, i) => [String(i), a[state.lang], list.filter((x) => x.actors?.includes(i)).length])
     .filter((a) => a[2]).sort(byName).map(([i, name, n]) => [i, `${name} (${n})`]);
   $('#main').innerHTML = `<p class="hint picks-hint">${s.recommendationsHint}</p>
@@ -284,6 +288,7 @@ function renderRecommendations() {
         <label><span>${s.search}</span><input type="search" name="recQ" value="${esc(state.recQ)}" autocomplete="off" enterkeyhint="search"></label>
         ${select('recGenre', s.genre, [['', s.anyGenre], ...genres])}
         ${select('recDecade', s.decade, [['', s.anyDecade], ...decades])}
+        ${select('recStudio', s.studio, [['', s.anyStudio], ...studios])}
         ${select('recActor', s.actor, [['', s.anyActor], ...actors])}
       </div>
     </form>
@@ -299,6 +304,7 @@ function renderRecommended() {
     isType(x, state.recType) &&
     (!state.recGenre || x.genres.includes(state.recGenre)) &&
     (!state.recDecade || Math.floor(x.year / 10) * 10 === Number(state.recDecade)) &&
+    (!state.recStudio || x.studio === state.recStudio) &&
     (!state.recActor || x.actors?.includes(Number(state.recActor))) &&
     (!q || x.search.includes(q)));
   const make = (x) => `<div class="pick">${tile(x, `<span>${x.year}</span>${star(x.rating)}

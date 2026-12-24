@@ -61,7 +61,7 @@ Use the original or English title and the release year. The full syntax (partial
 - `data/matches.json` remembers each match, so it never changes by itself.
 - `data/overrides.json` fixes individual titles by IMDb id: `uk`, `en`, `runtime`, `ignoreSeasons`, `skip` (hide a sequel), `next` (ids of sequels Wikidata does not link).
 - `data/recommendations.json` lists suggestions for the Recommendations tab, with titles in three languages and a reason. A title disappears from the tab once it is in the log. Ticked titles are copied as text with their IMDb ids.
-- `data/top.json` adds about 1,000 best rated movies, 300 series and more movies of famous actors to the same tab, all released since 1980. `scripts/top.mjs` rebuilds it once a month; the numbers and the actors are at its top. `"skip": true` in `data/overrides.json` hides a title for good.
+- `data/top.json` adds about 1,000 best rated movies, 300 series, more movies of famous actors and all cartoons of Pixar, DreamWorks and Disney to the same tab, all released since 1980. `scripts/top.mjs` rebuilds it once a month; the numbers, actors and studios are at its top. `"skip": true` in `data/overrides.json` hides a title for good.
 - `data/telegram.json` holds the channel and the last imported post.
 - `data/library.json` is generated and is the only data file the site loads.
 - A GitHub Action imports new posts and rebuilds the library once a week and after each push, so new seasons appear without any work. On the first Monday of a month, or when started by hand with `full`, it also refreshes all books, board games and songs.

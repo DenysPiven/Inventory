@@ -384,6 +384,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BZjA0ODRjZWYtZjI5YS00ZDRlLWJmZjUtMjMxMDM1M2NiM2M3XkEyXkFqcGc@._V1_.jpg"
  },
+ "Avatar (2009) tt0499549": {
+  "id": "tt0499549",
+  "name": "Avatar",
+  "year": 2009,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMDEzMmQwZjctZWU2My00MWNlLWE0NjItMDJlYTRlNGJiZjcyXkEyXkFqcGc@._V1_.jpg"
+ },
  "Avatar: Seven Havens (2026) [series]": {
   "id": "tt35854736",
   "name": "Avatar: Seven Havens",
@@ -510,6 +517,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BZTJkYjdmYjYtOGMyNC00ZGU1LThkY2ItYTc1OTVlMmE2YWY1XkEyXkFqcGc@._V1_.jpg"
  },
+ "Beauty and the Beast (1991) tt0101414": {
+  "id": "tt0101414",
+  "name": "Beauty and the Beast",
+  "year": 1991,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BYTY3NDg2YzktYWFjZC00MTExLTlmZDctMGY3MWYzZTlkYTNiXkEyXkFqcGc@._V1_.jpg"
+ },
  "Beef (2023) [series]": {
   "id": "tt14403178",
   "name": "Beef",
@@ -523,6 +537,13 @@
   "year": 2015,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTAxOTQ0MjUzMzJeQTJeQWpwZ15BbWU4MDY0NTAxNzMx._V1_.jpg"
+ },
+ "Big Hero 6 (2014) tt2245084": {
+  "id": "tt2245084",
+  "name": "Big Hero 6",
+  "year": 2014,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BYjQ3YzUyOGQtNjdlYS00YmRhLWIyOWYtMGQ3YjkwMjJiYzRjXkEyXkFqcGc@._V1_.jpg"
  },
  "Billionaires' Bunker (2025) [series] tt31173096": {
   "id": "tt31173096",
@@ -923,6 +944,13 @@
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTU3ZTdiOGQtYmYwYy00OGM5LThmNjMtZGJmNTVlZjk1ZmEyXkEyXkFqcGc@._V1_.jpg"
  },
+ "Cowboy Bebop: The Movie (2001) tt0275277": {
+  "id": "tt0275277",
+  "name": "Cowboy Bebop: The Movie",
+  "year": 2001,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BM2VhZjk2MWMtZjc2OC00YzA4LWI0NzAtZGQ1YjVkOTk5YzVlXkEyXkFqcGc@._V1_.jpg"
+ },
  "Cruella (2021)": {
   "id": "tt3228774",
   "name": "Cruella",
@@ -1070,6 +1098,13 @@
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BMWU1OGEwNmQtNGM3MS00YTYyLThmYmMtN2FjYzQzNzNmNTE0XkEyXkFqcGc@._V1_.jpg"
  },
+ "Demon Slayer: Kimetsu no Yaiba - The Movie: Mugen Train (2020) tt11032374": {
+  "id": "tt11032374",
+  "name": "Demon Slayer: Kimetsu no Yaiba - The Movie: Mugen Train",
+  "year": 2020,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNzEzYjhkYTctMWNmZS00MTc5LWI4OWUtZjFkNzNkYTNkMTJlXkEyXkFqcGc@._V1_.jpg"
+ },
  "Despicable Me (2010)": {
   "id": "tt1323594",
   "name": "Despicable Me",
@@ -1132,6 +1167,13 @@
   "year": 2025,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BMWFmZDE2OTktOWY1Yi00ZTBiLWE3NWUtMzdmNTM1ZmQ0ZGQzXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Die Hard (1988) tt0095016": {
+  "id": "tt0095016",
+  "name": "Die Hard",
+  "year": 1988,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMGNlYmM1NmQtYWExMS00NmRjLTg5ZmEtMmYyYzJkMzljYWMxXkEyXkFqcGc@._V1_.jpg"
  },
  "Disenchantment (2018) [series]": {
   "id": "tt5363918",
@@ -1279,6 +1321,13 @@
   "year": 2014,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTc5OTk4MTM3M15BMl5BanBnXkFtZTgwODcxNjg3MDE@._V1_.jpg"
+ },
+ "Edward Scissorhands (1990) tt0099487": {
+  "id": "tt0099487",
+  "name": "Edward Scissorhands",
+  "year": 1990,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BODJhODczYjUtYzdkMy00Yjc4LTllNWMtZTQ3MDZlYWZjYWEzXkEyXkFqcGc@._V1_.jpg"
  },
  "Election Day (2007)": {
   "id": "tt1198196",
@@ -1574,6 +1623,13 @@
   "kind": "tvSpecial",
   "poster": "https://m.media-amazon.com/images/M/MV5BZTQ5MmFkMjItZjEyNC00Njk3LThmNWYtMzg2OThlMjNiMDhmXkEyXkFqcGc@._V1_.jpg"
  },
+ "Finding Nemo (2003) tt0266543": {
+  "id": "tt0266543",
+  "name": "Finding Nemo",
+  "year": 2003,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTc5NjExNTA5OV5BMl5BanBnXkFtZTYwMTQ0ODY2._V1_.jpg"
+ },
  "Five Nights at Freddy's (2023)": {
   "id": "tt4589218",
   "name": "Five Nights at Freddy's",
@@ -1616,6 +1672,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTUwODg2OTA4OF5BMl5BanBnXkFtZTgwOTE5MTE4MzE@._V1_.jpg"
  },
+ "Forrest Gump (1994) tt0109830": {
+  "id": "tt0109830",
+  "name": "Forrest Gump",
+  "year": 1994,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNDYwNzVjMTItZmU5YS00YjQ5LTljYjgtMjY2NDVmYWMyNWFmXkEyXkFqcGc@._V1_.jpg"
+ },
  "Foundation (2021) [series]": {
   "id": "tt0804484",
   "name": "Foundation",
@@ -1651,12 +1714,26 @@
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BZTI4ZGMxN2UtODlkYS00MTBjLWE1YzctYzc3NDViMGI0ZmJmXkEyXkFqcGc@._V1_.jpg"
  },
+ "Frozen (2013) tt2294629": {
+  "id": "tt2294629",
+  "name": "Frozen",
+  "year": 2013,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTQ1MjQwMTE5OF5BMl5BanBnXkFtZTgwNjk3MTcyMDE@._V1_.jpg"
+ },
  "Frozen II (2019)": {
   "id": "tt4520988",
   "name": "Frozen II",
   "year": 2019,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BZTE1YjlmZjctNjIwNi00NDQ0LTlmMzgtYWZkY2RkZTMwNTdmXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Fullmetal Alchemist (2003) [series] tt0421357": {
+  "id": "tt0421357",
+  "name": "Fullmetal Alchemist",
+  "year": 2003,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNDczZWMyMjEtZDI0ZS00YThjLWE2MjEtNTIxNmVmZDhkNDg5XkEyXkFqcGc@._V1_.jpg"
  },
  "Fullmetal Alchemist: Brotherhood (2009) [series]": {
   "id": "tt1355642",
@@ -1762,6 +1839,13 @@
   "year": 2017,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNzBkNjdjZTctNjdhOS00NmIyLTlkNjQtY2EwNGMwYmZjNTIxXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Ghostbusters (1984) tt0087332": {
+  "id": "tt0087332",
+  "name": "Ghostbusters",
+  "year": 1984,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BYWE0YzYxNDUtMjk2ZC00NTEyLWE1MjktNzFkMjdjOWEwNTcyXkEyXkFqcGc@._V1_.jpg"
  },
  "Ghostbusters: Afterlife (2021)": {
   "id": "tt4513678",
@@ -2050,6 +2134,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjA5NzgyMjc2Nl5BMl5BanBnXkFtZTcwOTU3MDI3MQ@@._V1_.jpg"
  },
+ "Hercules (1997) tt0119282": {
+  "id": "tt0119282",
+  "name": "Hercules",
+  "year": 1997,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMmUyZGY1ZjItMWYwZS00MjJjLTg1YzAtY2Q5OTA4MmFhYzFjXkEyXkFqcGc@._V1_.jpg"
+ },
  "Heretic (2024)": {
   "id": "tt28015403",
   "name": "Heretic",
@@ -2084,6 +2175,13 @@
   "year": 2005,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNzYyNzM2NzM2NF5BMl5BanBnXkFtZTcwNjg5NTQzMw@@._V1_.jpg"
+ },
+ "Home Alone (1990) tt0099785": {
+  "id": "tt0099785",
+  "name": "Home Alone",
+  "year": 1990,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNzNmNmQ2ZDEtMTc1MS00NjNiLThlMGUtZmQxNTg1Nzg5NWMzXkEyXkFqcGc@._V1_.jpg"
  },
  "Horton Hears a Who! (2008) tt0451079": {
   "id": "tt0451079",
@@ -2267,6 +2365,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BZDdhNTY3YTgtYmQwMC00MjM1LTgzYzMtMGM1N2E0NWM1NDlkXkEyXkFqcGc@._V1_.jpg"
  },
+ "Ice Age (2002) tt0268380": {
+  "id": "tt0268380",
+  "name": "Ice Age",
+  "year": 2002,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMDBlYzU2OGMtOGJjNi00ZGZjLWIwNjMtYzdiZjkwYWNjZDljXkEyXkFqcGc@._V1_.jpg"
+ },
  "Idiocracy (2006)": {
   "id": "tt0387808",
   "name": "Idiocracy",
@@ -2343,6 +2448,13 @@
   "year": 2022,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BYWZiYWUxZmMtOWI2Yi00MmMyLWFkYTQtN2VlNmE0N2Y0OWVjXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Inside Out (2015) tt2096673": {
+  "id": "tt2096673",
+  "name": "Inside Out",
+  "year": 2015,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BOTgxMDQwMDk0OF5BMl5BanBnXkFtZTgwNjU5OTg2NDE@._V1_.jpg"
  },
  "Inside Out 2 (2024)": {
   "id": "tt22022452",
@@ -2715,6 +2827,13 @@
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BZmZhY2ViYzYtMTQ0NS00NDcyLWIxZTYtMGUyODE0NDA0NmNkXkEyXkFqcGc@._V1_.jpg"
  },
+ "Lost in Translation (2003) tt0335266": {
+  "id": "tt0335266",
+  "name": "Lost in Translation",
+  "year": 2003,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTUxMzk0NDg1MV5BMl5BanBnXkFtZTgwNDg0NjkxMDI@._V1_.jpg"
+ },
  "Love and Monsters (2020)": {
   "id": "tt2222042",
   "name": "Love and Monsters",
@@ -2756,6 +2875,13 @@
   "year": 1994,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNGRkYTNhOWQtYmI0Ni00MjZhLWJmMzAtMTA2Mjg4NGNiNDU0XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Mad Max: Fury Road (2015) tt1392190": {
+  "id": "tt1392190",
+  "name": "Mad Max: Fury Road",
+  "year": 2015,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@._V1_.jpg"
  },
  "Madame Web (2024)": {
   "id": "tt11057302",
@@ -2932,6 +3058,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTAyODY4Njc4MjBeQTJeQWpwZ15BbWU4MDI0NTIzMDAy._V1_.jpg"
  },
+ "Moana (2016) tt3521164": {
+  "id": "tt3521164",
+  "name": "Moana",
+  "year": 2016,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjI4MzU5NTExNF5BMl5BanBnXkFtZTgwNzY1MTEwMDI@._V1_.jpg"
+ },
  "Moana 2 (2024)": {
   "id": "tt13622970",
   "name": "Moana 2",
@@ -3029,6 +3162,13 @@
   "year": 2022,
   "kind": "tvMiniSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BNzlkNjBmOWUtOTgzZS00OWIzLThkNWEtZTg5MGY2ODAyYzZjXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Mulan (1998) tt0120762": {
+  "id": "tt0120762",
+  "name": "Mulan",
+  "year": 1998,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BYzU0ZTQxZDktOGY0Yy00NjdiLTllNDItMTMzMjI1YjMyYjRhXkEyXkFqcGc@._V1_.jpg"
  },
  "Mune: Guardian of the Moon (2014)": {
   "id": "tt3858372",
@@ -3225,6 +3365,13 @@
   "year": 2018,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjAyNDEyMzc4Ml5BMl5BanBnXkFtZTgwMjEzNjM0NTM@._V1_.jpg"
+ },
+ "Ocean's Eleven (2001) tt0240772": {
+  "id": "tt0240772",
+  "name": "Ocean's Eleven",
+  "year": 2001,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMmNhZDkxYTgtMDM3ZC00NTQ3LWFjZTUtNzc1Y2QyNWZjNDRmXkEyXkFqcGc@._V1_.jpg"
  },
  "Oculus (2013)": {
   "id": "tt2388715",
@@ -3617,6 +3764,13 @@
   "year": 2018,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BZWRjNWY5YmItZTFkNS00ZjdiLWJiMWMtODFjYzk1NjU2MWU0XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Ratatouille (2007) tt0382932": {
+  "id": "tt0382932",
+  "name": "Ratatouille",
+  "year": 2007,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTMzODU0NTkxMF5BMl5BanBnXkFtZTcwMjQ4MzMzMw@@._V1_.jpg"
  },
  "Raya and the Last Dragon (2021)": {
   "id": "tt5109280",
@@ -4143,6 +4297,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNTZjNmVjMzAtZjg2Mi00MWNmLTk5NTItOTExZDYwNTE2YmExXkEyXkFqcGc@._V1_.jpg"
  },
+ "SpongeBob SquarePants (1999) [series] tt0206512": {
+  "id": "tt0206512",
+  "name": "SpongeBob SquarePants",
+  "year": 1999,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTY2NGUzMWItYjE3Zi00YWFiLTlmYzYtMjYwZjM3YWMxMDRiXkEyXkFqcGc@._V1_.jpg"
+ },
  "Spy x Family (2022) [series]": {
   "id": "tt13706018",
   "name": "Spy x Family",
@@ -4324,6 +4485,20 @@
   "year": 2018,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BM2VhYTg4M2MtMWJiNS00ZTExLWI4MTMtNjE1NTQ1ODA0MTJjXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Tangled (2010) tt0398286": {
+  "id": "tt0398286",
+  "name": "Tangled",
+  "year": 2010,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTAxNDYxMjg0MjNeQTJeQWpwZ15BbWU3MDcyNTk2OTM@._V1_.jpg"
+ },
+ "Tarzan (1999) tt0120855": {
+  "id": "tt0120855",
+  "name": "Tarzan",
+  "year": 1999,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZjM5OWM5NzktMTIzYy00OTk1LWIyYzAtYzBhNWY3NWQ2Y2Y0XkEyXkFqcGc@._V1_.jpg"
  },
  "Tau (2018)": {
   "id": "tt4357394",
@@ -4633,6 +4808,13 @@
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTlmYTc5NjYtYjU2Ny00NjA3LTliMWYtOTFlN2Y1OGQyNTllXkEyXkFqcGc@._V1_.jpg"
  },
+ "The Curious Case of Benjamin Button (2008) tt0421715": {
+  "id": "tt0421715",
+  "name": "The Curious Case of Benjamin Button",
+  "year": 2008,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BYjIyNDExOWItM2Y4ZC00NmY3LWFlN2ItYTJlZDQ1NTJlZTUwXkEyXkFqcGc@._V1_.jpg"
+ },
  "The Da Vinci Code (2006)": {
   "id": "tt0382625",
   "name": "The Da Vinci Code",
@@ -4829,6 +5011,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjI1NDYzNzY2Ml5BMl5BanBnXkFtZTgwODQwODczNTM@._V1_.jpg"
  },
+ "The Green Mile (1999) tt0120689": {
+  "id": "tt0120689",
+  "name": "The Green Mile",
+  "year": 1999,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTUxMzQyNjA5MF5BMl5BanBnXkFtZTYwOTU2NTY3._V1_.jpg"
+ },
  "The Guardians of the Galaxy Holiday Special (2022)": {
   "id": "tt13623136",
   "name": "The Guardians of the Galaxy Holiday Special",
@@ -4863,6 +5052,13 @@
   "year": 2013,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTA0NjE1MzMzODheQTJeQWpwZ15BbWU3MDY4MTQ3Mzk@._V1_.jpg"
+ },
+ "The Hateful Eight (2015) tt3460252": {
+  "id": "tt3460252",
+  "name": "The Hateful Eight",
+  "year": 2015,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjA1MTc1NTg5NV5BMl5BanBnXkFtZTgwOTM2MDEzNzE@._V1_.jpg"
  },
  "The Hexer (2001)": {
   "id": "tt0300657",
@@ -4983,6 +5179,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTUyNzk3MjA1OF5BMl5BanBnXkFtZTcwMTE1Njg2MQ@@._V1_.jpg"
  },
+ "The Incredibles (2004) tt0317705": {
+  "id": "tt0317705",
+  "name": "The Incredibles",
+  "year": 2004,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTY5OTU0OTc2NV5BMl5BanBnXkFtZTcwMzU4MDcyMQ@@._V1_.jpg"
+ },
  "The Intern (2015)": {
   "id": "tt2361509",
   "name": "The Intern",
@@ -5017,6 +5220,13 @@
   "year": 2020,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYTM3NDJhZWUtZWM1Yy00ODk4LThjNmMtNDg3OGYzMGM2OGYzXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Iron Giant (1999) tt0129167": {
+  "id": "tt0129167",
+  "name": "The Iron Giant",
+  "year": 1999,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BODM4ZjZjMGEtYmFiMy00MThjLWIzZjUtMDU0ODg1NTI2MzIwXkEyXkFqcGc@._V1_.jpg"
  },
  "The Island (2005)": {
   "id": "tt0399201",
@@ -5087,6 +5297,20 @@
   "year": 2014,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTg4MDk1ODExN15BMl5BanBnXkFtZTgwNzIyNjg3MDE@._V1_.jpg"
+ },
+ "The Lion King (1994) tt0110357": {
+  "id": "tt0110357",
+  "name": "The Lion King",
+  "year": 1994,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZGRiZDZhZjItM2M3ZC00Y2IyLTk3Y2MtMWY5YjliNDFkZTJlXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Little Mermaid (1989) tt0097757": {
+  "id": "tt0097757",
+  "name": "The Little Mermaid",
+  "year": 1989,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BOWMwYjFjMjUtODlhZS00NWNhLThhOTItNGRiYzgxNGQzMmE1XkEyXkFqcGc@._V1_.jpg"
  },
  "The Lord of the Rings: The Fellowship of the Ring (2001)": {
   "id": "tt0120737",
@@ -5221,6 +5445,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjA3NTY5ODI4OV5BMl5BanBnXkFtZTcwMjcxNzQ5Mw@@._V1_.jpg"
  },
+ "The Nightmare Before Christmas (1993) tt0107688": {
+  "id": "tt0107688",
+  "name": "The Nightmare Before Christmas",
+  "year": 1993,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNmYxOTAzZWYtOGI3Yi00ODc3LTk5ZjYtZTY0MzVkZTg3YmRiXkEyXkFqcGc@._V1_.jpg"
+ },
  "The Nines (2007)": {
   "id": "tt0810988",
   "name": "The Nines",
@@ -5297,6 +5528,13 @@
   "year": 2024,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNzI4YjkyODctMGJmNC00YjBjLTllNjAtNDkxNTJmZjg4MGZkXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Polar Express (2004) tt0338348": {
+  "id": "tt0338348",
+  "name": "The Polar Express",
+  "year": 2004,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTM1NTU0NTE4MV5BMl5BanBnXkFtZTcwMTQ0MjEzMw@@._V1_.jpg"
  },
  "The Prestige (2006) tt0482571": {
   "id": "tt0482571",
@@ -5396,6 +5634,13 @@
   "kind": "video",
   "poster": "https://m.media-amazon.com/images/M/MV5BYjg2YmZiYTUtY2YxYi00Y2EwLTg4MDktZGY2MzIyYzM5ODNkXkEyXkFqcGc@._V1_.jpg"
  },
+ "The Revenant (2015) tt1663202": {
+  "id": "tt1663202",
+  "name": "The Revenant",
+  "year": 2015,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BYTgwNmQzZDctMjNmOS00OTExLTkwM2UtNzJmOTJhODFjOTdlXkEyXkFqcGc@._V1_.jpg"
+ },
  "The Rookie (2018) [series]": {
   "id": "tt7587890",
   "name": "The Rookie",
@@ -5409,6 +5654,13 @@
   "year": 2013,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BODYwNDYxNDk1Nl5BMl5BanBnXkFtZTgwOTAwMTk2MDE@._V1_.jpg"
+ },
+ "The Shawshank Redemption (1994) tt0111161": {
+  "id": "tt0111161",
+  "name": "The Shawshank Redemption",
+  "year": 1994,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMDAyY2FhYjctNDc5OS00MDNlLThiMGUtY2UxYWVkNGY2ZjljXkEyXkFqcGc@._V1_.jpg"
  },
  "The Social Dilemma (2020)": {
   "id": "tt11464826",
@@ -5697,6 +5949,20 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTgxOTY4Mjc0MF5BMl5BanBnXkFtZTcwNTA4MDQyMw@@._V1_.jpg"
  },
+ "Toy Story 4 (2019) tt1979376": {
+  "id": "tt1979376",
+  "name": "Toy Story 4",
+  "year": 2019,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTYzMDM4NzkxOV5BMl5BanBnXkFtZTgwNzM1Mzg2NzM@._V1_.jpg"
+ },
+ "Toy Story 5 (2026) tt29355505": {
+  "id": "tt29355505",
+  "name": "Toy Story 5",
+  "year": 2026,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZTI1YTBiNmEtYWUxZi00YzFkLWIzNjMtMmZjMmY2NzM0ZWMzXkEyXkFqcGc@._V1_.jpg"
+ },
  "Transcendence (2014)": {
   "id": "tt2209764",
   "name": "Transcendence",
@@ -5802,6 +6068,13 @@
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BMmVmNmFmNGEtZjU3Yy00OGNjLWI2ZmUtNjI5YTkzYzg5MTBiXkEyXkFqcGc@._V1_.jpg"
  },
+ "Up (2009) tt1049413": {
+  "id": "tt1049413",
+  "name": "Up",
+  "year": 2009,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNmI1ZTc5MWMtMDYyOS00ZDc2LTkzOTAtNjQ4NWIxNjYyNDgzXkEyXkFqcGc@._V1_.jpg"
+ },
  "Up in the Air (2009)": {
   "id": "tt1193138",
   "name": "Up in the Air",
@@ -5878,6 +6151,13 @@
   "year": 2021,
   "kind": "tvMiniSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BNjA1MzlhOWEtYmQ1OC00MTUwLTliZDQtNGRlYmE4ZTVmMWQxXkEyXkFqcGc@._V1_.jpg"
+ },
+ "WALL·E (2008) tt0910970": {
+  "id": "tt0910970",
+  "name": "WALL·E",
+  "year": 2008,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjExMTg5OTU0NF5BMl5BanBnXkFtZTcwMjMxMzMzMw@@._V1_.jpg"
  },
  "Wall Street: Money Never Sleeps (2010)": {
   "id": "tt1027718",
@@ -5997,6 +6277,13 @@
   "year": 2020,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYTdkYjI0M2ItMmUxZi00YjU1LTgwM2ItODgxNDY0ODZhZDQzXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Wreck-It Ralph (2012) tt1772341": {
+  "id": "tt1772341",
+  "name": "Wreck-It Ralph",
+  "year": 2012,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNzMxNTExOTkyMF5BMl5BanBnXkFtZTcwMzEyNDc0OA@@._V1_.jpg"
  },
  "X-Men '97 (2024) [series]": {
   "id": "tt16026746",
@@ -6130,6 +6417,13 @@
   "year": 2018,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BNzA0NDI4NmYtYzFiMi00ZWNjLWIxYmMtOWIzYjZmZWFlOTBkXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Zootopia (2016) tt2948356": {
+  "id": "tt2948356",
+  "name": "Zootopia",
+  "year": 2016,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BOTMyMjEyNzIzMV5BMl5BanBnXkFtZTgwNzIyNjU0NzE@._V1_.jpg"
  },
  "iZombie (2015) [series]": {
   "id": "tt3501584",

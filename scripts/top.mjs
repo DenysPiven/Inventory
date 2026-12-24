@@ -18,6 +18,13 @@ const ACTORS = ['Leonardo DiCaprio', 'Brad Pitt', 'Tom Hanks', 'Johnny Depp', 'R
   'Scarlett Johansson', 'Natalie Portman', 'Margot Robbie', 'Emma Stone', 'Anne Hathaway', 'Kate Winslet', 'Meryl Streep', 'Jennifer Lawrence', 'Sandra Bullock',
   'Charlize Theron', 'Cate Blanchett', 'Julia Roberts', 'Angelina Jolie', 'Amy Adams'];
 
+// Every full-length cartoon of these studios is added, whatever its rating. A cartoon belongs to the first studio that matches. The ids are from Wikidata.
+const STUDIOS = {
+  Pixar: ['Q127552'],
+  DreamWorks: ['Q500088', 'Q533547', 'Q192557'],
+  Disney: ['Q1047410', 'Q2081339', 'Q1392453', 'Q191224', 'Q7414'],
+};
+
 const path = (name) => new URL(`../data/${name}`, import.meta.url);
 const readJson = async (name) => JSON.parse(await readFile(path(name), 'utf8'));
 
@@ -34,17 +41,22 @@ const picked = (await readJson('recommendations.json')).map((r) => r.id);
 const known = new Set([...library.titles.map((t) => t.id), ...picked, ...Object.keys(overrides).filter((id) => overrides[id].skip)]);
 
 const rated = new Map();
-for await (const [id, rating, votes] of rows('title.ratings')) if (Number(votes) >= 20000) rated.set(id, { rating: Number(rating), votes: Number(votes) });
+const studioOf = new Map();
+for (const [studio, items] of Object.entries(STUDIOS)) {
+  for (const r of await sparql(`SELECT DISTINCT ?imdb WHERE { VALUES ?s { ${items.map((q) => `wd:${q}`).join(' ')} } ?f wdt:P272 ?s; wdt:P345 ?imdb. }`)) if (!studioOf.has(r.imdb)) studioOf.set(r.imdb, studio);
+}
+for await (const [id, rating, votes] of rows('title.ratings')) if (Number(votes) >= (studioOf.has(id) ? 5000 : 20000)) rated.set(id, { rating: Number(rating), votes: Number(votes) });
 
 const all = [];
 for await (const [id, type, en, , adult, year, , runtime, genres] of rows('title.basics')) {
   const r = rated.get(id);
   const series = type === 'tvSeries' || type === 'tvMiniSeries';
-  if (!r || adult === '1' || !(series || type === 'movie') || known.has(id) || !(Number(year) >= SINCE)) continue;
+  const cartoon = studioOf.has(id) && /Animation/.test(genres) && Number(runtime) >= 40 && ['movie', 'video', 'tvMovie'].includes(type);
+  if (!r || adult === '1' || !(series || type === 'movie' || cartoon) || known.has(id) || !(Number(year) >= SINCE)) continue;
   // A high rating from few people counts for less, as in the IMDb Top 250.
   const [middle, weight] = series ? [7.5, 60000] : [6.9, 50000];
   const score = (r.votes * r.rating + weight * middle) / (r.votes + weight);
-  all.push({ id, en, year: Number(year), series: series || undefined, rating: r.rating, votes: r.votes, score, runtime: Number(runtime) || undefined, genres: genres === '\\N' ? [] : genres.split(',') });
+  all.push({ id, en, studio: cartoon ? studioOf.get(id) : undefined, year: Number(year), series: series || undefined, rating: r.rating, votes: r.votes, score, runtime: Number(runtime) || undefined, genres: genres === '\\N' ? [] : genres.split(',') });
 }
 all.sort((a, b) => b.score - a.score);
 
@@ -64,7 +76,7 @@ await pool(chunks(names, 15), 3, async (part) => {
 });
 
 const films = all.filter((x) => !x.series && x.votes >= 50000).slice(0, FILMS);
-const chosen = new Set([...films, ...all.filter((x) => x.series && x.votes >= 30000).slice(0, SERIES), ...all.filter((x) => !x.series && cast[x.id] && x.rating >= 6.5 && x.votes >= 30000)]);
+const chosen = new Set([...films, ...all.filter((x) => x.series && x.votes >= 30000).slice(0, SERIES), ...all.filter((x) => !x.series && cast[x.id] && x.rating >= 6.5 && x.votes >= 30000), ...all.filter((x) => x.studio)]);
 const ids = [...chosen].map((x) => x.id);
 
 const [ukTitles, ruTitles, origin] = [{}, {}, {}];
@@ -81,5 +93,5 @@ const titles = [...chosen].map(({ votes, score, ...x }) => {
   return { ...x, uk: overrides[x.id]?.uk ?? clean(ukTitles[x.id]), ru: clean(ruTitles[x.id]), anime: anime || undefined, actors: cast[x.id] };
 });
 const pickedCast = Object.fromEntries(picked.filter((id) => cast[id]).map((id) => [id, cast[id]]));
-await writeFile(path('top.json'), JSON.stringify({ actors: names.map(({ en, uk }) => ({ en, uk })), cast: pickedCast, titles }).replaceAll('{"id"', '\n{"id"') + '\n');
+await writeFile(path('top.json'), JSON.stringify({ actors: names.map(({ en, uk }) => ({ en, uk })), cast: pickedCast, studios: Object.fromEntries(picked.filter((id) => studioOf.has(id)).map((id) => [id, studioOf.get(id)])), titles }).replaceAll('{"id"', '\n{"id"') + '\n');
 console.log(`${titles.length} titles: ${titles.filter((x) => !x.series).length} movies, ${titles.filter((x) => x.series).length} series, ${titles.filter((x) => x.anime).length} anime, ${titles.filter((x) => !x.uk).length} without a Ukrainian title, ${titles.filter((x) => !x.ru).length} without a Russian one`);
