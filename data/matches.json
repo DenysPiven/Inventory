@@ -62,6 +62,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYjgzNjFkMmItOGJhNi00NWM3LWJlYTUtNDExMGQ3ZTI3NjJkXkEyXkFqcGc@._V1_.jpg"
  },
+ "A Christmas Carol (2009) tt1067106": {
+  "id": "tt1067106",
+  "name": "A Christmas Carol",
+  "year": 2009,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTM1MTI5ODU4MV5BMl5BanBnXkFtZTcwNTYyNTU4Mg@@._V1_.jpg"
+ },
  "A Destructive God Sits Next to Me (2020) [series] tt11296252": {
   "id": "tt11296252",
   "name": "A Destructive God Sits Next to Me",
@@ -111,12 +118,33 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTA1ODUzMDA3NzFeQTJeQWpwZ15BbWU3MDgxMTYxNTk@._V1_.jpg"
  },
+ "Ace Ventura: Pet Detective (1994) tt0109040": {
+  "id": "tt0109040",
+  "name": "Ace Ventura: Pet Detective",
+  "year": 1994,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BOWU1M2Q5MDgtOTkxZS00NjdmLWFlNWEtOGEyOTNlNGYyYTZlXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Ace Ventura: When Nature Calls (1995) tt0112281": {
+  "id": "tt0112281",
+  "name": "Ace Ventura: When Nature Calls",
+  "year": 1995,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjk3ZDUwYTMtYmQyYy00NTg1LWExOTItNTcxODM3NDZiNjMyXkEyXkFqcGc@._V1_.jpg"
+ },
  "Afraid (2024)": {
   "id": "tt24577462",
   "name": "Afraid",
   "year": 2024,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNGFlMGU1ZmYtYmVkNy00ZDhjLWE4MWYtN2FhZjVlMTNjOWYwXkEyXkFqcGc@._V1_.jpg"
+ },
+ "After Earth (2013) tt1815862": {
+  "id": "tt1815862",
+  "name": "After Earth",
+  "year": 2013,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTY3MzQyMjkwMl5BMl5BanBnXkFtZTcwMDk2OTE0OQ@@._V1_.jpg"
  },
  "After School Dice Club (2019) [series]": {
   "id": "tt11033944",
@@ -2029,6 +2057,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNzYyNzM2NzM2NF5BMl5BanBnXkFtZTcwNjg5NTQzMw@@._V1_.jpg"
  },
+ "Horton Hears a Who! (2008) tt0451079": {
+  "id": "tt0451079",
+  "name": "Horton Hears a Who!",
+  "year": 2008,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BM2I3NzAwN2ItYWY1Yi00OTlhLTkxMjEtZTk3MDc1MWFlMDdlXkEyXkFqcGc@._V1_.jpg"
+ },
  "Hotel Transylvania (2012)": {
   "id": "tt0837562",
   "name": "Hotel Transylvania",
@@ -2084,6 +2119,13 @@
   "year": 2005,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BNjg1MDQ5MjQ2N15BMl5BanBnXkFtZTYwNjI5NjA3._V1_.jpg"
+ },
+ "How the Grinch Stole Christmas (2000) tt0170016": {
+  "id": "tt0170016",
+  "name": "How the Grinch Stole Christmas",
+  "year": 2000,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZDFhMjEwOWItYmYxNy00NjIxLWFiMmUtNjU5ZDFjNzYwY2I2XkEyXkFqcGc@._V1_.jpg"
  },
  "How to Train Your Dragon (2010)": {
   "id": "tt0892769",
@@ -2589,6 +2631,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjE3MDM4NTg0NV5BMl5BanBnXkFtZTcwNjI4MTczMw@@._V1_.jpg"
  },
+ "Liar Liar (1997) tt0119528": {
+  "id": "tt0119528",
+  "name": "Liar Liar",
+  "year": 1997,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMGQ4MTk5YjctNGE5NC00ODk4LWIzOWItNzNhODc0N2JmYzMzXkEyXkFqcGc@._V1_.jpg"
+ },
  "Limitless (2011)": {
   "id": "tt1219289",
   "name": "Limitless",
@@ -2938,6 +2987,13 @@
   "year": 2005,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTUxMzcxNzQzOF5BMl5BanBnXkFtZTcwMzQxNjUyMw@@._V1_.jpg"
+ },
+ "Mr. Popper's Penguins (2011) tt1396218": {
+  "id": "tt1396218",
+  "name": "Mr. Popper's Penguins",
+  "year": 2011,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTcwMDI4NjEyOF5BMl5BanBnXkFtZTcwNzg5MzEwNQ@@._V1_.jpg"
  },
  "Ms. Marvel (2022) [series]": {
   "id": "tt10857164",
@@ -3779,6 +3835,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BZmY5MDcyNzAtYzg3MC00MGNlLTg3OGItNmRjYThkZGVlNzAyXkEyXkFqcGc@._V1_.jpg"
  },
+ "Shark Tale (2004) tt0307453": {
+  "id": "tt0307453",
+  "name": "Shark Tale",
+  "year": 2004,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTMxMjY0NzE2M15BMl5BanBnXkFtZTcwNTc3ODcyMw@@._V1_.jpg"
+ },
  "Sharper (2023) tt12573454": {
   "id": "tt12573454",
   "name": "Sharper",
@@ -4170,6 +4233,13 @@
   "year": 2016,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjEzMDAxOTUyMV5BMl5BanBnXkFtZTgwNzAxMzYzOTE@._V1_.jpg"
+ },
+ "Suicide Squad (2016) tt1386697": {
+  "id": "tt1386697",
+  "name": "Suicide Squad",
+  "year": 2016,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjM1OTMxNzUyM15BMl5BanBnXkFtZTgwNjYzMTIzOTE@._V1_.jpg"
  },
  "Suits (2011) [series]": {
   "id": "tt1632701",
@@ -5052,6 +5122,13 @@
   "year": 2023,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYzczOWM4MzItMWMyOS00ZDczLWIxMzctNzBmYTgzOTI1MzI3XkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Mask (1994) tt0110475": {
+  "id": "tt0110475",
+  "name": "The Mask",
+  "year": 1994,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNGNmNjI0ZmMtMzI5MC00ZjUyLWFlZDEtYjUyMGZlN2E3N2E2XkEyXkFqcGc@._V1_.jpg"
  },
  "The Matrix (1999) tt0133093": {
   "id": "tt0133093",
