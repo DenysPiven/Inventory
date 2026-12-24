@@ -601,6 +601,13 @@
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BNDgzYzNhOGUtMWI1Mi00YjJkLWI2NGItOWFlNDE4ZjE0NGExXkEyXkFqcGc@._V1_.jpg"
  },
+ "Boruto: Naruto the Movie (2015) tt4618398": {
+  "id": "tt4618398",
+  "name": "Boruto: Naruto the Movie",
+  "year": 2015,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BY2Y0NGE5YjgtNzFlZS00NzJjLThlMDQtZDZhNjQxNTc2NmUwXkEyXkFqcGc@._V1_.jpg"
+ },
  "Boss Level (2020)": {
   "id": "tt7638348",
   "name": "Boss Level",
@@ -2960,12 +2967,75 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYWM3MDE3YjEtMzIzZC00ODE5LTgxNTItNmUyMTBkM2M2NmNiXkEyXkFqcGc@._V1_.jpg"
  },
+ "Naruto (2002) [series] tt0409591": {
+  "id": "tt0409591",
+  "name": "Naruto",
+  "year": 2002,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZTNjOWI0ZTAtOGY1OS00ZGU0LWEyOWYtMjhkYjdlYmVjMDk2XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Naruto Shippuden the Movie: Blood Prison (2011) tt1999167": {
+  "id": "tt1999167",
+  "name": "Naruto Shippuden the Movie: Blood Prison",
+  "year": 2011,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZTgwZDkyODktYjk0My00NTVhLWIxMmQtMGY4ODYzMTlhYmE5XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Naruto Shippuden: The Lost Tower (2010) tt1703048": {
+  "id": "tt1703048",
+  "name": "Naruto Shippûden: The Lost Tower",
+  "year": 2010,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNTk2Yjk5OWYtOTU2NC00N2EzLWFiYzQtMTYxMGZhMWEyNjg4XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Naruto Shippuden: The Movie (2007) tt0988982": {
+  "id": "tt0988982",
+  "name": "Naruto Shippûden: The Movie",
+  "year": 2007,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjNiOWU3ODQtNDE4Zi00M2FlLWFjMjYtZDA0NGZiZTc3Yjc2XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Naruto Shippuden: The Movie - Bonds (2008) tt1160524": {
+  "id": "tt1160524",
+  "name": "Naruto Shippuden: The Movie - Bonds",
+  "year": 2008,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNTE2ODAyNTkxNl5BMl5BanBnXkFtZTgwNTAzMjA2MDE@._V1_.jpg"
+ },
+ "Naruto Shippuden: The Movie 3: Inheritors of the Will of Fire (2009) tt1481363": {
+  "id": "tt1481363",
+  "name": "Naruto Shippûden: The Movie 3: Inheritors of the Will of Fire",
+  "year": 2009,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNzQyN2RjMzAtMjc3Ny00N2Q5LWI4NzktYTgzNTdlYzg2ZTQ5XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Naruto the Movie 2: Legend of the Stone of Gelel (2005) tt0791188": {
+  "id": "tt0791188",
+  "name": "Naruto the Movie 2: Legend of the Stone of Gelel",
+  "year": 2005,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMDk5N2Y2ZGUtZGY5YS00YjgyLWEzOGItMjgwZWJjYmJiZmViXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Naruto the Movie 3: Guardians of the Crescent Moon Kingdom (2006) tt1071815": {
+  "id": "tt1071815",
+  "name": "Naruto the Movie 3: Guardians of the Crescent Moon Kingdom",
+  "year": 2006,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNDkzNTAxMjAtMGI0Ni00M2E4LWI0YTgtNTkzMGVhYjAwYTBhXkEyXkFqcGc@._V1_.jpg"
+ },
  "Naruto the Movie: Ninja Clash in the Land of Snow (2004)": {
   "id": "tt0476680",
   "name": "Naruto the Movie: Ninja Clash in the Land of Snow",
   "year": 2004,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYzZiNmI3MWYtYzA4YS00YjE4LWFhMzQtYzQ3MTE2MTcyOGM1XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Naruto: Shippuden (2007) [series] tt0988824": {
+  "id": "tt0988824",
+  "name": "Naruto: Shippuden",
+  "year": 2007,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNTk3MDA1ZjAtNTRhYS00YzNiLTgwOGEtYWRmYTQ3NjA0NTAwXkEyXkFqcGc@._V1_.jpg"
  },
  "Natural Born Liar (2022) tt12754776": {
   "id": "tt12754776",
@@ -3512,6 +3582,13 @@
   "year": 2012,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTkzMjgwMDg1M15BMl5BanBnXkFtZTcwMTgzNTI1OA@@._V1_.jpg"
+ },
+ "Road to Ninja: Naruto the Movie (2012) tt2290828": {
+  "id": "tt2290828",
+  "name": "Road to Ninja - Naruto the Movie",
+  "year": 2012,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTQ5MTcyNDYwMV5BMl5BanBnXkFtZTgwNzMzNzc0MjE@._V1_.jpg"
  },
  "Rogue Agent (2022) tt9731386": {
   "id": "tt9731386",
@@ -4849,6 +4926,13 @@
   "year": 2010,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMzU5MjEwMTg2Nl5BMl5BanBnXkFtZTcwNzM3MTYxNA@@._V1_.jpg"
+ },
+ "The Last: Naruto the Movie (2014) tt3717532": {
+  "id": "tt3717532",
+  "name": "The Last: Naruto the Movie",
+  "year": 2014,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjk1NzA4Njg4Ml5BMl5BanBnXkFtZTgwMDgxODQ5MzE@._V1_.jpg"
  },
  "The Ledge (2011) tt1535970": {
   "id": "tt1535970",
