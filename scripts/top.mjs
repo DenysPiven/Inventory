@@ -8,6 +8,7 @@ import { fetchWikidata, pool, sparql } from './sources.mjs';
 
 const FILMS = 1000;
 const SERIES = 300;
+const SINCE = 1980;
 // Movies of these actors are added even when they are below the top.
 const ACTORS = ['Leonardo DiCaprio', 'Brad Pitt', 'Tom Hanks', 'Johnny Depp', 'Robert De Niro', 'Al Pacino', 'Morgan Freeman', 'Denzel Washington',
   'Matt Damon', 'Christian Bale', 'Tom Cruise', 'Robert Downey Jr.', 'Ryan Gosling', 'Ryan Reynolds', 'Jake Gyllenhaal', 'Joaquin Phoenix', 'Hugh Jackman',
@@ -39,7 +40,7 @@ const all = [];
 for await (const [id, type, en, , adult, year, , runtime, genres] of rows('title.basics')) {
   const r = rated.get(id);
   const series = type === 'tvSeries' || type === 'tvMiniSeries';
-  if (!r || adult === '1' || !(series || type === 'movie') || known.has(id)) continue;
+  if (!r || adult === '1' || !(series || type === 'movie') || known.has(id) || !(Number(year) >= SINCE)) continue;
   // A high rating from few people counts for less, as in the IMDb Top 250.
   const [middle, weight] = series ? [7.5, 60000] : [6.9, 50000];
   const score = (r.votes * r.rating + weight * middle) / (r.votes + weight);
