@@ -109,6 +109,19 @@ small { font: 600 16px 'Fira Sans Condensed', sans-serif; color: var(--muted); }
 .button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--subtitle); border-radius: 6px; background: none; color: var(--subtitle); font-weight: 800; text-decoration: none; cursor: pointer; }
 .solid { background: var(--subtitle); color: var(--velvet-deep); }
 
+/* Recommendations */
+.block .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.picks-hint { margin: 0 0 22px; }
+.pick { position: relative; min-width: 0; }
+.why { color: var(--ink); margin-top: 3px; }
+.tick { position: absolute; top: 0; right: 0; width: 52px; height: 52px; padding: 0; border: 0; background: none; cursor: pointer; }
+.tick::before { content: ''; display: block; width: 30px; height: 30px; margin: 8px 8px 14px 14px; border: 2px solid var(--ink); border-radius: 6px; background: var(--velvet-deep); }
+.tick[aria-pressed=true]::before { content: '✓'; border-color: var(--subtitle); background: var(--subtitle); color: var(--velvet-deep); font: 800 22px/26px 'Fira Sans Condensed', sans-serif; }
+.pick:has([aria-pressed=true]) .poster { outline: 3px solid var(--subtitle); }
+.picked { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 10px; margin: 0 calc(-1 * var(--pad)); padding: 10px var(--pad) calc(env(safe-area-inset-bottom) + 10px); background: var(--velvet); border-top: 1px solid var(--line); }
+.picked[hidden] { display: none; }
+.picked span { flex: 1; font-weight: 600; }
+
 /* Stats */
 .bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; height: 230px; margin-top: 18px; }
 .bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; min-width: 0; height: 100%; padding: 0; border: 0; background: none; text-align: center; }
@@ -166,6 +179,8 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; margin-r
 
 /* Five sections fit a phone when only the other language is offered. */
 @media (max-width: 759px) {
+  .tabs { justify-content: space-between; }
+  .tabs a { padding-inline: 2px; font-size: 15.5px; }
   .sections { gap: 12px; }
   .sections a { font-size: 16px; }
   .sections span { display: none; }
@@ -180,6 +195,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; margin-r
   .selects { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .selects label:first-child:nth-last-child(odd) { grid-column: auto; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 16px; }
+  .block .picks { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
   .facts { grid-template-columns: repeat(4, 1fr); }
   .columns { grid-template-columns: 1fr 1fr; gap: 44px 60px; }
   .bars { height: 320px; gap: 10px; }

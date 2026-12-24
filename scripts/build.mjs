@@ -195,5 +195,28 @@ for (const [id, after] of sequelIds) {
 const { ukTitles: ukSequels } = await fetchWikidata(sequels.map((s) => s.id));
 for (const s of sequels) s.uk = overrides[s.id]?.uk ?? cleanLabel(ukSequels[s.id]) ?? s.uk;
 
-await writeFile(path('library.json'), JSON.stringify({ updated: today, titles: library, sequels }, null, 0).replaceAll('{"id"', '\n{"id"') + '\n');
-console.log(`${library.length} titles, ${library.filter((t) => t.fresh).length} with new seasons, ${sequels.length} sequels, ${library.filter((t) => !t.uk).length} without a Ukrainian title`);
+// Suggestions from data/recommendations.json. A title leaves the list once it is in the log.
+const suggested = (await readJson('recommendations.json', [])).filter((r) => !titles.has(r.id));
+const shown = new Map((await readJson('library.json', {})).recommendations?.map((r) => [r.id, r]));
+Object.assign(origin, (await fetchWikidata(suggested.map((r) => r.id))).origin);
+const recommendations = (await pool(suggested, 3, async (r) => {
+  const old = shown.get(r.id) ?? {};
+  const found = old.poster ? old : await resolveTitle({ id: r.id }).catch(() => null);
+  const m = await fetchMeta(r.id, r.series).catch(() => null);
+  if (!found && !m) return console.warn(`NO DATA   ${r.id} ${r.en}`);
+  const aired = Object.values(m?.seasons ?? {}).map((s) => s.dates.filter((d) => d && d <= today).length).filter(Boolean);
+  const genres = m?.genres?.length ? m.genres : old.genres ?? [];
+  return {
+    ...r,
+    year: found?.year,
+    poster: found?.poster,
+    rating: m?.rating ?? old.rating,
+    runtime: r.runtime ?? m?.runtime ?? old.runtime,
+    genres,
+    anime: (r.anime ?? (m ? genres.includes('Animation') && isAnime(r.id, m) : old.anime)) || undefined,
+    total: aired.length ? { seasons: aired.length, episodes: aired.reduce((a, b) => a + b, 0) } : old.total,
+  };
+})).filter(Boolean);
+
+await writeFile(path('library.json'), JSON.stringify({ updated: today, titles: library, sequels, recommendations }, null, 0).replaceAll('{"id"', '\n{"id"') + '\n');
+console.log(`${library.length} titles, ${library.filter((t) => t.fresh).length} with new seasons, ${sequels.length} sequels, ${recommendations.length} recommendations, ${library.filter((t) => !t.uk).length} without a Ukrainian title`);

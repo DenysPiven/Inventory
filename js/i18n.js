@@ -1,7 +1,8 @@
 export const STRINGS = {
   en: {
     brand: 'Movies',
-    library: 'Library', top: 'Top 100', topHint: 'Ranked by what I marked as a favourite, how often I rewatched it, series I watched to the end, and then the IMDb rating.', marked: 'favourite', finished: (n) => `all ${n}`, next: 'What’s next', stats: 'Stats',
+    library: 'Library', top: 'Top 100', topHint: 'Ranked by what I marked as a favourite, how often I rewatched it, series I watched to the end, and then the IMDb rating.', marked: 'favourite', finished: (n) => `all ${n}`, next: 'New', stats: 'Stats',
+    recommendations: 'For me', recommendationsHint: 'Not in the log yet. Tick titles and copy the list.', pick: (name) => `Select ${name}`, picked: 'Selected', copy: 'Copy', copied: 'Copied', copyFailed: 'Not copied', unpick: 'Clear', noRecommendations: 'No recommendations left.',
     search: 'Search by title', all: 'All', films: 'Movies', series: 'Series', cartoons: 'Cartoons', anime: 'Anime',
     anyYear: 'All years', anyGenre: 'All genres', year: 'Year watched', genre: 'Genre', sort: 'Order',
     sorts: { recent: 'Recently watched', rating: 'IMDb rating', times: 'Most rewatched', newest: 'Newest releases', oldest: 'Oldest releases', title: 'By title' },
@@ -25,7 +26,8 @@ export const STRINGS = {
   },
   uk: {
     brand: 'Фільми',
-    library: 'Бібліотека', top: 'Топ 100', topHint: 'За позначками улюбленого, кількістю повторних переглядів, додивленими до кінця серіалами, а далі за рейтингом IMDb.', marked: 'улюблене', finished: (n) => `усі ${n}`, next: 'Що далі', stats: 'Статистика',
+    library: 'Бібліотека', top: 'Топ 100', topHint: 'За позначками улюбленого, кількістю повторних переглядів, додивленими до кінця серіалами, а далі за рейтингом IMDb.', marked: 'улюблене', finished: (n) => `усі ${n}`, next: 'Новинки', stats: 'Статистика',
+    recommendations: 'Рекомендації', recommendationsHint: 'Цього ще немає в журналі. Познач потрібне й скопіюй список.', pick: (name) => `Вибрати: ${name}`, picked: 'Вибрано', copy: 'Копіювати', copied: 'Скопійовано', copyFailed: 'Не скопійовано', unpick: 'Скинути', noRecommendations: 'Рекомендацій не лишилося.',
     search: 'Пошук за назвою', all: 'Усе', films: 'Фільми', series: 'Серіали', cartoons: 'Мультики', anime: 'Аніме',
     anyYear: 'Усі роки', anyGenre: 'Усі жанри', year: 'Рік перегляду', genre: 'Жанр', sort: 'Порядок',
     sorts: { recent: 'Нещодавно переглянуті', rating: 'Рейтинг IMDb', times: 'Найчастіше переглянуті', newest: 'Спершу новинки', oldest: 'Спершу старі', title: 'За назвою' },

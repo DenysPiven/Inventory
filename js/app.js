@@ -122,7 +122,7 @@ function renderShell() {
   $('#tagline').textContent = `${countTitles(seen())}, ${count(hoursOf(pairs), 'hour')}`;
   const recent = seen().sort((a, b) => sortKey(latest(b)).localeCompare(sortKey(latest(a))) || latest(b).order - latest(a).order).slice(0, 14);
   $('#reel').innerHTML = recent.map((x) => `<a href="#${x.id}" aria-label="${esc(title(x))}"><img src="${esc(poster(x, 400) ?? '')}" alt="" width="200" height="300"></a>`).join('');
-  $('#tabs').innerHTML = ['library', 'top', 'next', 'stats']
+  $('#tabs').innerHTML = ['library', 'top', 'next', 'stats', 'recommendations']
     .map((id) => `<a href="#${id}"${state.tab === id ? ' aria-current="page"' : ''}>${s[id]}</a>`).join('');
   $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.ratings}</p>${moreProjects(state.lang)}`;
 }
@@ -224,6 +224,48 @@ function renderNext() {
     block(s.sequels, '', sequels.map((x) => tile(x, `<span>${x.year}. ${s.after}: ${esc(title(byId.get(x.after)))}</span>`))),
     block(s.planned, '', plans.map((x) => tile(x, `<span>${x.planned.length ? `${x.planned.length > 1 ? s.seasons : s.season} ${ranges(x.planned)}` : x.year}</span>${star(x.rating)}`))),
   ].join('') || `<p class="empty">${s.empty}</p>`;
+}
+
+/* Recommendations: tick titles and copy them as text */
+
+const picks = new Set();
+function loadPicks() {
+  try {
+    for (const id of JSON.parse(localStorage.getItem('picks')) ?? []) if (data.recommendations.some((x) => x.id === id)) picks.add(id);
+  } catch { /* storage can be unavailable */ }
+}
+function savePicks() {
+  try { localStorage.setItem('picks', JSON.stringify([...picks])); } catch { /* not critical */ }
+}
+const names = (x) => [...new Set([x.en, x.uk, x.ru].filter(Boolean))];
+const pickedText = () => data.recommendations.filter((x) => picks.has(x.id)).map((x) => `${names(x).join(' / ')} (${x.year}) ${x.id}`).join('\n');
+
+function renderRecommendations() {
+  const s = t();
+  const make = (x) => `<div class="pick">${tile(x, `<span>${x.year}</span>${star(x.rating)}
+    <span class="size">${names(x).filter((n) => n !== title(x)).map(esc).join('<br>')}</span><span class="size why">${esc(x.why[state.lang])}</span>`)}
+    <button type="button" class="tick" data-pick="${x.id}" aria-pressed="${picks.has(x.id)}" aria-label="${esc(s.pick(title(x)))}"></button></div>`;
+  const blocks = ['series', 'anime', 'films', 'cartoons'].map((type) => {
+    const list = data.recommendations.filter((x) => typeOf(x) === type);
+    return list.length ? `<section class="block"><h2>${s[type]}</h2><div class="grid picks">${list.map(make).join('')}</div></section>` : '';
+  }).join('');
+  $('#main').innerHTML = blocks ? `<p class="hint picks-hint">${s.recommendationsHint}</p>${blocks}<div class="picked" id="picked"></div>` : `<p class="empty">${s.noRecommendations}</p>`;
+  renderPicked();
+}
+
+function renderPicked() {
+  const s = t();
+  const bar = $('#picked');
+  if (!bar) return;
+  bar.hidden = !picks.size;
+  bar.innerHTML = `<span role="status">${s.picked}: ${picks.size}</span><button type="button" class="button" data-unpick>${s.unpick}</button><button type="button" class="button solid" data-copy>${s.copy}</button>`;
+}
+
+async function copyPicks(button) {
+  let done = true;
+  // The older command runs the copy listener below, for browsers without the clipboard API.
+  try { await navigator.clipboard.writeText(pickedText()); } catch { done = document.execCommand('copy'); }
+  button.textContent = done ? t().copied : t().copyFailed;
 }
 
 /* Stats */
@@ -333,17 +375,18 @@ function renderCard(x) {
   const s = t();
   const facts = [x.year, ...(x.genres ?? []).slice(0, 3).map((g) => genreName(g, state.lang))].join(', ');
   const fresh = (x.fresh ?? []).map((f) => (f.soon ? s.premieres(f.season, date(f.soon)) : s.newEpisodes(f.season, count(f.left, 'episode'))));
-  const other = otherTitle(x);
+  const others = x.ru ? names(x).filter((n) => n !== title(x)) : [otherTitle(x)].filter((n) => n && n !== title(x));
   $('#card').innerHTML = `<form method="dialog"><button class="close" aria-label="${s.close}">×</button></form>
     ${x.poster ? `<img src="${esc(poster(x, 600))}" alt="" width="300" height="450">` : ''}
     <div class="head">
       <h2>${esc(title(x))}</h2>
-      ${other && other !== title(x) ? `<p class="other">${esc(other)}</p>` : ''}
+      ${others.map((n) => `<p class="other">${esc(n)}</p>`).join('')}
       <p class="other">${esc(facts)}</p>
       ${x.genres ? `<p class="other">${x.series && x.total ? `${count(x.total.seasons, 'season')}, ${count(x.total.episodes, 'part')}, ${length(x)}` : length(x)}</p>` : ''}
       <p class="scores">${star(x.rating)}${x.myRating !== undefined ? `<span>${s.myRating}: ${x.myRating}/10</span>` : ''}${x.favourite ? `<span>♥ ${s.favourite}</span>` : ''}</p>
     </div>
     <div class="info">
+      ${x.why ? `<p class="hot">${esc(x.why[state.lang])}</p><br>` : ''}
       ${fresh.length ? `<p class="hot">${fresh.join('<br>')}</p>` : ''}
       ${x.views?.length ? `<h3>${s.watched}${x.times > 1 ? ` ${count(x.times, 'time')}` : ''}</h3><ul>${viewings(x.views)
         .map((v) => `<li><b>${date(v.date)}</b> ${seasonText(v)}${v.note ? `<q>${esc(v.note[state.lang])}</q>` : ''}</li>`).join('')}</ul>` : ''}
@@ -354,7 +397,7 @@ function renderCard(x) {
 
 /* Routing and events */
 
-const VIEWS = { library: renderLibrary, top: renderTop, next: renderNext, stats: renderStats };
+const VIEWS = { library: renderLibrary, top: renderTop, next: renderNext, stats: renderStats, recommendations: renderRecommendations };
 
 function route() {
   const hash = location.hash.slice(1);
@@ -399,6 +442,18 @@ export async function start() {
       state.type = b.dataset.type;
       for (const el of document.querySelectorAll('[data-type]')) el.setAttribute('aria-pressed', el === b);
       renderResults();
+    } else if (b.dataset.pick) {
+      if (!picks.delete(b.dataset.pick)) picks.add(b.dataset.pick);
+      b.setAttribute('aria-pressed', picks.has(b.dataset.pick));
+      savePicks();
+      renderPicked();
+    } else if ('unpick' in b.dataset) {
+      picks.clear();
+      for (const el of document.querySelectorAll('[data-pick]')) el.setAttribute('aria-pressed', false);
+      savePicks();
+      renderPicked();
+    } else if ('copy' in b.dataset) {
+      copyPicks(b);
     } else if ('months' in b.dataset) {
       state.months = !state.months;
       renderResults();
@@ -411,6 +466,12 @@ export async function start() {
       renderStats();
       scrollTo({ top: y, behavior: 'instant' });
     }
+  });
+  // Ctrl+C copies the ticked titles unless some text is selected.
+  on('copy', (e) => {
+    if (state.tab !== 'recommendations' || !picks.size || String(getSelection())) return;
+    e.preventDefault();
+    e.clipboardData.setData('text/plain', pickedText());
   });
   on('input', (e) => {
     if (!e.target.closest('#filters')) return;
@@ -427,7 +488,9 @@ export async function start() {
   try {
     if (!data) {
       data = await load('library');
-      byId = new Map([...data.sequels, ...data.titles].map((x) => [x.id, x]));
+      data.recommendations ??= [];
+      loadPicks();
+      byId = new Map([...data.recommendations, ...data.sequels, ...data.titles].map((x) => [x.id, x]));
       for (const x of data.titles) {
         x.views.sort((a, b) => sortKey(a).localeCompare(sortKey(b)) || a.order - b.order);
         x.search = fold(`${x.en} ${x.uk ?? ''} ${x.year}`);
