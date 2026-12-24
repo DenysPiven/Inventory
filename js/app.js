@@ -248,7 +248,8 @@ function renderRecommendations() {
   // Actors come first, the rest is split by type.
   const groups = Map.groupBy(data.recommendations, (x) => x.group?.[state.lang] ?? typeOf(x));
   const types = ['series', 'anime', 'films', 'cartoons'];
-  const heads = [...[...groups.keys()].filter((key) => !types.includes(key)), ...types.filter((type) => groups.has(type))];
+  const actors = [...groups.keys()].filter((key) => !types.includes(key)).sort((a, b) => a.localeCompare(b, state.lang));
+  const heads = [...actors, ...types.filter((type) => groups.has(type))];
   const blocks = heads.map((key) => `<section class="block"><h2>${esc(types.includes(key) ? s[key] : key)}</h2><div class="grid picks">${groups.get(key).map(make).join('')}</div></section>`).join('');
   $('#main').innerHTML = blocks ? `<p class="hint picks-hint">${s.recommendationsHint}</p>${blocks}<div class="picked" id="picked"></div>` : `<p class="empty">${s.noRecommendations}</p>`;
   renderPicked();
@@ -489,7 +490,7 @@ export async function start() {
   try {
     if (!data) {
       data = await load('library');
-      data.recommendations ??= [];
+      data.recommendations = (data.recommendations ?? []).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
       loadPicks();
       byId = new Map([...data.recommendations, ...data.sequels, ...data.titles].map((x) => [x.id, x]));
       for (const x of data.titles) {
