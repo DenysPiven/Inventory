@@ -44,6 +44,7 @@ jobs:
         run: |
           # Old books, board games and songs hardly change, so they are refreshed on the first Monday of a month.
           if [ "$ASKED_FULL" = true ] || { [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date +%-d)" -le 7 ]; }; then export FULL=1; fi
+          if [ "$FULL" = 1 ]; then node scripts/top.mjs || echo 'The top list was not refreshed'; fi
           node scripts/books.mjs
           node scripts/games.mjs
           node scripts/steam.mjs
@@ -69,7 +70,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Collect the site
-        run: mkdir _site && cp -r index.html assets css js books boardgames games videogames music wishlist _site/ && mkdir _site/data && cp -r data/library.json data/books.json data/games.json data/videogames.json data/moregames.json data/music.json data/wishlist.json data/photos _site/data/
+        run: mkdir _site && cp -r index.html assets css js books boardgames games videogames music wishlist _site/ && mkdir _site/data && cp -r data/library.json data/top.json data/books.json data/games.json data/videogames.json data/moregames.json data/music.json data/wishlist.json data/photos _site/data/
       # Browsers cache files for ten minutes. A version in every address keeps old and new files from mixing.
       - name: Add the version to scripts and styles
         run: |

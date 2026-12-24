@@ -111,7 +111,9 @@ small { font: 600 16px 'Fira Sans Condensed', sans-serif; color: var(--muted); }
 
 /* Recommendations */
 .block .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.picks-hint { margin: 0 0 22px; }
+.picks-hint { margin: 0 0 14px; }
+.picks-hint ~ #results { margin-top: 24px; }
+.more { margin-top: 22px; }
 .pick { position: relative; min-width: 0; }
 .why { color: var(--ink); margin-top: 3px; }
 .tick { position: absolute; top: 0; right: 0; width: 52px; height: 52px; padding: 0; border: 0; background: none; cursor: pointer; }

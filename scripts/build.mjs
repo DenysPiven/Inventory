@@ -218,5 +218,12 @@ const recommendations = (await pool(suggested, 3, async (r) => {
   };
 })).filter(Boolean);
 
+const top = await readJson('top.json', null);
+if (top) {
+  const picked = new Set(suggested.map((r) => r.id));
+  top.titles = top.titles.filter((x) => !titles.has(x.id) && !picked.has(x.id) && !overrides[x.id]?.skip);
+  await writeFile(path('top.json'), JSON.stringify(top).replaceAll('{"id"', '\n{"id"') + '\n');
+}
+
 await writeFile(path('library.json'), JSON.stringify({ updated: today, titles: library, sequels, recommendations }, null, 0).replaceAll('{"id"', '\n{"id"') + '\n');
 console.log(`${library.length} titles, ${library.filter((t) => t.fresh).length} with new seasons, ${sequels.length} sequels, ${recommendations.length} recommendations, ${library.filter((t) => !t.uk).length} without a Ukrainian title`);

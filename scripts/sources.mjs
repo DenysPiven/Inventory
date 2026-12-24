@@ -83,7 +83,7 @@ export async function fetchMeta(id, series) {
   };
 }
 
-async function sparql(query) {
+export async function sparql(query) {
   const body = new URLSearchParams({ query });
   const headers = { Accept: 'application/json', 'User-Agent': 'watch-library-build/1.0' };
   const data = await getJson('https://query.wikidata.org/sparql', { method: 'POST', body, headers });

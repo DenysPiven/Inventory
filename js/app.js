@@ -3,7 +3,8 @@ import { $, LOCALES, esc, fold, load, on, renderSections, savedLang, saveLang, m
 
 
 const FILTERS = { q: '', type: 'all', year: '', genre: '', sort: 'recent', months: false };
-const state = { lang: savedLang(), tab: 'library', statsYear: '', ...FILTERS };
+const REC_FILTERS = { recQ: '', recType: 'all', recGenre: '', recActor: '' };
+const state = { lang: savedLang(), tab: 'library', statsYear: '', ...FILTERS, ...REC_FILTERS };
 let data;
 let byId;
 
@@ -240,19 +241,82 @@ function savePicks() {
 const names = (x) => [...new Set([x.en, x.uk, x.ru].filter(Boolean))];
 const pickedText = () => data.recommendations.filter((x) => picks.has(x.id)).map((x) => `${names(x).join(' / ')} (${x.year}) ${x.id}`).join('\n');
 
+// The long list from data/top.json loads after the page, the hand-picked one comes with the library.
+function addTop(top) {
+  for (const x of data.recommendations) x.actors = top.cast[x.id];
+  const known = new Set([...data.titles, ...data.recommendations].map((x) => x.id));
+  for (const x of top.titles) {
+    if (known.has(x.id)) continue;
+    x.poster = `https://images.metahub.space/poster/small/${x.id}/img`;
+    data.recommendations.push(x);
+  }
+  data.actors = top.actors;
+  prepareRecommendations();
+}
+function prepareRecommendations() {
+  data.recommendations.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+  for (const x of data.recommendations) {
+    x.search = fold(`${names(x).join(' ')} ${x.year}`);
+    byId.set(x.id, { ...byId.get(x.id), ...x });
+  }
+  loadPicks();
+}
+
+const PAGE = 24;
+const shown = new Map();
 function renderRecommendations() {
   const s = t();
-  const make = (x) => `<div class="pick">${tile(x, `<span>${x.year}</span>${star(x.rating)}
-    <span class="size">${names(x).filter((n) => n !== title(x)).map(esc).join('<br>')}</span><span class="size why">${esc(x.why[state.lang])}</span>`)}
-    <button type="button" class="tick" data-pick="${x.id}" aria-pressed="${picks.has(x.id)}" aria-label="${esc(s.pick(title(x)))}"></button></div>`;
-  // Actors come first, the rest is split by type.
-  const groups = Map.groupBy(data.recommendations, (x) => x.group?.[state.lang] ?? typeOf(x));
-  const types = ['series', 'anime', 'films', 'cartoons'];
-  const actors = [...groups.keys()].filter((key) => !types.includes(key)).sort((a, b) => a.localeCompare(b, state.lang));
-  const heads = [...actors, ...types.filter((type) => groups.has(type))];
-  const blocks = heads.map((key) => `<section class="block"><h2>${esc(types.includes(key) ? s[key] : key)}</h2><div class="grid picks">${groups.get(key).map(make).join('')}</div></section>`).join('');
-  $('#main').innerHTML = blocks ? `<p class="hint picks-hint">${s.recommendationsHint}</p>${blocks}<div class="picked" id="picked"></div>` : `<p class="empty">${s.noRecommendations}</p>`;
+  const list = data.recommendations;
+  if (!list.length) {
+    $('#main').innerHTML = `<p class="empty">${s.noRecommendations}</p>`;
+    return;
+  }
+  const byName = (a, b) => a[1].localeCompare(b[1], state.lang);
+  const genres = [...new Set(list.flatMap((x) => x.genres))].map((g) => [g, genreName(g, state.lang)]).sort(byName);
+  const actors = (data.actors ?? []).map((a, i) => [String(i), a[state.lang], list.filter((x) => x.actors?.includes(i)).length])
+    .filter((a) => a[2]).sort(byName).map(([i, name, n]) => [i, `${name} (${n})`]);
+  $('#main').innerHTML = `<p class="hint picks-hint">${s.recommendationsHint}</p>
+    <form class="filters" id="filters">
+      <div class="types" role="group">${['all', 'films', 'series', 'cartoons', 'anime']
+        .map((type) => `<button type="button" data-type="${type}" aria-pressed="${state.recType === type}">${s[type]}</button>`).join('')}</div>
+      <div class="selects">
+        <label><span>${s.search}</span><input type="search" name="recQ" value="${esc(state.recQ)}" autocomplete="off" enterkeyhint="search"></label>
+        ${select('recGenre', s.genre, [['', s.anyGenre], ...genres])}
+        ${select('recActor', s.actor, [['', s.anyActor], ...actors])}
+      </div>
+    </form>
+    <div id="results"></div><div class="picked" id="picked"></div>`;
+  renderRecommended();
   renderPicked();
+}
+
+function renderRecommended() {
+  const s = t();
+  const q = fold(state.recQ);
+  const list = data.recommendations.filter((x) =>
+    isType(x, state.recType) &&
+    (!state.recGenre || x.genres.includes(state.recGenre)) &&
+    (!state.recActor || x.actors?.includes(Number(state.recActor))) &&
+    (!q || x.search.includes(q)));
+  const make = (x) => `<div class="pick">${tile(x, `<span>${x.year}</span>${star(x.rating)}
+    <span class="size">${names(x).filter((n) => n !== title(x)).map(esc).join('<br>')}</span>${x.why ? `<span class="size why">${esc(x.why[state.lang])}</span>` : ''}`)}
+    <button type="button" class="tick" data-pick="${x.id}" aria-pressed="${picks.has(x.id)}" aria-label="${esc(s.pick(title(x)))}"></button></div>`;
+  // Hand-made groups such as an actor come first, the rest is split by type. A search or a filter needs only the types.
+  const plain = q || state.recGenre || state.recActor || state.recType !== 'all';
+  const types = ['films', 'series', 'cartoons', 'anime'];
+  const groups = new Map();
+  for (const x of list) {
+    const key = (!plain && x.group?.[state.lang]) || typeOf(x);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(x);
+  }
+  const made = [...groups.keys()].filter((key) => !types.includes(key)).sort((a, b) => a.localeCompare(b, state.lang));
+  $('#results').innerHTML = [...made, ...types.filter((type) => groups.has(type))].map((key) => {
+    const items = groups.get(key);
+    const limit = shown.get(key) ?? PAGE;
+    return `<section class="block"><h2>${esc(types.includes(key) ? s[key] : key)} <small>${num(items.length)}</small></h2><div class="grid picks">${items.slice(0, limit).map(make).join('')}</div>
+      ${items.length > limit ? `<button type="button" class="button more" data-more="${esc(key)}">${s.more}</button>` : ''}</section>`;
+  }).join('') || `<p class="empty">${s.nothing}</p><button type="button" class="button" data-clear>${s.clear}</button>`;
 }
 
 function renderPicked() {
@@ -441,9 +505,16 @@ export async function start() {
       saveLang(state.lang);
       renderTab();
     } else if (b.dataset.type) {
-      state.type = b.dataset.type;
+      const rec = state.tab === 'recommendations';
+      state[rec ? 'recType' : 'type'] = b.dataset.type;
       for (const el of document.querySelectorAll('[data-type]')) el.setAttribute('aria-pressed', el === b);
-      renderResults();
+      if (rec) shown.clear();
+      (rec ? renderRecommended : renderResults)();
+    } else if (b.dataset.more) {
+      const y = scrollY;
+      shown.set(b.dataset.more, (shown.get(b.dataset.more) ?? PAGE) + PAGE * 2);
+      renderRecommended();
+      scrollTo({ top: y, behavior: 'instant' });
     } else if (b.dataset.pick) {
       if (!picks.delete(b.dataset.pick)) picks.add(b.dataset.pick);
       b.setAttribute('aria-pressed', picks.has(b.dataset.pick));
@@ -460,8 +531,9 @@ export async function start() {
       state.months = !state.months;
       renderResults();
     } else if ('clear' in b.dataset) {
-      Object.assign(state, FILTERS);
-      renderLibrary();
+      const rec = state.tab === 'recommendations';
+      Object.assign(state, rec ? REC_FILTERS : FILTERS);
+      (rec ? renderRecommendations : renderLibrary)();
     } else if ('statsYear' in b.dataset) {
       const y = scrollY;
       state.statsYear = state.statsYear === b.dataset.statsYear ? '' : b.dataset.statsYear;
@@ -478,7 +550,10 @@ export async function start() {
   on('input', (e) => {
     if (!e.target.closest('#filters')) return;
     state[e.target.name] = e.target.value;
-    renderResults();
+    if (state.tab === 'recommendations') {
+      shown.clear();
+      renderRecommended();
+    } else renderResults();
   });
   on('submit', (e) => {
     if (e.target.id !== 'filters') return;
@@ -490,13 +565,18 @@ export async function start() {
   try {
     if (!data) {
       data = await load('library');
-      data.recommendations = (data.recommendations ?? []).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
-      loadPicks();
+      data.recommendations ??= [];
       byId = new Map([...data.recommendations, ...data.sequels, ...data.titles].map((x) => [x.id, x]));
       for (const x of data.titles) {
         x.views.sort((a, b) => sortKey(a).localeCompare(sortKey(b)) || a.order - b.order);
         x.search = fold(`${x.en} ${x.uk ?? ''} ${x.year}`);
       }
+    }
+    if (!data.actors) {
+      const top = load('top').then(addTop, () => prepareRecommendations());
+      const hash = location.hash.slice(1);
+      if (hash === 'recommendations' || (/^tt\d+$/.test(hash) && !byId.has(hash))) await top;
+      else top.then(() => $('#picked') && renderRecommendations());
     }
     if (VIEWS[location.hash.slice(1)]) state.tab = location.hash.slice(1);
     renderTab();
