@@ -245,10 +245,11 @@ function renderRecommendations() {
   const make = (x) => `<div class="pick">${tile(x, `<span>${x.year}</span>${star(x.rating)}
     <span class="size">${names(x).filter((n) => n !== title(x)).map(esc).join('<br>')}</span><span class="size why">${esc(x.why[state.lang])}</span>`)}
     <button type="button" class="tick" data-pick="${x.id}" aria-pressed="${picks.has(x.id)}" aria-label="${esc(s.pick(title(x)))}"></button></div>`;
-  const blocks = ['series', 'anime', 'films', 'cartoons'].map((type) => {
-    const list = data.recommendations.filter((x) => typeOf(x) === type);
-    return list.length ? `<section class="block"><h2>${s[type]}</h2><div class="grid picks">${list.map(make).join('')}</div></section>` : '';
-  }).join('');
+  // Actors come first, the rest is split by type.
+  const groups = Map.groupBy(data.recommendations, (x) => x.group?.[state.lang] ?? typeOf(x));
+  const types = ['series', 'anime', 'films', 'cartoons'];
+  const heads = [...[...groups.keys()].filter((key) => !types.includes(key)), ...types.filter((type) => groups.has(type))];
+  const blocks = heads.map((key) => `<section class="block"><h2>${esc(types.includes(key) ? s[key] : key)}</h2><div class="grid picks">${groups.get(key).map(make).join('')}</div></section>`).join('');
   $('#main').innerHTML = blocks ? `<p class="hint picks-hint">${s.recommendationsHint}</p>${blocks}<div class="picked" id="picked"></div>` : `<p class="empty">${s.noRecommendations}</p>`;
   renderPicked();
 }

@@ -104,6 +104,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNGUxZTc0NTAtNzQwMy00MmM2LTgzMGYtZWIyY2E1MGFjYmM5XkEyXkFqcGc@._V1_.jpg"
  },
+ "About Time (2013) tt2194499": {
+  "id": "tt2194499",
+  "name": "About Time",
+  "year": 2013,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTA1ODUzMDA3NzFeQTJeQWpwZ15BbWU3MDgxMTYxNTk@._V1_.jpg"
+ },
  "Afraid (2024)": {
   "id": "tt24577462",
   "name": "Afraid",
@@ -1238,6 +1245,13 @@
   "kind": "tvMiniSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BOGFiYzI1ZDctM2U1Zi00ZWI5LWFiMmQtNGU0NTU5MTg3OWM3XkEyXkFqcGc@._V1_.jpg"
  },
+ "Edge of Tomorrow (2014) tt1631867": {
+  "id": "tt1631867",
+  "name": "Edge of Tomorrow",
+  "year": 2014,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTc5OTk4MTM3M15BMl5BanBnXkFtZTgwODcxNjg3MDE@._V1_.jpg"
+ },
  "Election Day (2007)": {
   "id": "tt1198196",
   "name": "Election Day",
@@ -1391,6 +1405,13 @@
   "year": 2022,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BOWNmMzAzZmQtNDQ1NC00Nzk5LTkyMmUtNGI2N2NkOWM4MzEyXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Ex Machina (2014) tt0470752": {
+  "id": "tt0470752",
+  "name": "Ex Machina",
+  "year": 2014,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTUxNzc0OTIxMV5BMl5BanBnXkFtZTgwNDI3NzU2NDE@._V1_.jpg"
  },
  "Exam (2009) tt1258197": {
   "id": "tt1258197",
@@ -3814,6 +3835,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BOTgyMjc3ODk2MV5BMl5BanBnXkFtZTcwMjY0MjEzMw@@._V1_.jpg"
  },
+ "Shutter Island (2010) tt1130884": {
+  "id": "tt1130884",
+  "name": "Shutter Island",
+  "year": 2010,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BN2FjNWExYzEtY2YzOC00YjNlLTllMTQtNmIwM2Q1YzBhOWM1XkEyXkFqcGc@._V1_.jpg"
+ },
  "Side Effects (2013)": {
   "id": "tt2053463",
   "name": "Side Effects",
@@ -5025,6 +5053,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYzczOWM4MzItMWMyOS00ZDczLWIxMzctNzBmYTgzOTI1MzI3XkEyXkFqcGc@._V1_.jpg"
  },
+ "The Matrix (1999) tt0133093": {
+  "id": "tt0133093",
+  "name": "The Matrix",
+  "year": 1999,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEyXkFqcGc@._V1_.jpg"
+ },
  "The Matrix Resurrections (2021)": {
   "id": "tt10838180",
   "name": "The Matrix Resurrections",
@@ -5157,6 +5192,13 @@
   "year": 2024,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNzI4YjkyODctMGJmNC00YjBjLTllNjAtNDkxNTJmZjg4MGZkXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Prestige (2006) tt0482571": {
+  "id": "tt0482571",
+  "name": "The Prestige",
+  "year": 2006,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTYwZjAwNmMtYmYxYy00MmU1LTk3NWUtYzkxNTlmNzlhYmE5XkEyXkFqcGc@._V1_.jpg"
  },
  "The Prince of Egypt (1998)": {
   "id": "tt0120794",
@@ -5353,6 +5395,13 @@
   "year": 2021,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYmUyNzY2YWYtNWQ0My00ODMwLTkwOTQtOTA0ZjM0MjRmYjJiXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Truman Show (1998) tt0120382": {
+  "id": "tt0120382",
+  "name": "The Truman Show",
+  "year": 1998,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNzA3ZjZlNzYtMTdjMy00NjMzLTk5ZGYtMTkyYzNiOGM1YmM3XkEyXkFqcGc@._V1_.jpg"
  },
  "The Umbrella Academy (2019) [series]": {
   "id": "tt1312171",
