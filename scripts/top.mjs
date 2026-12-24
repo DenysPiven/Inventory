@@ -52,7 +52,7 @@ for await (const [id, type, en, , adult, year, , runtime, genres] of rows('title
   const r = rated.get(id);
   const series = type === 'tvSeries' || type === 'tvMiniSeries';
   const cartoon = studioOf.has(id) && /Animation/.test(genres) && Number(runtime) >= 40 && ['movie', 'video', 'tvMovie'].includes(type);
-  if (!r || adult === '1' || !(series || type === 'movie' || cartoon) || known.has(id) || !(Number(year) >= SINCE)) continue;
+  if (!r || adult === '1' || !(series || type === 'movie' || cartoon) || known.has(id) || !(Number(year) >= SINCE) || /Documentary/.test(genres)) continue;
   // A high rating from few people counts for less, as in the IMDb Top 250.
   const [middle, weight] = series ? [7.5, 60000] : [6.9, 50000];
   const score = (r.votes * r.rating + weight * middle) / (r.votes + weight);
