@@ -2,7 +2,7 @@ export const STRINGS = {
   en: {
     brand: 'Movies',
     library: 'Library', top: 'Top 100', topHint: 'Ranked by what I marked as a favourite, how often I rewatched it, series I watched to the end, and then the IMDb rating.', marked: 'favourite', finished: (n) => `all ${n}`, next: 'New', stats: 'Stats',
-    recommendations: 'For me', recommendationsHint: 'Not in the log yet, best rated first. Tick titles and copy the list.', decade: 'Released', anyDecade: 'Any time', studio: 'Cartoon studio', anyStudio: 'All studios', actor: 'Actor', anyActor: 'All actors', more: 'Show more', pick: (name) => `Select ${name}`, picked: 'Selected', copy: 'Copy', copied: 'Copied', copyFailed: 'Not copied', unpick: 'Clear', noRecommendations: 'No recommendations left.',
+    recommendations: 'For me', recommendationsHint: 'Not in the log yet, best rated first. Tick titles and copy the list.', from: 'Released from', to: 'Released up to', anyRelease: 'Any year', studio: 'Cartoon studio', anyStudio: 'All studios', actor: 'Actor', anyActor: 'All actors', more: 'Show more', pick: (name) => `Select ${name}`, picked: 'Selected', copy: 'Copy', copied: 'Copied', copyFailed: 'Not copied', unpick: 'Clear', noRecommendations: 'No recommendations left.',
     search: 'Search by title', all: 'All', films: 'Movies', series: 'Series', cartoons: 'Cartoons', anime: 'Anime',
     anyYear: 'All years', anyGenre: 'All genres', year: 'Year watched', genre: 'Genre', sort: 'Order',
     sorts: { recent: 'Recently watched', rating: 'IMDb rating', times: 'Most rewatched', newest: 'Newest releases', oldest: 'Oldest releases', title: 'By title' },
@@ -27,7 +27,7 @@ export const STRINGS = {
   uk: {
     brand: 'Фільми',
     library: 'Бібліотека', top: 'Топ 100', topHint: 'За позначками улюбленого, кількістю повторних переглядів, додивленими до кінця серіалами, а далі за рейтингом IMDb.', marked: 'улюблене', finished: (n) => `усі ${n}`, next: 'Новинки', stats: 'Статистика',
-    recommendations: 'Рекомендації', recommendationsHint: 'Цього ще немає в журналі, спершу найвищий рейтинг. Познач потрібне й скопіюй список.', decade: 'Роки виходу', anyDecade: 'Усі роки', studio: 'Студія мультиків', anyStudio: 'Усі студії', actor: 'Актор', anyActor: 'Усі актори', more: 'Показати ще', pick: (name) => `Вибрати: ${name}`, picked: 'Вибрано', copy: 'Копіювати', copied: 'Скопійовано', copyFailed: 'Не скопійовано', unpick: 'Скинути', noRecommendations: 'Рекомендацій не лишилося.',
+    recommendations: 'Рекомендації', recommendationsHint: 'Цього ще немає в журналі, спершу найвищий рейтинг. Познач потрібне й скопіюй список.', from: 'Вийшли від', to: 'Вийшли до', anyRelease: 'Будь-який рік', studio: 'Студія мультиків', anyStudio: 'Усі студії', actor: 'Актор', anyActor: 'Усі актори', more: 'Показати ще', pick: (name) => `Вибрати: ${name}`, picked: 'Вибрано', copy: 'Копіювати', copied: 'Скопійовано', copyFailed: 'Не скопійовано', unpick: 'Скинути', noRecommendations: 'Рекомендацій не лишилося.',
     search: 'Пошук за назвою', all: 'Усе', films: 'Фільми', series: 'Серіали', cartoons: 'Мультики', anime: 'Аніме',
     anyYear: 'Усі роки', anyGenre: 'Усі жанри', year: 'Рік перегляду', genre: 'Жанр', sort: 'Порядок',
     sorts: { recent: 'Нещодавно переглянуті', rating: 'Рейтинг IMDb', times: 'Найчастіше переглянуті', newest: 'Спершу новинки', oldest: 'Спершу старі', title: 'За назвою' },

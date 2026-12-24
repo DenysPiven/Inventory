@@ -3,7 +3,7 @@ import { $, LOCALES, esc, fold, load, on, renderSections, savedLang, saveLang, m
 
 
 const FILTERS = { q: '', type: 'all', year: '', genre: '', sort: 'recent', months: false };
-const REC_FILTERS = { recQ: '', recType: 'all', recGenre: '', recActor: '', recDecade: '', recStudio: '' };
+const REC_FILTERS = { recQ: '', recType: 'all', recGenre: '', recActor: '', recFrom: '', recTo: '', recStudio: '' };
 const state = { lang: savedLang(), tab: 'library', statsYear: '', ...FILTERS, ...REC_FILTERS };
 let data;
 let byId;
@@ -276,7 +276,7 @@ function renderRecommendations() {
   }
   const byName = (a, b) => a[1].localeCompare(b[1], state.lang);
   const genres = [...new Set(list.flatMap((x) => x.genres))].map((g) => [g, genreName(g, state.lang)]).sort(byName);
-  const decades = [...new Set(list.map((x) => Math.floor(x.year / 10) * 10))].sort((a, b) => b - a).map((d) => [String(d), `${d}–${d + 9}`]);
+  const released = [...new Set(list.map((x) => x.year))].sort((a, b) => b - a).map((y) => [String(y), y]);
   const studios = [...new Set(list.map((x) => x.studio).filter(Boolean))].sort().map((name) => [name, `${name} (${list.filter((x) => x.studio === name).length})`]);
   const actors = (data.actors ?? []).map((a, i) => [String(i), a[state.lang], list.filter((x) => x.actors?.includes(i)).length])
     .filter((a) => a[2]).sort(byName).map(([i, name, n]) => [i, `${name} (${n})`]);
@@ -287,7 +287,8 @@ function renderRecommendations() {
       <div class="selects">
         <label><span>${s.search}</span><input type="search" name="recQ" value="${esc(state.recQ)}" autocomplete="off" enterkeyhint="search"></label>
         ${select('recGenre', s.genre, [['', s.anyGenre], ...genres])}
-        ${select('recDecade', s.decade, [['', s.anyDecade], ...decades])}
+        ${select('recFrom', s.from, [['', s.anyRelease], ...released])}
+        ${select('recTo', s.to, [['', s.anyRelease], ...released])}
         ${select('recStudio', s.studio, [['', s.anyStudio], ...studios])}
         ${select('recActor', s.actor, [['', s.anyActor], ...actors])}
       </div>
@@ -303,7 +304,8 @@ function renderRecommended() {
   const list = data.recommendations.filter((x) =>
     isType(x, state.recType) &&
     (!state.recGenre || x.genres.includes(state.recGenre)) &&
-    (!state.recDecade || Math.floor(x.year / 10) * 10 === Number(state.recDecade)) &&
+    (!state.recFrom || x.year >= Number(state.recFrom)) &&
+    (!state.recTo || x.year <= Number(state.recTo)) &&
     (!state.recStudio || x.studio === state.recStudio) &&
     (!state.recActor || x.actors?.includes(Number(state.recActor))) &&
     (!q || x.search.includes(q)));
