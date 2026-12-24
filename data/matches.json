@@ -839,6 +839,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BOGNjNDI5ZGQtZjRjMy00NzQyLWFiYzQtYjcwNjM3ZDYwNThhXkEyXkFqcGc@._V1_.jpg"
  },
+ "CatDog (1998) [series] tt0154061": {
+  "id": "tt0154061",
+  "name": "CatDog",
+  "year": 1998,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZmQyMDJjNTItZTU1ZS00ZDRmLTk3MTAtNTA1NDc1MjMyNzRhXkEyXkFqcGc@._V1_.jpg"
+ },
  "Catch Me If You Can (2002)": {
   "id": "tt0264464",
   "name": "Catch Me If You Can",
@@ -1041,6 +1048,13 @@
   "year": 2024,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BYWFhOWMxNTYtZThiMi00ZmQ5LTlmODktN2QwNzUyZjMyZGQzXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Danny Phantom (2003) [series] tt0366005": {
+  "id": "tt0366005",
+  "name": "Danny Phantom",
+  "year": 2003,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNjJlNzc4ODktOGVjYS00MTJkLTgzZTYtZGViMDNlNmM2MGE2XkEyXkFqcGc@._V1_.jpg"
  },
  "Daredevil (2015) [series]": {
   "id": "tt3322312",
@@ -4751,6 +4765,13 @@
   "year": 2011,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BNWRiZTcyMDMtYTQ1Ni00YmJiLThiNDktMTEzNzFiZmZjNzNkXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Angry Beavers (1997) [series] tt0131664": {
+  "id": "tt0131664",
+  "name": "The Angry Beavers",
+  "year": 1997,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZWYzNjQ4YzAtMTc5YS00NzJhLWIyODgtM2EzOTEzODA1ZTQ3XkEyXkFqcGc@._V1_.jpg"
  },
  "The Apothecary Diaries (2023) [series]": {
   "id": "tt26743760",
