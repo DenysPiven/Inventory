@@ -60,7 +60,7 @@ Use the original or English title and the release year. The full syntax (partial
 - `scripts/build.mjs` matches titles to IMDb and collects ratings, genres, episode dates, Ukrainian titles and sequels. It needs no API keys.
 - `data/matches.json` remembers each match, so it never changes by itself.
 - `data/overrides.json` fixes individual titles by IMDb id: `uk`, `en`, `runtime`, `ignoreSeasons`, `skip` (hide a sequel), `next` (ids of sequels Wikidata does not link).
-- `data/recommendations.json` lists suggestions for the Recommendations tab, with titles in three languages and a reason. `group` puts titles under their own heading, such as an actor. A title disappears from the tab once it is in the log. Ticked titles are copied as text with their IMDb ids.
+- `data/recommendations.json` lists suggestions for the Recommendations tab, with titles in three languages and a reason. A title disappears from the tab once it is in the log. Ticked titles are copied as text with their IMDb ids.
 - `data/top.json` adds about 1,000 best rated movies, 300 series and more movies of famous actors to the same tab. `scripts/top.mjs` rebuilds it once a month; the numbers and the actors are at its top. `"skip": true` in `data/overrides.json` hides a title for good.
 - `data/telegram.json` holds the channel and the last imported post.
 - `data/library.json` is generated and is the only data file the site loads.

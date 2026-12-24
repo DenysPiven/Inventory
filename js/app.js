@@ -301,21 +301,12 @@ function renderRecommended() {
   const make = (x) => `<div class="pick">${tile(x, `<span>${x.year}</span>${star(x.rating)}
     <span class="size">${names(x).filter((n) => n !== title(x)).map(esc).join('<br>')}</span>${x.why ? `<span class="size why">${esc(x.why[state.lang])}</span>` : ''}`)}
     <button type="button" class="tick" data-pick="${x.id}" aria-pressed="${picks.has(x.id)}" aria-label="${esc(s.pick(title(x)))}"></button></div>`;
-  // Hand-made groups such as an actor come first, the rest is split by type. A search or a filter needs only the types.
-  const plain = q || state.recGenre || state.recActor || state.recType !== 'all';
-  const types = ['films', 'series', 'cartoons', 'anime'];
-  const groups = new Map();
-  for (const x of list) {
-    const key = (!plain && x.group?.[state.lang]) || typeOf(x);
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(x);
-  }
-  const made = [...groups.keys()].filter((key) => !types.includes(key)).sort((a, b) => a.localeCompare(b, state.lang));
-  $('#results').innerHTML = [...made, ...types.filter((type) => groups.has(type))].map((key) => {
-    const items = groups.get(key);
+  $('#results').innerHTML = ['films', 'series', 'cartoons', 'anime'].map((key) => {
+    const items = list.filter((x) => typeOf(x) === key);
+    if (!items.length) return '';
     const limit = shown.get(key) ?? PAGE;
-    return `<section class="block"><h2>${esc(types.includes(key) ? s[key] : key)} <small>${num(items.length)}</small></h2><div class="grid picks">${items.slice(0, limit).map(make).join('')}</div>
-      ${items.length > limit ? `<button type="button" class="button more" data-more="${esc(key)}">${s.more}</button>` : ''}</section>`;
+    return `<section class="block"><h2>${s[key]} <small>${num(items.length)}</small></h2><div class="grid picks">${items.slice(0, limit).map(make).join('')}</div>
+      ${items.length > limit ? `<button type="button" class="button more" data-more="${key}">${s.more}</button>` : ''}</section>`;
   }).join('') || `<p class="empty">${s.nothing}</p><button type="button" class="button" data-clear>${s.clear}</button>`;
 }
 
