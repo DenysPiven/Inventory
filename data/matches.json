@@ -62,6 +62,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYjgzNjFkMmItOGJhNi00NWM3LWJlYTUtNDExMGQ3ZTI3NjJkXkEyXkFqcGc@._V1_.jpg"
  },
+ "A Bug's Life (1998) tt0120623": {
+  "id": "tt0120623",
+  "name": "A Bug's Life",
+  "year": 1998,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNGI3Mjc1ZjUtYTJhYS00NjBiLTgyYjctODU5NTNlMWJiYjYzXkEyXkFqcGc@._V1_.jpg"
+ },
  "A Christmas Carol (2009) tt1067106": {
   "id": "tt1067106",
   "name": "A Christmas Carol",
@@ -524,6 +531,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYTY3NDg2YzktYWFjZC00MTExLTlmZDctMGY3MWYzZTlkYTNiXkEyXkFqcGc@._V1_.jpg"
  },
+ "Bee Movie (2007) tt0389790": {
+  "id": "tt0389790",
+  "name": "Bee Movie",
+  "year": 2007,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjE1MDYxOTA4MF5BMl5BanBnXkFtZTcwMDE0MDUzMw@@._V1_.jpg"
+ },
  "Beef (2023) [series]": {
   "id": "tt14403178",
   "name": "Beef",
@@ -650,6 +664,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTA2NDc3Njg5NDVeQTJeQWpwZ15BbWU4MDc1NDcxNTUz._V1_.jpg"
  },
+ "Bolt (2008) tt0397892": {
+  "id": "tt0397892",
+  "name": "Bolt",
+  "year": 2008,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTY3NGVkMmItYWNjMy00MmE0LTlkZmUtNGIxZGJmZTA1YWI0XkEyXkFqcGc@._V1_.jpg"
+ },
  "Boruto: Naruto Next Generations (2017) [series]": {
   "id": "tt6342474",
   "name": "Boruto: Naruto Next Generations",
@@ -663,6 +684,13 @@
   "year": 2020,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNThlODU1ZjAtMWZkOS00NDc4LWE5ZjYtZTk1NzYwZTdjMmJhXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Brave (2012) tt1217209": {
+  "id": "tt1217209",
+  "name": "Brave",
+  "year": 2012,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMzgwODk3ODA1NF5BMl5BanBnXkFtZTcwNjU3NjQ0Nw@@._V1_.jpg"
  },
  "Breaking Bad (2008) [series]": {
   "id": "tt0903747",
@@ -782,6 +810,20 @@
   "year": 2006,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTg5NzY0MzA2MV5BMl5BanBnXkFtZTYwNDc3NTc2._V1_.jpg"
+ },
+ "Cars 2 (2011) tt1216475": {
+  "id": "tt1216475",
+  "name": "Cars 2",
+  "year": 2011,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTUzNTc3MTU3M15BMl5BanBnXkFtZTcwMzIxNTc3NA@@._V1_.jpg"
+ },
+ "Cars 3 (2017) tt3606752": {
+  "id": "tt3606752",
+  "name": "Cars 3",
+  "year": 2017,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTc0NzU2OTYyN15BMl5BanBnXkFtZTgwMTkwOTg2MTI@._V1_.jpg"
  },
  "Cashback (2006)": {
   "id": "tt0460740",
@@ -1763,6 +1805,13 @@
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BNjYxNDgxM2MtYzNmNi00ODYwLWI0ZmEtZDM3M2QwZGQ3MWI3XkEyXkFqcGc@._V1_.jpg"
  },
+ "G-Force (2009) tt0436339": {
+  "id": "tt0436339",
+  "name": "G-Force",
+  "year": 2009,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTM4NTY3MzY2MV5BMl5BanBnXkFtZTcwMDQ1NTM2Mg@@._V1_.jpg"
+ },
  "G.I. Joe: Retaliation (2013)": {
   "id": "tt1583421",
   "name": "G.I. Joe: Retaliation",
@@ -2175,6 +2224,13 @@
   "year": 2005,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNzYyNzM2NzM2NF5BMl5BanBnXkFtZTcwNjg5NTQzMw@@._V1_.jpg"
+ },
+ "Home (2015) tt2224026": {
+  "id": "tt2224026",
+  "name": "Home",
+  "year": 2015,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjExOTQ4MDMyMV5BMl5BanBnXkFtZTgwMTE3NDM2MzE@._V1_.jpg"
  },
  "Home Alone (1990) tt0099785": {
   "id": "tt0099785",
@@ -2771,6 +2827,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjE3MDM4NTg0NV5BMl5BanBnXkFtZTcwNjI4MTczMw@@._V1_.jpg"
  },
+ "Leroy & Stitch (2006) tt0486761": {
+  "id": "tt0486761",
+  "name": "Leroy & Stitch",
+  "year": 2006,
+  "kind": "video",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNDcxMWNmYjQtMTY2OS00YjMwLWI4YzEtNmM3MGU1Yzc0YzhkXkEyXkFqcGc@._V1_.jpg"
+ },
  "Liar Liar (1997) tt0119528": {
   "id": "tt0119528",
   "name": "Liar Liar",
@@ -2883,6 +2946,20 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@._V1_.jpg"
  },
+ "Madagascar 3: Europe's Most Wanted (2012) tt1277953": {
+  "id": "tt1277953",
+  "name": "Madagascar 3: Europe's Most Wanted",
+  "year": 2012,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BYTM5OWRiZTAtOTNkMS00NzNhLTkwYmYtMWI1MzkyMjE3MWE1XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Madagascar: Escape 2 Africa (2008) tt0479952": {
+  "id": "tt0479952",
+  "name": "Madagascar: Escape 2 Africa",
+  "year": 2008,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BOTg0ZDIwZmYtNTY2Zi00MzBlLWJkNWEtOWI5NzFmNGQwODZmXkEyXkFqcGc@._V1_.jpg"
+ },
  "Madame Web (2024)": {
   "id": "tt11057302",
   "name": "Madame Web",
@@ -2973,6 +3050,13 @@
   "year": 2015,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjE3MDU2NzQyMl5BMl5BanBnXkFtZTgwMzQxMDQ3NTE@._V1_.jpg"
+ },
+ "Meet the Robinsons (2007) tt0396555": {
+  "id": "tt0396555",
+  "name": "Meet the Robinsons",
+  "year": 2007,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjVjY2E5MWYtZDZmNy00NzllLThlNzEtMmQ4MjExNTIxZDUzXkEyXkFqcGc@._V1_.jpg"
  },
  "Megamind (2010)": {
   "id": "tt1001526",
@@ -3092,6 +3176,20 @@
   "year": 2015,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjE2MDY5MTk1OF5BMl5BanBnXkFtZTgwODM3NjA2NDE@._V1_.jpg"
+ },
+ "Monsters University (2013) tt1453405": {
+  "id": "tt1453405",
+  "name": "Monsters University",
+  "year": 2013,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTUyODgwMDU3M15BMl5BanBnXkFtZTcwOTM4MjcxOQ@@._V1_.jpg"
+ },
+ "Monsters vs. Aliens (2009) tt0892782": {
+  "id": "tt0892782",
+  "name": "Monsters vs. Aliens",
+  "year": 2009,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTY0OTQ3MzE3MV5BMl5BanBnXkFtZTcwMDQyMzMzMg@@._V1_.jpg"
  },
  "Monsters, Inc. (2001)": {
   "id": "tt0198781",
@@ -3610,6 +3708,13 @@
   "year": 2013,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BOGM0NGY3ZmItOGE2ZC00OWIxLTk0N2EtZWY4Yzg3ZDlhNGI3XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Penguins of Madagascar (2014) tt1911658": {
+  "id": "tt1911658",
+  "name": "Penguins of Madagascar",
+  "year": 2014,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTEyMDg4MDU4MjdeQTJeQWpwZ15BbWU4MDQyOTc3MjIx._V1_.jpg"
  },
  "Perfume: The Story of a Murderer (2006)": {
   "id": "tt0396171",
@@ -4745,6 +4850,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTYwNTc0NTM2NF5BMl5BanBnXkFtZTgwNjkyMjg4MTI@._V1_.jpg"
  },
+ "The Boss Baby (2017) tt3874544": {
+  "id": "tt3874544",
+  "name": "The Boss Baby",
+  "year": 2017,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTg5MzUxNzgxNV5BMl5BanBnXkFtZTgwMTM2NzQ3MjI@._V1_.jpg"
+ },
  "The Boy in the Striped Pajamas (2008)": {
   "id": "tt0914798",
   "name": "The Boy in the Striped Pajamas",
@@ -4800,6 +4912,13 @@
   "year": 2023,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMDkxMTUxOTQtYzM4Yi00YzA2LTgzOTYtNDg2NTliODE0ZTRjXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Croods (2013) tt0481499": {
+  "id": "tt0481499",
+  "name": "The Croods",
+  "year": 2013,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BODU3NzI5ODc1NV5BMl5BanBnXkFtZTcwODQ2NDU1OA@@._V1_.jpg"
  },
  "The Cuphead Show! (2022) [series]": {
   "id": "tt10611608",
@@ -4955,6 +5074,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BODE1YjEzYzYtNWVmZC00ZjU5LTgzNjgtZWRmNjhiMTVjNGU0XkEyXkFqcGc@._V1_.jpg"
  },
+ "The Good Dinosaur (2015) tt1979388": {
+  "id": "tt1979388",
+  "name": "The Good Dinosaur",
+  "year": 2015,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTc5MTg2NjQ4MV5BMl5BanBnXkFtZTgwNzcxOTY5NjE@._V1_.jpg"
+ },
  "The Good Doctor (2017) [series]": {
   "id": "tt6470478",
   "name": "The Good Doctor",
@@ -5108,6 +5234,13 @@
   "year": 2018,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BY2Q3MDFiZGQtMjc4NS00MDJiLWFmYjgtNmI0MTQwMzUyOWNmXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Hunchback of Notre Dame II (2002) tt0257778": {
+  "id": "tt0257778",
+  "name": "The Hunchback of Notre Dame II",
+  "year": 2002,
+  "kind": "video",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZTM0YjA5M2MtZGUyYS00YjdkLTk4ZjQtYTQxNGU5ZjM4OWM2XkEyXkFqcGc@._V1_.jpg"
  },
  "The Hunger Games (2012)": {
   "id": "tt1392170",
@@ -5304,6 +5437,13 @@
   "year": 1994,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BZGRiZDZhZjItM2M3ZC00Y2IyLTk3Y2MtMWY5YjliNDFkZTJlXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Lion King II: Simba's Pride (1998) tt0120131": {
+  "id": "tt0120131",
+  "name": "The Lion King II: Simba's Pride",
+  "year": 1998,
+  "kind": "video",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMmJlZDQ0M2UtZjgwNC00MjgxLWIzNjAtY2MyNzIyNjliYjRkXkEyXkFqcGc@._V1_.jpg"
  },
  "The Little Mermaid (1989) tt0097757": {
   "id": "tt0097757",
@@ -5556,6 +5696,13 @@
   "year": 2018,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMTYyMjYxMjEzOF5BMl5BanBnXkFtZTgwMjAwNDE3NjM@._V1_.jpg"
+ },
+ "The Princess and the Frog (2009) tt0780521": {
+  "id": "tt0780521",
+  "name": "The Princess and the Frog",
+  "year": 2009,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BOTE3YTExYTEtOTUxZC00OTM0LWJmYmItMDk5YjczNmIwNzA2XkEyXkFqcGc@._V1_.jpg"
  },
  "The Professor (2018)": {
   "id": "tt6865690",
@@ -5991,6 +6138,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNzU3ZDA2MmUtYzFhMS00OGYyLWI3MDgtNDI4Zjg2YmRkNGYzXkEyXkFqcGc@._V1_.jpg"
  },
+ "Trolls (2016) tt1679335": {
+  "id": "tt1679335",
+  "name": "Trolls",
+  "year": 2016,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTkxNDc3OTcxMV5BMl5BanBnXkFtZTgwODk2NjAzOTE@._V1_.jpg"
+ },
  "Trolls World Tour (2020)": {
   "id": "tt6587640",
   "name": "Trolls World Tour",
@@ -6018,6 +6172,13 @@
   "year": 2022,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BZWQ2ZmFjM2UtZDI3My00ZWJiLWFlZTQtOWI4OGFiMmMzNWZiXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Turbo (2013) tt1860353": {
+  "id": "tt1860353",
+  "name": "Turbo",
+  "year": 2013,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTA4NTgwMjM5MzheQTJeQWpwZ15BbWU3MDg2ODA1ODk@._V1_.jpg"
  },
  "Turning Red (2022)": {
   "id": "tt8097030",
