@@ -3856,6 +3856,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNTg4NDRhY2QtZjk4NS00MDlhLTgzYmQtYjZhNmMxMzFkYzkwXkEyXkFqcGc@._V1_.jpg"
  },
+ "Rain Man (1988) tt0095953": {
+  "id": "tt0095953",
+  "name": "Rain Man",
+  "year": 1988,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BZDUzODNkNGUtNzJjNi00ODFlLTkzMzktMGNkOTIwYWM2YTQzXkEyXkFqcGc@._V1_.jpg"
+ },
  "Ralph Breaks the Internet (2018)": {
   "id": "tt5848272",
   "name": "Ralph Breaks the Internet",
@@ -4226,6 +4233,13 @@
   "year": 2005,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BY2ExOGM1MDQtYmRjZS00NDAzLTlmMDAtMmE3YjQ1MzNlZTllXkEyXkFqcGc@._V1_.jpg"
+ },
+ "Skyfall (2012) tt1074638": {
+  "id": "tt1074638",
+  "name": "Skyfall",
+  "year": 2012,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNjAzMWNkODUtM2FlMi00NzgyLWJhMGUtMWEyNDYyZGFiN2RlXkEyXkFqcGc@._V1_.jpg"
  },
  "Skyscraper (2018)": {
   "id": "tt5758778",
@@ -5038,6 +5052,13 @@
   "year": 2025,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BOGM5MzA3MDAtYmEwMi00ZDNiLTg4MDgtMTZjOTc0ZGMyNTIwXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The Fifth Element (1997) tt0119116": {
+  "id": "tt0119116",
+  "name": "The Fifth Element",
+  "year": 1997,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BODU4ZTE5MWYtNmY2MC00NDkyLTk0NDgtNTk5YjgzMzc4NmQwXkEyXkFqcGc@._V1_.jpg"
  },
  "The Flash (2014) [series]": {
   "id": "tt3107288",
@@ -6046,6 +6067,13 @@
   "year": 1994,
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMDdkOWRjYzktYTA3Ny00YWFkLWFkYTItNTE5ZDk2MDQxMjI3XkEyXkFqcGc@._V1_.jpg"
+ },
+ "Titanic (1997) tt0120338": {
+  "id": "tt0120338",
+  "name": "Titanic",
+  "year": 1997,
+  "kind": "movie",
+  "poster": "https://m.media-amazon.com/images/M/MV5BYzYyN2FiZmUtYWYzMy00MzViLWJkZTMtOGY1ZjgzNWMwN2YxXkEyXkFqcGc@._V1_.jpg"
  },
  "To Your Eternity (2021) [series]": {
   "id": "tt12063450",

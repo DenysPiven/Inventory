@@ -13,6 +13,10 @@
 //   > english || українська note for the line above
 
 # 2017
+Titanic (1997) tt0120338
+Rain Man (1988) tt0095953
+Skyfall (2012) tt1074638
+The Fifth Element (1997) tt0119116
 Monsters University (2013) tt1453405
 A Bug's Life (1998) tt0120623
 The Princess and the Frog (2009) tt0780521
