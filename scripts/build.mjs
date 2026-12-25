@@ -152,7 +152,7 @@ function build(t) {
   }
   if (t.log.some(isPlan)) out.planned = t.log.filter(isPlan).flatMap((e) => e.seasons ?? []);
 
-  if (t.series && views.length) {
+  if (t.series && (views.length || out.planned)) {
     const best = {};
     for (const e of seen) for (const [n, c] of Object.entries(covered(e, seasons))) best[n] = Math.max(best[n] ?? 0, c);
     const last = Math.max(0, ...Object.keys(best).map(Number));
@@ -161,10 +161,13 @@ function build(t) {
       if (Number(n) < last || (o.ignoreSeasons ?? []).includes(Number(n))) continue;
       const aired = s.dates.filter((d) => d && d <= today).length;
       const left = aired - (best[n] ?? 0);
-      const upcoming = s.dates.filter((d) => d > today).sort()[0];
+      // Dates of the coming episodes let the page tell a finished season from one that is still airing.
+      const ahead = s.dates.filter((d) => d > today).sort();
+      const undated = s.dates.filter((d) => !d).length;
+      const rest = { ahead: ahead.length ? ahead : undefined, undated: undated || undefined };
       if (left > 0 && !(Number(n) === last && seen.some((e) => e.seasons?.includes(last)))) {
-        news.push({ season: Number(n), left, total: s.episodes, date: s.dates.filter((d) => d && d <= today).sort().at(-1) });
-      } else if (upcoming) news.push({ season: Number(n), soon: upcoming });
+        news.push({ season: Number(n), left, total: s.episodes, date: s.dates.filter((d) => d && d <= today).sort().at(-1), ...rest });
+      } else if (ahead.length) news.push({ season: Number(n), soon: ahead[0], total: s.episodes, ...rest });
     }
     if (news.length) out.fresh = news;
     if (m.status === 'Ended') out.ended = true;

@@ -64,7 +64,7 @@ Use the original or English title and the release year. The full syntax (partial
 - `data/top.json` adds about 1,000 best rated movies, 300 series, more movies of famous actors and all cartoons of Pixar, DreamWorks and Disney to the same tab, all released since 1980. Documentaries are left out. `scripts/top.mjs` rebuilds it once a month; the numbers, actors and studios are at its top. `"skip": true` in `data/overrides.json` hides a title for good.
 - `data/telegram.json` holds the channel and the last imported post.
 - `data/library.json` is generated and is the only data file the site loads.
-- A GitHub Action imports new posts and rebuilds the library once a week and after each push, so new seasons appear without any work. On the first Monday of a month, or when started by hand with `full`, it also refreshes all books, board games and songs.
+- A GitHub Action imports new posts and rebuilds the library once a week and after each push, so new seasons appear without any work. The New tab separates seasons that are fully out from those still airing, by the episode dates in `data/library.json` and today's date. On the first Monday of a month, or when started by hand with `full`, it also refreshes all books, board games and songs.
 
 ## Development
 

@@ -196,6 +196,27 @@ function renderTop() {
     }).join('')}</div></section>`;
 }
 
+// The library is rebuilt once a week, so episodes released since then are counted here.
+function catchUp(f, today) {
+  const aired = (f.ahead ?? []).filter((d) => d <= today);
+  if (!aired.length) return f;
+  const ahead = f.ahead.slice(aired.length);
+  return { ...f, soon: undefined, left: (f.left ?? 0) + aired.length, date: aired.at(-1), ahead: ahead.length ? ahead : undefined };
+}
+const waiting = (f) => (f.ahead?.length ?? 0) + (f.undated ?? 0);
+// A new season with a single known episode is most likely not fully listed yet.
+const unlisted = (f) => f.total === 1 && Date.now() - parseDay(f.date) < 30 * 864e5;
+const airing = (f) => f.left > 0 && (waiting(f) > 0 || unlisted(f));
+const progress = (f) => (f.total === 1 ? count(f.left, 'episode') : t().outOf(f.total - waiting(f), f.total));
+const finale = (f) => (f.undated ? null : f.ahead?.at(-1));
+
+// The last line of a tile: is it time to watch, or is it better to wait?
+function release(x, f) {
+  const s = t();
+  if (!airing(f)) return x.ended ? s.ended : s.complete;
+  return finale(f) ? s.finale(date(finale(f), true)) : s.noFinale;
+}
+
 function renderNext() {
   const s = t();
   const out = [];
@@ -214,16 +235,22 @@ function renderNext() {
   const block = (head, hint, tiles) => (tiles.length ? `<section class="block"><h2>${head}</h2>${hint ? `<p class="hint">${hint}</p>` : ''}${grid(tiles)}</section>` : '');
 
   $('#main').innerHTML = [
-    block(s.out, s.outHint, out.map(([x, f]) => {
+    block(s.out, s.outHint, out.filter(([, f]) => !airing(f.at(-1))).map(([x, f]) => {
       const label = f.length > 1 ? `${s.seasons} ${ranges(f.map((i) => i.season))}` : s.newEpisodes(f[0].season, count(f[0].left, 'episode'));
-      return tile(x, `<span class="hot">${label}</span>`);
+      return tile(x, `<span class="hot">${label}</span><span>${release(x, f[0])}</span>`);
     })),
+    block(s.airing, s.airingHint, out.filter(([, f]) => airing(f.at(-1)))
+      .sort((a, b) => (finale(a[1].at(-1)) ?? '9').localeCompare(finale(b[1].at(-1)) ?? '9'))
+      .map(([x, f]) => {
+        const last = f.at(-1);
+        return tile(x, `<span class="hot">${s.newEpisodes(last.season, progress(last))}</span><span>${release(x, last)}</span>`);
+      })),
     block(s.soon, '', [
       ...soon.map(([x, f]) => [f.soon, x, s.premieres(f.season, date(f.soon))]),
       ...coming.map((x) => [x.released, x, date(x.released)]),
     ].sort((a, b) => a[0].localeCompare(b[0])).map(([, x, label]) => tile(x, `<span class="hot">${label}</span>`))),
     block(s.sequels, '', sequels.map((x) => tile(x, `<span>${x.year}. ${s.after}: ${esc(title(byId.get(x.after)))}</span>`))),
-    block(s.planned, '', plans.map((x) => tile(x, `<span>${x.planned.length ? `${x.planned.length > 1 ? s.seasons : s.season} ${ranges(x.planned)}` : x.year}</span>${star(x.rating)}`))),
+    block(s.planned, '', plans.map((x) => tile(x, `<span>${x.planned.length ? `${x.planned.length > 1 ? s.seasons : s.season} ${ranges(x.planned)}` : x.year}</span>${x.fresh?.some((f) => f.left) ? `<span>${release(x, x.fresh.findLast((f) => f.left))}</span>` : ''}${star(x.rating)}`))),
   ].join('') || `<p class="empty">${s.empty}</p>`;
 }
 
@@ -442,7 +469,14 @@ function viewings(views) {
 function renderCard(x) {
   const s = t();
   const facts = [x.year, ...(x.genres ?? []).slice(0, 3).map((g) => genreName(g, state.lang))].join(', ');
-  const fresh = (x.fresh ?? []).map((f) => (f.soon ? s.premieres(f.season, date(f.soon)) : s.newEpisodes(f.season, count(f.left, 'episode'))));
+  const fresh = (x.fresh ?? []).map((f) => {
+    const end = finale(f);
+    if (f.soon) return s.premieres(f.season, date(f.soon)) + (f.total > 1 && end ? `, ${end === f.soon ? s.atOnce(count(f.total, 'part')) : s.finale(date(end))}` : '');
+    if (!airing(f)) return s.newEpisodes(f.season, count(f.left, 'episode'));
+    return `${s.newEpisodes(f.season, progress(f))}, ${[f.ahead?.length > 1 && s.nextOn(date(f.ahead[0])), end ? s.finale(date(end)) : s.noFinale].filter(Boolean).join(', ')}`;
+  });
+  const ready = x.fresh?.findLast((f) => f.left);
+  if (ready && !airing(ready)) fresh.push(x.ended ? s.ended : s.complete);
   const others = x.ru ? names(x).filter((n) => n !== title(x)) : [otherTitle(x)].filter((n) => n && n !== title(x));
   $('#card').innerHTML = `<form method="dialog"><button class="close" aria-label="${s.close}">×</button></form>
     ${x.poster ? `<img src="${esc(poster(x, 600))}" alt="" width="300" height="450">` : ''}
@@ -568,6 +602,8 @@ export async function start() {
     if (!data) {
       data = await load('library');
       data.recommendations ??= [];
+      const today = new Date().toISOString().slice(0, 10);
+      for (const x of data.titles) x.fresh &&= x.fresh.map((f) => catchUp(f, today));
       byId = new Map([...data.recommendations, ...data.sequels, ...data.titles].map((x) => [x.id, x]));
       for (const x of data.titles) {
         x.views.sort((a, b) => sortKey(a).localeCompare(sortKey(b)) || a.order - b.order);
