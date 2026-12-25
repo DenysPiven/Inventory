@@ -227,19 +227,22 @@ function renderNext() {
     if (ready.length) out.push([x, ready]);
     if (later) soon.push([x, later]);
   }
-  // Series that go on come first, finished ones after them, the newest on top in both groups.
-  out.sort((a, b) => Boolean(a[0].ended) - Boolean(b[0].ended) || b[1].at(-1).date.localeCompare(a[1].at(-1).date));
+  out.sort((a, b) => b[1].at(-1).date.localeCompare(a[1].at(-1).date));
   const today = new Date().toISOString().slice(0, 10);
   const sequels = data.sequels.filter((x) => x.released && x.released <= today).sort((a, b) => b.released.localeCompare(a.released));
   const coming = data.sequels.filter((x) => x.released > today);
   const plans = data.titles.filter((x) => x.planned);
   const block = (head, hint, tiles) => (tiles.length ? `<section class="block"><h2>${head}</h2>${hint ? `<p class="hint">${hint}</p>` : ''}${grid(tiles)}</section>` : '');
 
+  const complete = out.filter(([, f]) => !airing(f.at(-1)));
+  const season = ([x, f]) => {
+    const label = f.length > 1 ? `${s.seasons} ${ranges(f.map((i) => i.season))}` : s.newEpisodes(f[0].season, count(f[0].left, 'episode'));
+    return tile(x, `<span class="hot">${label}</span>`);
+  };
+
   $('#main').innerHTML = [
-    block(s.out, s.outHint, out.filter(([, f]) => !airing(f.at(-1))).map(([x, f]) => {
-      const label = f.length > 1 ? `${s.seasons} ${ranges(f.map((i) => i.season))}` : s.newEpisodes(f[0].season, count(f[0].left, 'episode'));
-      return tile(x, `<span class="hot">${label}</span><span>${release(x, f[0])}</span>`);
-    })),
+    block(s.out, s.outHint, complete.filter(([x]) => !x.ended).map(season)),
+    block(s.over, s.overHint, complete.filter(([x]) => x.ended).map(season)),
     block(s.airing, s.airingHint, out.filter(([, f]) => airing(f.at(-1)))
       .sort((a, b) => (finale(a[1].at(-1)) ?? '9').localeCompare(finale(b[1].at(-1)) ?? '9'))
       .map(([x, f]) => {
