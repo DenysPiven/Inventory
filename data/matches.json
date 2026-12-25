@@ -2617,6 +2617,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BZTVmZWFmYWYtZTY1NC00Yjg5LTkxZGItZjhiYTExNTExNjA3XkEyXkFqcGc@._V1_.jpg"
  },
+ "Jackie Chan Adventures (2000) [series] tt0259141": {
+  "id": "tt0259141",
+  "name": "Jackie Chan Adventures",
+  "year": 2000,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMjI1ZTkxMmMtYmZhYS00MjQwLWIyMGUtN2VmMTBkYWRkNmE1XkEyXkFqcGc@._V1_.jpg"
+ },
  "Jerry and Marge Go Large (2022)": {
   "id": "tt8323668",
   "name": "Jerry & Marge Go Large",
