@@ -227,7 +227,8 @@ function renderNext() {
     if (ready.length) out.push([x, ready]);
     if (later) soon.push([x, later]);
   }
-  out.sort((a, b) => b[1].at(-1).date.localeCompare(a[1].at(-1).date));
+  // Series that go on come first, finished ones after them, the newest on top in both groups.
+  out.sort((a, b) => Boolean(a[0].ended) - Boolean(b[0].ended) || b[1].at(-1).date.localeCompare(a[1].at(-1).date));
   const today = new Date().toISOString().slice(0, 10);
   const sequels = data.sequels.filter((x) => x.released && x.released <= today).sort((a, b) => b.released.localeCompare(a.released));
   const coming = data.sequels.filter((x) => x.released > today);
