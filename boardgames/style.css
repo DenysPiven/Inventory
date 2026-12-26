@@ -24,6 +24,8 @@ main { padding-top: 4px; }
 .podium .rank { left: 0; background: var(--velvet-deep); }
 .best { margin: 6px 0 34px; }
 .figures { margin-top: 52px; }
+.folk { margin-top: 52px; }
+.folk .hint { margin-bottom: 16px; }
 dialog::backdrop { background: #03150fd9; }
 dialog > img { aspect-ratio: auto; max-height: 300px; object-fit: contain; object-position: top; }
 .columns { margin-top: 44px; }

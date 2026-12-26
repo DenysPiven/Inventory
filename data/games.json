@@ -887,7 +887,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 700
+   "price": 700,
+   "folk": true
   },
   {
    "id": "188",
@@ -912,7 +913,8 @@
     2
    ],
    "played": true,
-   "price": 700
+   "price": 700,
+   "folk": true
   },
   {
    "id": "118950",
@@ -937,7 +939,8 @@
     8
    ],
    "played": true,
-   "price": 150
+   "price": 150,
+   "folk": true
   },
   {
    "id": "46147",
@@ -1241,7 +1244,8 @@
     4
    ],
    "played": true,
-   "price": 200
+   "price": 200,
+   "folk": true
   },
   {
    "id": "2083",
@@ -1267,7 +1271,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 200
+   "price": 200,
+   "folk": true
   },
   {
    "id": "2397",
@@ -1292,7 +1297,8 @@
     2
    ],
    "played": true,
-   "price": 400
+   "price": 400,
+   "folk": true
   },
   {
    "id": "158392",
@@ -1613,7 +1619,8 @@
     9
    ],
    "played": true,
-   "price": 50
+   "price": 50,
+   "folk": true
   },
   {
    "id": "2511",
@@ -1864,7 +1871,8 @@
    "rating": 5.7,
    "weight": 1,
    "played": true,
-   "price": "Безцінно"
+   "price": "Безцінно",
+   "folk": true
   },
   {
    "id": "30618",
@@ -1888,7 +1896,8 @@
     7
    ],
    "played": true,
-   "price": "Безцінно"
+   "price": "Безцінно",
+   "folk": true
   },
   {
    "id": "33406",
@@ -1912,7 +1921,8 @@
     4
    ],
    "played": true,
-   "price": 500
+   "price": 500,
+   "folk": true
   },
   {
    "id": "463",
@@ -2014,7 +2024,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "folk": true
   },
   {
    "id": "218603",
@@ -2115,7 +2126,8 @@
     4
    ],
    "played": true,
-   "price": 300
+   "price": 300,
+   "folk": true
   },
   {
    "id": "2448",
@@ -2140,7 +2152,8 @@
     2
    ],
    "played": true,
-   "price": 700
+   "price": 700,
+   "folk": true
   },
   {
    "id": "199561",
@@ -2191,7 +2204,8 @@
     2
    ],
    "played": true,
-   "price": 0
+   "price": 0,
+   "folk": true
   },
   {
    "id": "2425",
@@ -2216,7 +2230,8 @@
     2
    ],
    "played": true,
-   "price": 100
+   "price": 100,
+   "folk": true
   },
   {
    "id": "174430",
@@ -2309,7 +2324,8 @@
    "image": "https://cf.geekdo-images.com/jVJU27nTg7xLT34bhFlr6A__previewthumb/img/7JxRlSxY9R-YEd5G-xBCF0iX_io=/fit-in/300x320/filters:strip_icc()/pic9192376.jpg",
    "rating": 6.1,
    "played": true,
-   "price": 0
+   "price": 0,
+   "folk": true
   },
   {
    "id": "217633",
@@ -2328,7 +2344,8 @@
    "image": "https://cf.geekdo-images.com/EctHQ9OMsI0JpRQ1YEDE7g__previewthumb/img/Tz66qpoZPr3jG-V_gnYOQh-KQoA=/fit-in/300x320/filters:strip_icc()/pic7439540.jpg",
    "rating": 7,
    "played": true,
-   "price": 0
+   "price": 0,
+   "folk": true
   },
   {
    "id": "14707",
@@ -2347,7 +2364,8 @@
     null
    ],
    "played": true,
-   "price": 0
+   "price": 0,
+   "folk": true
   },
   {
    "id": "post-192",
@@ -2364,7 +2382,8 @@
    ],
    "played": true,
    "image": "../data/photos/post-192.jpg",
-   "price": 0
+   "price": 0,
+   "folk": true
   },
   {
    "id": "post-193",
@@ -2381,7 +2400,8 @@
    ],
    "played": true,
    "image": "../data/photos/post-193.jpg",
-   "price": 0
+   "price": 0,
+   "folk": true
   },
   {
    "id": "36754",
@@ -2396,7 +2416,8 @@
    "image": "https://cf.geekdo-images.com/6us7bUd0AjWcHo_sjun63Q__previewthumb/img/D0JYlVhVqQCrBdGC7RVxoEPrTgU=/fit-in/300x320/filters:strip_icc()/pic339661.jpg",
    "rating": 4.7,
    "played": true,
-   "price": 0
+   "price": 0,
+   "folk": true
   },
   {
    "id": "7316",
@@ -2421,7 +2442,8 @@
     3
    ],
    "played": true,
-   "price": 500
+   "price": 500,
+   "folk": true
   },
   {
    "id": "320",
@@ -2591,7 +2613,8 @@
     2
    ],
    "played": true,
-   "price": 100
+   "price": 100,
+   "folk": true
   },
   {
    "id": "post-207",
@@ -2608,7 +2631,8 @@
    ],
    "played": true,
    "image": "../data/photos/post-207.jpg",
-   "price": 0
+   "price": 0,
+   "folk": true
   },
   {
    "id": "201406",
@@ -3243,7 +3267,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 50
+   "price": 50,
+   "folk": true
   },
   {
    "id": "2065",
@@ -3268,7 +3293,8 @@
     2
    ],
    "played": true,
-   "price": "Безцінно"
+   "price": "Безцінно",
+   "folk": true
   },
   {
    "id": "post-243",
