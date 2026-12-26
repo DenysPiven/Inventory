@@ -1133,6 +1133,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNGY3N2ZhYmMtYTlmYi00ZWIzLWJiZWMtMjgxMjljYTk3MDAwXkEyXkFqcGc@._V1_.jpg"
  },
+ "Death March to the Parallel World Rhapsody (2018) [series] tt7712706": {
+  "id": "tt7712706",
+  "name": "Death March to the Parallel World Rhapsody",
+  "year": 2018,
+  "kind": "tvMiniSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BM2YwNDdjOTktZjY2Yy00NTcxLWEzOTMtMGFlMTdlMzljNTdiXkEyXkFqcGc@._V1_.jpg"
+ },
  "Death Note (2006) [series]": {
   "id": "tt0877057",
   "name": "Death Note",
@@ -2141,6 +2148,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYWJmM2M1YzItMjY1Ni00YzRmLTg5YWYtNDFmNTJjNzQ0ODkyXkEyXkFqcGc@._V1_.jpg"
  },
+ "Harry Potter and the Philosopher's Stone (2026) [series] tt13918446": {
+  "id": "tt13918446",
+  "name": "Harry Potter",
+  "year": 2026,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BYjZiZDYxYjAtYmUwNy00YTQ5LWFkZmUtZTlhMDE4ODA1ZTM1XkEyXkFqcGc@._V1_.jpg"
+ },
  "Harry Potter and the Prisoner of Azkaban (2004)": {
   "id": "tt0304141",
   "name": "Harry Potter and the Prisoner of Azkaban",
@@ -2841,6 +2855,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMmY3MDAyNDQtYmE2ZS00ZTBiLTgxZjctYTUwOGFjOThmMGU3XkEyXkFqcGc@._V1_.jpg"
  },
+ "Lanterns (2026) [series] tt26545992": {
+  "id": "tt26545992",
+  "name": "Lanterns",
+  "year": 2026,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNTRiYzEwNWYtNTIxMi00OWZiLWI3ZjItYzI3ODYzNzc4MGIzXkEyXkFqcGc@._V1_.jpg"
+ },
  "Law Abiding Citizen (2009)": {
   "id": "tt1197624",
   "name": "Law Abiding Citizen",
@@ -3219,6 +3240,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjE2MDY5MTk1OF5BMl5BanBnXkFtZTgwODM3NjA2NDE@._V1_.jpg"
  },
+ "Monster (2004) [series] tt0434706": {
+  "id": "tt0434706",
+  "name": "Monster",
+  "year": 2004,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BYzU2MWQ5NGQtYmNlMC00ZjJkLWJmODItZDM5MDM3YmUyMWJkXkEyXkFqcGc@._V1_.jpg"
+ },
  "Monsters University (2013) tt1453405": {
   "id": "tt1453405",
   "name": "Monsters University",
@@ -3337,6 +3365,13 @@
   "year": 2021,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BYWQwNjk3MDItNDAxMS00YTQ2LWEyNDctMGYyZTE5OGQxNGQ1XkEyXkFqcGc@._V1_.jpg"
+ },
+ "My Instant Death Ability Is Overpowered (2024) [series] tt30146725": {
+  "id": "tt30146725",
+  "name": "My Instant Death Ability is Overpowered",
+  "year": 2024,
+  "kind": "tvMiniSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNjEwY2M3Y2ItZmU0Mi00ZGU3LWE4MjctZTVlNWFkMTQ4ODgzXkEyXkFqcGc@._V1_.jpg"
  },
  "My Neighbor Totoro (1988)": {
   "id": "tt0096283",
@@ -5620,6 +5655,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BMjUyNTA3MTAyM15BMl5BanBnXkFtZTgwOTEyMTkyMjE@._V1_.jpg"
  },
+ "The Mentalist (2008) [series] tt1196946": {
+  "id": "tt1196946",
+  "name": "The Mentalist",
+  "year": 2008,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BMTQ5OTgzOTczM15BMl5BanBnXkFtZTcwMDM2OTY4MQ@@._V1_.jpg"
+ },
  "The Menu (2022)": {
   "id": "tt9764362",
   "name": "The Menu",
@@ -5634,6 +5676,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BYzBlN2MxNWEtODY1Ny00ZjcxLWI1ODUtYjA0Njk5NzZmYTkwXkEyXkFqcGc@._V1_.jpg"
  },
+ "The Misfit of Demon King Academy (2020) [series] tt12432936": {
+  "id": "tt12432936",
+  "name": "The Misfit of Demon King Academy",
+  "year": 2020,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BY2MzZGVhZTgtNWZlYi00NGI5LTk5N2QtYTkzMzNkMWM0NjBhXkEyXkFqcGc@._V1_.jpg"
+ },
  "The Mitchells vs. the Machines (2021)": {
   "id": "tt7979580",
   "name": "The Mitchells vs. the Machines",
@@ -5647,6 +5696,13 @@
   "year": 2021,
   "kind": "tvSeries",
   "poster": "https://m.media-amazon.com/images/M/MV5BYjAwMTNiOWMtY2EzNC00ZGRhLTk1OTUtY2ZlZTA0NzE5OWYyXkEyXkFqcGc@._V1_.jpg"
+ },
+ "The New Gate (2024) [series] tt31146105": {
+  "id": "tt31146105",
+  "name": "The New Gate",
+  "year": 2024,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BNjViZTQ2ZmUtYjEzNS00MTRmLThiYzktZGExZjhlZDk2MzY0XkEyXkFqcGc@._V1_.jpg"
  },
  "The New Mutants (2020)": {
   "id": "tt4682266",
