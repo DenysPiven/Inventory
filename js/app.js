@@ -241,8 +241,8 @@ function renderNext() {
   };
 
   $('#main').innerHTML = [
-    block(s.out, s.outHint, complete.filter(([x]) => !x.ended).map(season)),
     block(s.over, s.overHint, complete.filter(([x]) => x.ended).map(season)),
+    block(s.out, s.outHint, complete.filter(([x]) => !x.ended).map(season)),
     block(s.airing, s.airingHint, out.filter(([, f]) => airing(f.at(-1)))
       .sort((a, b) => (finale(a[1].at(-1)) ?? '9').localeCompare(finale(b[1].at(-1)) ?? '9'))
       .map(([x, f]) => {
