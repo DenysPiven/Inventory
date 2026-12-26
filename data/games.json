@@ -2,7 +2,7 @@
  "channel": "BoardGamesDP",
  "lastId": 373,
  "sheet": "1yBBgPMi_hLSuXr6w9Hrp9aC8QxbmMwyHGi9jPvNoCjA",
- "updated": "2026-12-21",
+ "updated": "2026-12-26",
  "aliases": {
   "Bananya": "344177",
   "Oltree": "293835",
@@ -3035,7 +3035,8 @@
     10
    ],
    "played": true,
-   "image": "../data/photos/post-228.jpg"
+   "image": "../data/photos/post-228.jpg",
+   "price": 699
   },
   {
    "id": "356123",
@@ -5934,7 +5935,8 @@
     3,
     3
    ],
-   "played": true
+   "played": true,
+   "price": 2990
   },
   {
    "id": "169786",
@@ -6114,6 +6116,30 @@
    ],
    "played": true,
    "price": 1275
+  },
+  {
+   "id": "6552",
+   "name": "Cashflow 101",
+   "added": "2026-12-26",
+   "played": true,
+   "bgg": "Cashflow 101",
+   "year": 1996,
+   "players": [
+    2,
+    6
+   ],
+   "time": [
+    180,
+    180
+   ],
+   "image": "https://cf.geekdo-images.com/wzvSY-YC6LFTc4vg3EANNg__previewthumb/img/ULT34fnDauxduX5tR-nyuJmVbX0=/fit-in/300x320/filters:strip_icc()/pic6883612.png",
+   "rating": 5.3,
+   "weight": 2.1,
+   "rank": 31828,
+   "best": [
+    4,
+    5
+   ]
   }
  ]
 }
