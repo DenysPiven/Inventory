@@ -227,7 +227,7 @@ function renderNext() {
     if (ready.length) out.push([x, ready]);
     if (later) soon.push([x, later]);
   }
-  const byRating = (a, b) => (b.rating ?? 0) - (a.rating ?? 0);
+  const byRating = (a, b) => (b.rating ?? b.expected ?? 0) - (a.rating ?? a.expected ?? 0);
   out.sort((a, b) => byRating(a[0], b[0]));
   const today = new Date().toISOString().slice(0, 10);
   const sequels = data.sequels.filter((x) => x.released && x.released <= today).sort(byRating);

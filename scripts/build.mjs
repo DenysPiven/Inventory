@@ -137,6 +137,7 @@ function build(t) {
     series: t.series || undefined,
     poster: t.poster,
     rating: m.rating ?? old.rating,
+    expected: m.rating ?? old.rating ? undefined : o.expected,
     runtime: o.runtime ?? m.runtime ?? old.runtime,
     genres: m.genres?.length ? m.genres : old.genres ?? [],
     anime: (o.anime ?? (m.genres ? m.genres.includes('Animation') && isAnime(t.id, m) : old.anime)) || undefined,
