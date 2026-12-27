@@ -1,6 +1,6 @@
 {
  "channel": "BoardGamesDP",
- "lastId": 374,
+ "lastId": 375,
  "sheet": "1yBBgPMi_hLSuXr6w9Hrp9aC8QxbmMwyHGi9jPvNoCjA",
  "updated": "2026-12-27",
  "aliases": {
@@ -6404,6 +6404,24 @@
    ],
    "genre": "Монополія",
    "price": 1700
+  },
+  {
+   "id": "post-375",
+   "name": "Гаррі Поттер: Коридорами Гоґвортсу",
+   "added": "2026-12-27",
+   "genre": "Імпостер",
+   "url": "https://rozum.com.ua/ua/catalog/simeyni_igri/31486/",
+   "image": "../data/photos/post-375.jpg",
+   "players": [
+    3,
+    7
+   ],
+   "time": [
+    30,
+    30
+   ],
+   "played": true,
+   "price": 950
   }
  ]
 }
