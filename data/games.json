@@ -1,8 +1,8 @@
 {
  "channel": "BoardGamesDP",
- "lastId": 373,
+ "lastId": 374,
  "sheet": "1yBBgPMi_hLSuXr6w9Hrp9aC8QxbmMwyHGi9jPvNoCjA",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "aliases": {
   "Bananya": "344177",
   "Oltree": "293835",
@@ -48,7 +48,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1500
+   "price": 1500,
+   "genre": "Стратегії, Для компанії, Логічні"
   },
   {
    "id": "13",
@@ -74,7 +75,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1315
+   "price": 1315,
+   "genre": "Стратегії, Економіка"
   },
   {
    "id": "224517",
@@ -100,7 +102,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 3000
+   "price": 3000,
+   "genre": "Економічна"
   },
   {
    "id": "14996",
@@ -126,7 +129,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1900
+   "price": 1900,
+   "genre": "Економічна"
   },
   {
    "id": "364405",
@@ -151,7 +155,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 850
+   "price": 850,
+   "genre": "Стратегія"
   },
   {
    "id": "68448",
@@ -177,7 +182,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1800
+   "price": 1800,
+   "genre": "Економічна"
   },
   {
    "id": "54043",
@@ -203,6 +209,7 @@
    ],
    "played": true,
    "price": 800,
+   "genre": "Торг",
    "wish": 7.5
   },
   {
@@ -229,7 +236,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Для компанії"
   },
   {
    "id": "271320",
@@ -254,7 +262,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 2000
+   "price": 2000,
+   "genre": "Стратегії"
   },
   {
    "id": "172225",
@@ -280,7 +289,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Карткова"
   },
   {
    "id": "244992",
@@ -306,7 +316,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Кооператив"
   },
   {
    "id": "250780",
@@ -333,6 +344,7 @@
    "own": true,
    "played": true,
    "price": 150,
+   "genre": "Карткова, Детектив",
    "wish": 6.7
   },
   {
@@ -359,7 +371,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 760
+   "price": 760,
+   "genre": "Командна, Рольова, Дедукція"
   },
   {
    "id": "188834",
@@ -385,7 +398,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "genre": "Командна, Рольова, Дедукція"
   },
   {
    "id": "158600",
@@ -411,7 +425,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 400
+   "price": 400,
+   "genre": "Карткова"
   },
   {
    "id": "194232",
@@ -437,7 +452,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Карткова"
   },
   {
    "id": "19841",
@@ -463,7 +479,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 800
+   "price": 800,
+   "genre": "Логіка"
   },
   {
    "id": "158899",
@@ -489,7 +506,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1400
+   "price": 1400,
+   "genre": "Карткова"
   },
   {
    "id": "12942",
@@ -515,7 +533,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 350
+   "price": 350,
+   "genre": "Карткова, Ставки"
   },
   {
    "id": "146021",
@@ -541,6 +560,7 @@
    ],
    "played": true,
    "price": 2660,
+   "genre": "Кооператив",
    "wish": 7.7
   },
   {
@@ -567,7 +587,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 900
+   "price": 900,
+   "genre": "Командна"
   },
   {
    "id": "39856",
@@ -593,7 +614,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1300
+   "price": 1300,
+   "genre": "Творча"
   },
   {
    "id": "316412",
@@ -618,7 +640,8 @@
     2
    ],
    "played": true,
-   "price": 2000
+   "price": 2000,
+   "genre": "Кооператив"
   },
   {
    "id": "319329",
@@ -643,7 +666,8 @@
     6
    ],
    "played": true,
-   "price": 700
+   "price": 700,
+   "genre": "Творча"
   },
   {
    "id": "92415",
@@ -669,7 +693,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 800
+   "price": 800,
+   "genre": "Логічна"
   },
   {
    "id": "193621",
@@ -694,7 +719,8 @@
     5
    ],
    "played": true,
-   "price": 600
+   "price": 600,
+   "genre": "Для компанії"
   },
   {
    "id": "224272",
@@ -720,6 +746,7 @@
    ],
    "played": true,
    "price": 900,
+   "genre": "Кооператив",
    "wish": 6.5
   },
   {
@@ -745,7 +772,8 @@
     3
    ],
    "played": true,
-   "price": 800
+   "price": 800,
+   "genre": "Логічна"
   },
   {
    "id": "229902",
@@ -770,7 +798,8 @@
     6
    ],
    "played": true,
-   "price": 700
+   "price": 700,
+   "genre": "Для компанії"
   },
   {
    "id": "3818",
@@ -795,7 +824,8 @@
     4
    ],
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "genre": "Для компанії"
   },
   {
    "id": "526",
@@ -820,7 +850,8 @@
     2
    ],
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Логіка"
   },
   {
    "id": "320962",
@@ -839,7 +870,8 @@
    "image": "https://cf.geekdo-images.com/pNTyuD2Ly2RdQqTdmMjMAw__previewthumb/img/gDZi8fa_QoRD6q68VZIHpSXlwcs=/fit-in/300x320/filters:strip_icc()/pic8838830.png",
    "rating": 6.2,
    "played": true,
-   "price": 700
+   "price": 700,
+   "genre": "Для компанії"
   },
   {
    "id": "2223",
@@ -865,7 +897,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 700
+   "price": 700,
+   "genre": "Карточна"
   },
   {
    "id": "171",
@@ -888,7 +921,8 @@
    "own": true,
    "played": true,
    "price": 700,
-   "folk": true
+   "folk": true,
+   "genre": "Стратегія"
   },
   {
    "id": "188",
@@ -914,7 +948,8 @@
    ],
    "played": true,
    "price": 700,
-   "folk": true
+   "folk": true,
+   "genre": "Стратегія"
   },
   {
    "id": "118950",
@@ -940,7 +975,8 @@
    ],
    "played": true,
    "price": 150,
-   "folk": true
+   "folk": true,
+   "genre": "Рольова, Детектив"
   },
   {
    "id": "46147",
@@ -965,7 +1001,8 @@
     6
    ],
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Карткова"
   },
   {
    "id": "2452",
@@ -991,7 +1028,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Фізична"
   },
   {
    "id": "9220",
@@ -1017,6 +1055,7 @@
    ],
    "played": true,
    "price": 250,
+   "genre": "Логічна",
    "wish": 6.5
   },
   {
@@ -1042,7 +1081,8 @@
     5
    ],
    "played": true,
-   "price": 250
+   "price": 250,
+   "genre": "Швидкість, увага"
   },
   {
    "id": "215311",
@@ -1067,7 +1107,8 @@
     3
    ],
    "played": true,
-   "price": 1500
+   "price": 1500,
+   "genre": "Перегони"
   },
   {
    "id": "320718",
@@ -1093,7 +1134,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 900
+   "price": 900,
+   "genre": "Фентезі"
   },
   {
    "id": "113997",
@@ -1119,6 +1161,7 @@
    ],
    "played": true,
    "price": 1200,
+   "genre": "Для компанії",
    "wish": 7.1
   },
   {
@@ -1144,7 +1187,8 @@
     6
    ],
    "played": true,
-   "price": 0
+   "price": 0,
+   "genre": "Імпостер"
   },
   {
    "id": "624",
@@ -1168,7 +1212,8 @@
     2,
     2
    ],
-   "price": 1500
+   "price": 1500,
+   "genre": "Лабіринт"
   },
   {
    "id": "1406",
@@ -1194,7 +1239,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1500
+   "price": 1500,
+   "genre": "Економіка"
   },
   {
    "id": "154597",
@@ -1219,7 +1265,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 700
+   "price": 700,
+   "genre": "Логіка"
   },
   {
    "id": "2394",
@@ -1245,7 +1292,8 @@
    ],
    "played": true,
    "price": 200,
-   "folk": true
+   "folk": true,
+   "genre": "Логіка"
   },
   {
    "id": "2083",
@@ -1272,7 +1320,8 @@
    "own": true,
    "played": true,
    "price": 200,
-   "folk": true
+   "folk": true,
+   "genre": "Логіка"
   },
   {
    "id": "2397",
@@ -1298,7 +1347,8 @@
    ],
    "played": true,
    "price": 400,
-   "folk": true
+   "folk": true,
+   "genre": "Логіка"
   },
   {
    "id": "158392",
@@ -1324,6 +1374,7 @@
    ],
    "played": true,
    "price": 600,
+   "genre": "Карткова",
    "wish": 6.1
   },
   {
@@ -1350,7 +1401,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 350
+   "price": 350,
+   "genre": "Карткова"
   },
   {
    "id": "140509",
@@ -1365,7 +1417,8 @@
    "image": "https://cf.geekdo-images.com/eMlTztcBnt35Mc2IyrzKsw__previewthumb/img/FH-eO-rMf23YnYte4nHowFrjiLE=/fit-in/300x320/filters:strip_icc()/pic1617990.jpg",
    "rating": 7.6,
    "played": true,
-   "price": "Безцінно"
+   "price": "Безцінно",
+   "genre": "Рольова"
   },
   {
    "id": "318977",
@@ -1391,7 +1444,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "genre": "Детектив"
   },
   {
    "id": "262543",
@@ -1416,6 +1470,7 @@
     6
    ],
    "price": 1600,
+   "genre": "Синхронізація",
    "wish": 7.2
   },
   {
@@ -1442,7 +1497,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Карточна"
   },
   {
    "id": "119632",
@@ -1468,6 +1524,7 @@
    ],
    "played": true,
    "price": 250,
+   "genre": "Логічна",
    "wish": 6.1
   },
   {
@@ -1492,7 +1549,8 @@
     null
    ],
    "played": true,
-   "price": 750
+   "price": 750,
+   "genre": "Асоціації"
   },
   {
    "id": "194879",
@@ -1518,7 +1576,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 650
+   "price": 650,
+   "genre": "Командна"
   },
   {
    "id": "234477",
@@ -1544,6 +1603,7 @@
    ],
    "played": true,
    "price": 1080,
+   "genre": "Стратегія",
    "wish": 7.4
   },
   {
@@ -1570,6 +1630,7 @@
    ],
    "played": true,
    "price": 1080,
+   "genre": "Стратегія",
    "wish": 7.2
   },
   {
@@ -1594,7 +1655,8 @@
     6,
     6
    ],
-   "price": 1500
+   "price": 1500,
+   "genre": "Стратегія"
   },
   {
    "id": "5122",
@@ -1620,7 +1682,8 @@
    ],
    "played": true,
    "price": 50,
-   "folk": true
+   "folk": true,
+   "genre": "Шаради"
   },
   {
    "id": "2511",
@@ -1646,6 +1709,7 @@
    ],
    "played": true,
    "price": 1600,
+   "genre": "Детектив",
    "wish": 7.6
   },
   {
@@ -1672,6 +1736,7 @@
    ],
    "played": true,
    "price": 2250,
+   "genre": "Стратегія",
    "wish": 8.4
   },
   {
@@ -1698,7 +1763,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1500
+   "price": 1500,
+   "genre": "Виживання"
   },
   {
    "id": "364760",
@@ -1723,7 +1789,8 @@
     6
    ],
    "played": true,
-   "price": 1200
+   "price": 1200,
+   "genre": "Виживання"
   },
   {
    "id": "167791",
@@ -1749,6 +1816,7 @@
    ],
    "played": true,
    "price": 1200,
+   "genre": "Стратегія",
    "wish": 8.3
   },
   {
@@ -1775,6 +1843,7 @@
    ],
    "played": true,
    "price": 500,
+   "genre": "Монополія",
    "wish": 6.6
   },
   {
@@ -1801,6 +1870,7 @@
    ],
    "played": true,
    "price": 300,
+   "genre": "Карткова",
    "wish": 6.6
   },
   {
@@ -1826,7 +1896,8 @@
     4
    ],
    "played": true,
-   "price": 300
+   "price": 300,
+   "genre": "Карткова"
   },
   {
    "id": "183394",
@@ -1851,7 +1922,8 @@
     4
    ],
    "played": true,
-   "price": 2500
+   "price": 2500,
+   "genre": "Економічна стратегія"
   },
   {
    "id": "99067",
@@ -1872,7 +1944,8 @@
    "weight": 1,
    "played": true,
    "price": "Безцінно",
-   "folk": true
+   "folk": true,
+   "genre": "Крокодил"
   },
   {
    "id": "30618",
@@ -1897,7 +1970,8 @@
    ],
    "played": true,
    "price": "Безцінно",
-   "folk": true
+   "folk": true,
+   "genre": "Малювання"
   },
   {
    "id": "33406",
@@ -1922,7 +1996,8 @@
    ],
    "played": true,
    "price": 500,
-   "folk": true
+   "folk": true,
+   "genre": "Асоціації"
   },
   {
    "id": "463",
@@ -1947,7 +2022,8 @@
     2
    ],
    "played": true,
-   "price": "Всі гроші"
+   "price": "Всі гроші",
+   "genre": "ККГ"
   },
   {
    "id": "50381",
@@ -1972,7 +2048,8 @@
     8
    ],
    "played": true,
-   "price": 600
+   "price": 600,
+   "genre": "Для компанії"
   },
   {
    "id": "1927",
@@ -1998,7 +2075,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 700
+   "price": 700,
+   "genre": "Пригоди"
   },
   {
    "id": "1115",
@@ -2025,7 +2103,8 @@
    "own": true,
    "played": true,
    "price": 500,
-   "folk": true
+   "folk": true,
+   "genre": "Азарт"
   },
   {
    "id": "218603",
@@ -2050,6 +2129,7 @@
     3
    ],
    "price": 1600,
+   "genre": "Стратегія",
    "wish": 6.9
   },
   {
@@ -2076,7 +2156,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 300
+   "price": 300,
+   "genre": "Карточна"
   },
   {
    "id": "147949",
@@ -2101,7 +2182,8 @@
     8
    ],
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Мафія"
   },
   {
    "id": "5432",
@@ -2127,7 +2209,8 @@
    ],
    "played": true,
    "price": 300,
-   "folk": true
+   "folk": true,
+   "genre": "Перегони"
   },
   {
    "id": "2448",
@@ -2153,7 +2236,8 @@
    ],
    "played": true,
    "price": 700,
-   "folk": true
+   "folk": true,
+   "genre": "Логічна"
   },
   {
    "id": "199561",
@@ -2179,6 +2263,7 @@
    ],
    "played": true,
    "price": 1500,
+   "genre": "Стратегія",
    "wish": 7.5
   },
   {
@@ -2205,7 +2290,8 @@
    ],
    "played": true,
    "price": 0,
-   "folk": true
+   "folk": true,
+   "genre": "Стратегія"
   },
   {
    "id": "2425",
@@ -2231,7 +2317,8 @@
    ],
    "played": true,
    "price": 100,
-   "folk": true
+   "folk": true,
+   "genre": "Стратегія"
   },
   {
    "id": "174430",
@@ -2255,7 +2342,8 @@
     3,
     3
    ],
-   "price": 7000
+   "price": 7000,
+   "genre": "Стратегія"
   },
   {
    "id": "302723",
@@ -2280,6 +2368,7 @@
     5
    ],
    "price": 2400,
+   "genre": "Стратегія",
    "wish": 7.7
   },
   {
@@ -2305,7 +2394,8 @@
     6
    ],
    "played": true,
-   "price": 0
+   "price": 0,
+   "genre": "Шаради"
   },
   {
    "id": "293453",
@@ -2325,7 +2415,8 @@
    "rating": 6.1,
    "played": true,
    "price": 0,
-   "folk": true
+   "folk": true,
+   "genre": "Шаради"
   },
   {
    "id": "217633",
@@ -2345,7 +2436,8 @@
    "rating": 7,
    "played": true,
    "price": 0,
-   "folk": true
+   "folk": true,
+   "genre": "Шаради"
   },
   {
    "id": "14707",
@@ -2365,7 +2457,8 @@
    ],
    "played": true,
    "price": 0,
-   "folk": true
+   "folk": true,
+   "genre": "Для компанії"
   },
   {
    "id": "post-192",
@@ -2383,7 +2476,8 @@
    "played": true,
    "image": "../data/photos/post-192.jpg",
    "price": 0,
-   "folk": true
+   "folk": true,
+   "genre": "Для компанії"
   },
   {
    "id": "post-193",
@@ -2401,7 +2495,8 @@
    "played": true,
    "image": "../data/photos/post-193.jpg",
    "price": 0,
-   "folk": true
+   "folk": true,
+   "genre": "Для компанії"
   },
   {
    "id": "36754",
@@ -2417,7 +2512,8 @@
    "rating": 4.7,
    "played": true,
    "price": 0,
-   "folk": true
+   "folk": true,
+   "genre": "Для компанії"
   },
   {
    "id": "7316",
@@ -2443,7 +2539,8 @@
    ],
    "played": true,
    "price": 500,
-   "folk": true
+   "folk": true,
+   "genre": "Для дідів"
   },
   {
    "id": "320",
@@ -2468,7 +2565,8 @@
     2
    ],
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Сімейна"
   },
   {
    "id": "205398",
@@ -2494,7 +2592,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "genre": "Карткова"
   },
   {
    "id": "post-202",
@@ -2512,7 +2611,8 @@
    "own": true,
    "played": true,
    "image": "../data/photos/post-202.jpg",
-   "price": 700
+   "price": 700,
+   "genre": "Для компанії"
   },
   {
    "id": "227466",
@@ -2537,6 +2637,7 @@
     2
    ],
    "price": 500,
+   "genre": "Дедукція",
    "wish": 7
   },
   {
@@ -2563,7 +2664,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 300
+   "price": 300,
+   "genre": "Карткова"
   },
   {
    "id": "1198",
@@ -2588,7 +2690,8 @@
     4
    ],
    "played": true,
-   "price": 100
+   "price": 100,
+   "genre": "Карткова"
   },
   {
    "id": "9851",
@@ -2614,7 +2717,8 @@
    ],
    "played": true,
    "price": 100,
-   "folk": true
+   "folk": true,
+   "genre": "Вдача"
   },
   {
    "id": "post-207",
@@ -2632,7 +2736,8 @@
    "played": true,
    "image": "../data/photos/post-207.jpg",
    "price": 0,
-   "folk": true
+   "folk": true,
+   "genre": "Для компанії"
   },
   {
    "id": "201406",
@@ -2657,7 +2762,8 @@
     6
    ],
    "played": true,
-   "price": 600
+   "price": 600,
+   "genre": "Для компанії"
   },
   {
    "id": "237182",
@@ -2683,6 +2789,7 @@
    ],
    "played": true,
    "price": 2000,
+   "genre": "Економічна",
    "wish": 8.1
   },
   {
@@ -2709,6 +2816,7 @@
    ],
    "played": true,
    "price": 350,
+   "genre": "Карткова",
    "wish": 6.2
   },
   {
@@ -2734,7 +2842,8 @@
     3
    ],
    "own": true,
-   "price": 900
+   "price": 900,
+   "genre": "Карткова"
   },
   {
    "id": "313010",
@@ -2760,7 +2869,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 2000
+   "price": 2000,
+   "genre": "Стратегія"
   },
   {
    "id": "2243",
@@ -2785,7 +2895,8 @@
     4
    ],
    "played": true,
-   "price": 100
+   "price": 100,
+   "genre": "Кубики"
   },
   {
    "id": "220",
@@ -2811,7 +2922,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Аукціон"
   },
   {
    "id": "274128",
@@ -2837,7 +2949,8 @@
    ],
    "played": true,
    "price": 800,
-   "own": true
+   "own": true,
+   "genre": "Колодобудівна"
   },
   {
    "id": "265381",
@@ -2862,6 +2975,7 @@
     7
    ],
    "price": 600,
+   "genre": "Імпостер",
    "wish": 6.7
   },
   {
@@ -2888,7 +3002,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 400
+   "price": 400,
+   "genre": "Малювання"
   },
   {
    "id": "269146",
@@ -2914,7 +3029,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 400
+   "price": 400,
+   "genre": "Командна"
   },
   {
    "id": "286761",
@@ -2940,7 +3056,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 700
+   "price": 700,
+   "genre": "Вікторина"
   },
   {
    "id": "334590",
@@ -2966,7 +3083,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 400
+   "price": 400,
+   "genre": "Взятки"
   },
   {
    "id": "40398",
@@ -2992,7 +3110,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 100
+   "price": 100,
+   "genre": "Карткова"
   },
   {
    "id": "221965",
@@ -3018,6 +3137,7 @@
    ],
    "played": true,
    "price": 400,
+   "genre": "Взятки",
    "wish": 7
   },
   {
@@ -3043,7 +3163,8 @@
     5
    ],
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Спритність"
   },
   {
    "id": "post-228",
@@ -3060,7 +3181,8 @@
    ],
    "played": true,
    "image": "../data/photos/post-228.jpg",
-   "price": 699
+   "price": 699,
+   "genre": "Вікторина"
   },
   {
    "id": "356123",
@@ -3086,6 +3208,7 @@
    ],
    "price": 1500,
    "played": true,
+   "genre": "Логічна",
    "wish": 7.6
   },
   {
@@ -3112,7 +3235,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1900
+   "price": 1900,
+   "genre": "Сімейна"
   },
   {
    "id": "324856",
@@ -3138,6 +3262,7 @@
    ],
    "played": true,
    "price": 500,
+   "genre": "Взятки",
    "wish": 8
   },
   {
@@ -3164,6 +3289,7 @@
    ],
    "played": true,
    "price": 800,
+   "genre": "Командна",
    "wish": 7.8
   },
   {
@@ -3190,7 +3316,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1300
+   "price": 1300,
+   "genre": "Стратегія"
   },
   {
    "id": "242639",
@@ -3216,6 +3343,7 @@
    ],
    "played": true,
    "price": 2200,
+   "genre": "Креслення",
    "wish": 7.2
   },
   {
@@ -3241,6 +3369,7 @@
     4
    ],
    "price": 1200,
+   "genre": "Взятки",
    "wish": 7.4
   },
   {
@@ -3268,7 +3397,8 @@
    "own": true,
    "played": true,
    "price": 50,
-   "folk": true
+   "folk": true,
+   "genre": "Дитяча"
   },
   {
    "id": "2065",
@@ -3294,7 +3424,8 @@
    ],
    "played": true,
    "price": "Безцінно",
-   "folk": true
+   "folk": true,
+   "genre": "Шахи"
   },
   {
    "id": "post-243",
@@ -3311,7 +3442,8 @@
    ],
    "played": true,
    "image": "../data/photos/post-243.jpg",
-   "price": 700
+   "price": 700,
+   "genre": "Для компанії"
   },
   {
    "id": "post-244",
@@ -3328,7 +3460,8 @@
    ],
    "played": true,
    "image": "../data/photos/post-244.jpg",
-   "price": 400
+   "price": 400,
+   "genre": "Для компанії"
   },
   {
    "id": "397598",
@@ -3354,6 +3487,7 @@
    ],
    "played": true,
    "price": 2750,
+   "genre": "Економічна стратегія",
    "wish": 8.7
   },
   {
@@ -3380,7 +3514,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 100
+   "price": 100,
+   "genre": "Стратегія, пасьянс"
   },
   {
    "id": "post-248",
@@ -3397,7 +3532,8 @@
    ],
    "played": true,
    "image": "../data/photos/post-248.jpg",
-   "price": 800
+   "price": 800,
+   "genre": "Вікторина"
   },
   {
    "id": "274637",
@@ -3602,7 +3738,8 @@
      "image": "https://cf.geekdo-images.com/zxVVmggfpHJpmnJY9j-k1w__previewthumb/img/7kn_r9OwMSpWvdCjyx_J0kF29o0=/fit-in/300x320/filters:strip_icc()/pic1657689.jpg",
      "year": 2028
     }
-   ]
+   ],
+   "genre": "Unmatched"
   },
   {
    "id": "253664",
@@ -3627,7 +3764,8 @@
     6
    ],
    "played": true,
-   "price": 300
+   "price": 300,
+   "genre": "Спритність"
   },
   {
    "id": "356907",
@@ -3653,7 +3791,8 @@
    ],
    "played": true,
    "price": 1000,
-   "own": true
+   "own": true,
+   "genre": "Мафія"
   },
   {
    "id": "195043",
@@ -3679,6 +3818,7 @@
    ],
    "played": true,
    "price": 600,
+   "genre": "Блеф",
    "wish": 6.7
   },
   {
@@ -3704,7 +3844,8 @@
     4
    ],
    "played": true,
-   "price": 300
+   "price": 300,
+   "genre": "Кубики, удача"
   },
   {
    "id": "164928",
@@ -3730,6 +3871,7 @@
    ],
    "played": true,
    "price": 2000,
+   "genre": "Економічна стратегія",
    "wish": 8
   },
   {
@@ -3755,6 +3897,7 @@
     2
    ],
    "price": 1300,
+   "genre": "Кооператив",
    "wish": 8.1
   },
   {
@@ -3775,7 +3918,8 @@
    "rating": 6.7,
    "played": true,
    "price": 2000,
-   "own": true
+   "own": true,
+   "genre": "Дженга"
   },
   {
    "id": "148228",
@@ -3801,6 +3945,7 @@
    ],
    "played": true,
    "price": 1400,
+   "genre": "Сімейна",
    "wish": 7.4
   },
   {
@@ -3826,6 +3971,7 @@
     2
    ],
    "price": 900,
+   "genre": "Дуель",
    "wish": 7.9
   },
   {
@@ -3843,7 +3989,8 @@
    ],
    "own": true,
    "image": "../data/photos/post-283.jpg",
-   "price": 500
+   "price": 500,
+   "genre": "Сімейна"
   },
   {
    "id": "257499",
@@ -3868,7 +4015,8 @@
     3
    ],
    "played": true,
-   "price": 3250
+   "price": 3250,
+   "genre": "Кооперативний горор-бойовик"
   },
   {
    "id": "287084",
@@ -3894,7 +4042,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Блеф"
   },
   {
    "id": "313261",
@@ -3920,7 +4069,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Блеф"
   },
   {
    "id": "352981",
@@ -3946,7 +4096,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Блеф"
   },
   {
    "id": "169062",
@@ -3971,7 +4122,8 @@
     4
    ],
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Карткова"
   },
   {
    "id": "319263",
@@ -3997,7 +4149,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Соло"
   },
   {
    "id": "244522",
@@ -4023,7 +4176,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Кубики"
   },
   {
    "id": "372559",
@@ -4049,7 +4203,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 700
+   "price": 700,
+   "genre": "Кубики"
   },
   {
    "id": "351077",
@@ -4074,7 +4229,8 @@
     2
    ],
    "played": true,
-   "price": 1750
+   "price": 1750,
+   "genre": "Амерітреш"
   },
   {
    "id": "263918",
@@ -4100,6 +4256,7 @@
    ],
    "played": true,
    "price": 850,
+   "genre": "Малування",
    "wish": 7.5
   },
   {
@@ -4125,7 +4282,8 @@
     12
    ],
    "played": true,
-   "price": 6000
+   "price": 6000,
+   "genre": "Мафія"
   },
   {
    "id": "369634",
@@ -4151,6 +4309,7 @@
    ],
    "played": true,
    "price": 200,
+   "genre": "Кооператив",
    "wish": 6.3
   },
   {
@@ -4176,7 +4335,8 @@
     5
    ],
    "played": true,
-   "price": 800
+   "price": 800,
+   "genre": "Карткова"
   },
   {
    "id": "353470",
@@ -4201,7 +4361,8 @@
     5
    ],
    "played": true,
-   "price": 600
+   "price": 600,
+   "genre": "Карткова"
   },
   {
    "id": "353545",
@@ -4227,7 +4388,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 600
+   "price": 600,
+   "genre": "Малювання"
   },
   {
    "id": "378476",
@@ -4253,6 +4415,7 @@
    ],
    "played": true,
    "price": 2000,
+   "genre": "Сімейна",
    "wish": 7.3
   },
   {
@@ -4279,6 +4442,7 @@
    ],
    "played": true,
    "price": 2500,
+   "genre": "Стратегія",
    "wish": 7.2
   },
   {
@@ -4305,7 +4469,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1375
+   "price": 1375,
+   "genre": "Стратегія"
   },
   {
    "id": "391834",
@@ -4331,6 +4496,7 @@
    ],
    "played": true,
    "price": 1500,
+   "genre": "Сімейна",
    "wish": 6.5
   },
   {
@@ -4355,7 +4521,8 @@
     2,
     2
    ],
-   "price": 300
+   "price": 300,
+   "genre": "Карткова"
   },
   {
    "id": "423560",
@@ -4381,6 +4548,7 @@
    ],
    "played": true,
    "price": 850,
+   "genre": "Сімейна",
    "wish": 7.8
   },
   {
@@ -4406,6 +4574,7 @@
    ],
    "played": true,
    "price": 5000,
+   "genre": "Стратегія",
    "wish": 8.5
   },
   {
@@ -4432,7 +4601,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 500
+   "price": 500,
+   "genre": "Сімейна"
   },
   {
    "id": "15512",
@@ -4457,7 +4627,8 @@
     8
    ],
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "genre": "Удача"
   },
   {
    "id": "427084",
@@ -4483,7 +4654,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1500
+   "price": 1500,
+   "genre": "Стратегія"
   },
   {
    "id": "434222",
@@ -4508,7 +4680,8 @@
     2
    ],
    "played": true,
-   "price": 1700
+   "price": 1700,
+   "genre": "Карткова"
   },
   {
    "id": "285967",
@@ -4533,7 +4706,8 @@
     2
    ],
    "played": true,
-   "price": 4300
+   "price": 4300,
+   "genre": "Стратегія"
   },
   {
    "id": "223321",
@@ -4558,7 +4732,8 @@
     2
    ],
    "own": true,
-   "price": 2050
+   "price": 2050,
+   "genre": "Детектив"
   },
   {
    "id": "298638",
@@ -4583,6 +4758,7 @@
     5
    ],
    "price": 1900,
+   "genre": "Блеф",
    "wish": 7.2
   },
   {
@@ -4609,6 +4785,7 @@
    ],
    "played": true,
    "price": 600,
+   "genre": "Карткова",
    "wish": 7.5
   },
   {
@@ -4635,6 +4812,7 @@
    ],
    "played": true,
    "price": 1000,
+   "genre": "Карткова",
    "wish": 7.6
   },
   {
@@ -4661,7 +4839,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 2500
+   "price": 2500,
+   "genre": "Економічна"
   },
   {
    "id": "277659",
@@ -4687,7 +4866,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "genre": "Трилер"
   },
   {
    "id": "329082",
@@ -4712,7 +4892,8 @@
     2
    ],
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "genre": "Дуель"
   },
   {
    "id": "194594",
@@ -4738,6 +4919,7 @@
    ],
    "played": true,
    "price": 2100,
+   "genre": "Кубики",
    "wish": 7.2
   },
   {
@@ -4764,6 +4946,7 @@
    ],
    "played": true,
    "price": 450,
+   "genre": "Карткова",
    "wish": 6.8
   },
   {
@@ -4789,7 +4972,8 @@
     3
    ],
    "played": true,
-   "price": 300
+   "price": 300,
+   "genre": "Карткова"
   },
   {
    "id": "205896",
@@ -4815,6 +4999,7 @@
    ],
    "played": true,
    "price": 4300,
+   "genre": "Стратегія",
    "wish": 7.7
   },
   {
@@ -4832,7 +5017,8 @@
    ],
    "played": true,
    "price": 1000,
-   "image": "../data/photos/post-323.jpg"
+   "image": "../data/photos/post-323.jpg",
+   "genre": "Перегони"
   },
   {
    "id": "300905",
@@ -4858,6 +5044,7 @@
    ],
    "played": true,
    "price": 800,
+   "genre": "Кооператив",
    "wish": 7.4
   },
   {
@@ -4884,6 +5071,7 @@
    ],
    "played": true,
    "price": 850,
+   "genre": "Для компанії",
    "wish": 6.9
   },
   {
@@ -4910,6 +5098,7 @@
    ],
    "price": 1600,
    "played": true,
+   "genre": "Творча",
    "wish": 6.7
   },
   {
@@ -4936,6 +5125,7 @@
    ],
    "played": true,
    "price": 300,
+   "genre": "Карткова",
    "wish": 7.4
   },
   {
@@ -4953,7 +5143,8 @@
    ],
    "own": true,
    "price": 0,
-   "image": "../data/photos/post-328.jpg"
+   "image": "../data/photos/post-328.jpg",
+   "genre": "Для компанії"
   },
   {
    "id": "122515",
@@ -4979,6 +5170,7 @@
    ],
    "played": true,
    "price": 2000,
+   "genre": "Економічна",
    "wish": 7.7
   },
   {
@@ -5002,7 +5194,8 @@
     2,
     2
    ],
-   "price": 300
+   "price": 300,
+   "genre": "Сімейна"
   },
   {
    "id": "170216",
@@ -5028,6 +5221,7 @@
    ],
    "played": true,
    "price": 3800,
+   "genre": "Стратегія",
    "wish": 7.9
   },
   {
@@ -5054,6 +5248,7 @@
    ],
    "played": true,
    "price": 2800,
+   "genre": "Стратегія",
    "wish": 8.2
   },
   {
@@ -5079,7 +5274,8 @@
     4
    ],
    "played": true,
-   "price": 2800
+   "price": 2800,
+   "genre": "Стратегія"
   },
   {
    "id": "236457",
@@ -5105,6 +5301,7 @@
    ],
    "played": true,
    "price": 1300,
+   "genre": "Стратегія",
    "wish": 7.7
   },
   {
@@ -5131,6 +5328,7 @@
    ],
    "played": true,
    "price": 2600,
+   "genre": "Стратегія",
    "wish": 8
   },
   {
@@ -5156,6 +5354,7 @@
    ],
    "played": true,
    "price": 2000,
+   "genre": "Стратегія",
    "wish": 8.4
   },
   {
@@ -5182,6 +5381,7 @@
    ],
    "played": true,
    "price": 1200,
+   "genre": "Сімейна",
    "wish": 7.7
   },
   {
@@ -5208,6 +5408,7 @@
    ],
    "played": true,
    "price": 3250,
+   "genre": "Стратегія",
    "wish": 8.1
   },
   {
@@ -5233,7 +5434,8 @@
     4
    ],
    "played": true,
-   "price": 2350
+   "price": 2350,
+   "genre": "Сімейна"
   },
   {
    "id": "199792",
@@ -5259,6 +5461,7 @@
    ],
    "played": true,
    "price": 2750,
+   "genre": "Стратегія",
    "wish": 8
   },
   {
@@ -5284,7 +5487,8 @@
     4
    ],
    "played": true,
-   "price": 2000
+   "price": 2000,
+   "genre": "Пригода"
   },
   {
    "id": "70323",
@@ -5309,7 +5513,8 @@
     5
    ],
    "played": true,
-   "price": 1500
+   "price": 1500,
+   "genre": "Кубики"
   },
   {
    "id": "325414",
@@ -5334,7 +5539,8 @@
     4
    ],
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "genre": "Карткова"
   },
   {
    "id": "331635",
@@ -5360,6 +5566,7 @@
    ],
    "played": true,
    "price": 600,
+   "genre": "Карткова",
    "wish": 6.7
   },
   {
@@ -5385,7 +5592,8 @@
     4
    ],
    "played": true,
-   "price": 800
+   "price": 800,
+   "genre": "Сімейна"
   },
   {
    "id": "293665",
@@ -5411,6 +5619,7 @@
    ],
    "played": true,
    "price": 700,
+   "genre": "Командна",
    "wish": 6.7
   },
   {
@@ -5436,7 +5645,8 @@
     6
    ],
    "played": true,
-   "price": 800
+   "price": 800,
+   "genre": "Карткова"
   },
   {
    "id": "300753",
@@ -5462,6 +5672,7 @@
    ],
    "played": true,
    "price": 600,
+   "genre": "Командна",
    "wish": 7.2
   },
   {
@@ -5487,7 +5698,8 @@
     4
    ],
    "played": true,
-   "price": 200
+   "price": 200,
+   "genre": "Для компанії"
   },
   {
    "id": "141991",
@@ -5508,7 +5720,8 @@
    "weight": 1,
    "rank": 30740,
    "own": true,
-   "price": 300
+   "price": 300,
+   "genre": "Для компанії"
   },
   {
    "id": "338902",
@@ -5533,7 +5746,8 @@
     6
    ],
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "genre": "Дедукція"
   },
   {
    "id": "395636",
@@ -5558,7 +5772,8 @@
     3
    ],
    "played": true,
-   "price": 1000
+   "price": 1000,
+   "genre": "Сімейна"
   },
   {
    "id": "344177",
@@ -5583,7 +5798,8 @@
     3
    ],
    "own": true,
-   "price": 500
+   "price": 500,
+   "genre": "Карткова"
   },
   {
    "id": "331106",
@@ -5609,6 +5825,7 @@
    ],
    "played": true,
    "price": 6000,
+   "genre": "Пригода",
    "wish": 7.9
   },
   {
@@ -5635,6 +5852,7 @@
    ],
    "played": true,
    "price": 2000,
+   "genre": "Стратегія",
    "wish": 8.1
   },
   {
@@ -5661,6 +5879,7 @@
    ],
    "played": true,
    "price": 5000,
+   "genre": "Економічна стратегія",
    "wish": 8.3
   },
   {
@@ -5687,6 +5906,7 @@
    ],
    "played": true,
    "price": 2800,
+   "genre": "Економічна стратегія",
    "wish": 7.5
   },
   {
@@ -5713,6 +5933,7 @@
    ],
    "played": true,
    "price": 750,
+   "genre": "Кубики",
    "wish": 7.1
   },
   {
@@ -5739,6 +5960,7 @@
    ],
    "played": true,
    "price": 3850,
+   "genre": "Аукціон",
    "wish": 7.7
   },
   {
@@ -5765,6 +5987,7 @@
    ],
    "played": true,
    "price": 2000,
+   "genre": "Перегони",
    "wish": 7.4
   },
   {
@@ -5791,6 +6014,7 @@
    ],
    "played": true,
    "price": 350,
+   "genre": "Кооператив",
    "wish": 7
   },
   {
@@ -5816,7 +6040,8 @@
     4
    ],
    "played": true,
-   "price": 5000
+   "price": 5000,
+   "genre": "Пригода"
   },
   {
    "id": "131357",
@@ -5842,6 +6067,7 @@
    ],
    "played": true,
    "price": 300,
+   "genre": "Блеф",
    "wish": 7
   },
   {
@@ -5868,6 +6094,7 @@
    ],
    "played": true,
    "price": 2250,
+   "genre": "Сімейна",
    "wish": 7.4
   },
   {
@@ -5894,6 +6121,7 @@
    ],
    "played": true,
    "price": 3000,
+   "genre": "Стратегія",
    "wish": 7.5
   },
   {
@@ -5912,7 +6140,8 @@
    "image": "https://cf.geekdo-images.com/zDuA37hSodVgpLwB_ThswQ__previewthumb/img/QIwT1_2Ww2mzz4dHNM7AqMSzNKY=/fit-in/300x320/filters:strip_icc()/pic6484692.jpg",
    "rating": 6.1,
    "weight": 1,
-   "played": true
+   "played": true,
+   "genre": "Для компанії"
   },
   {
    "id": "365717",
@@ -5937,7 +6166,8 @@
     3
    ],
    "played": true,
-   "price": 2000
+   "price": 2000,
+   "genre": "Пригода"
   },
   {
    "id": "312484",
@@ -5962,7 +6192,8 @@
     3
    ],
    "played": true,
-   "price": 2990
+   "price": 2990,
+   "genre": "Стратегія"
   },
   {
    "id": "169786",
@@ -5988,7 +6219,8 @@
    ],
    "own": true,
    "played": true,
-   "price": 4000
+   "price": 4000,
+   "genre": "Стратегія"
   },
   {
    "id": "293835",
@@ -6013,7 +6245,8 @@
     2
    ],
    "played": true,
-   "price": 2800
+   "price": 2800,
+   "genre": "Кооператив"
   },
   {
    "id": "414317",
@@ -6039,6 +6272,7 @@
    ],
    "played": true,
    "price": 1700,
+   "genre": "Логічна",
    "wish": 8
   },
   {
@@ -6116,7 +6350,8 @@
     3
    ],
    "played": true,
-   "price": 2600
+   "price": 2600,
+   "genre": "Стратегія"
   },
   {
    "id": "434654",
@@ -6141,7 +6376,8 @@
     2
    ],
    "played": true,
-   "price": 1275
+   "price": 1275,
+   "genre": "Дуель"
   },
   {
    "id": "6552",
@@ -6165,7 +6401,9 @@
    "best": [
     4,
     5
-   ]
+   ],
+   "genre": "Монополія",
+   "price": 1700
   }
  ]
 }

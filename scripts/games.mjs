@@ -25,7 +25,7 @@ function parsePost(post) {
   const url = post.text.match(/https?:\/\/\S+/)?.[0];
   const name = post.text.split('\n').map((l) => l.trim()).find((l) => l && !/^https?:/.test(l));
   if (!id && !field(post.text, 'Жанр')) return null; // an announcement, not a game
-  const game = { id: id ?? `post-${post.id}`, name, added: kyivDay(post.time) };
+  const game = { id: id ?? `post-${post.id}`, name, added: kyivDay(post.time), genre: field(post.text, 'Жанр') };
   if (!id) Object.assign(game, { url, players: range(field(post.text, 'Гр')), time: range(field(post.text, 'Час')) });
   return game;
 }
@@ -71,7 +71,9 @@ const problems = [];
 try {
   for (const post of await fetchPosts(state.channel, state.lastId)) {
     const game = parsePost(post);
-    if (game && !games.some((g) => g.id === game.id)) games.push(game);
+    const known = game && games.find((g) => g.id === game.id);
+    if (known) known.genre = game.genre ?? known.genre;
+    else if (game) games.push(game);
     state.lastId = post.id;
   }
 } catch (err) {

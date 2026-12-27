@@ -1,11 +1,24 @@
 import { $, LOCALES, esc, fold, load, num, on, one, plural, renderSections, rows, savedLang, saveLang, setupCard, moreProjects } from '../js/common.js';
 
+// Genres are written by hand in the channel posts, in Ukrainian.
+const GENRES = {
+  Стратегії: 'Strategy', Стратегія: 'Strategy', 'Для компанії': 'Party', Логічні: 'Logic', Логічна: 'Logic', Логіка: 'Logic', Економіка: 'Economic',
+  Економічна: 'Economic', 'Економічна стратегія': 'Economic strategy', Торг: 'Trading', Карткова: 'Cards', Карточна: 'Cards',
+  Кооператив: 'Cooperative', Детектив: 'Detective', Командна: 'Team', Рольова: 'Role-playing', Дедукція: 'Deduction', Ставки: 'Betting',
+  Творча: 'Creative', Фізична: 'Physical', Швидкість: 'Speed', Увага: 'Attention', Перегони: 'Race', Фентезі: 'Fantasy', Імпостер: 'Impostor',
+  Лабіринт: 'Maze', Синхронізація: 'Synchronisation', Асоціації: 'Associations', Шаради: 'Charades', Крокодил: 'Charades', Виживання: 'Survival',
+  Монополія: 'Monopoly', Малювання: 'Drawing', Малування: 'Drawing', Креслення: 'Map drawing', ККГ: 'Collectible cards', Пригоди: 'Adventure',
+  Пригода: 'Adventure', Азарт: 'Gambling', Мафія: 'Mafia', 'Для дідів': 'For grandpas', Сімейна: 'Family', Вдача: 'Luck', Удача: 'Luck',
+  Кубики: 'Dice', Аукціон: 'Auction', Колодобудівна: 'Deck building', Вікторина: 'Quiz', Взятки: 'Trick-taking', Спритність: 'Dexterity',
+  Дитяча: 'Kids', Шахи: 'Chess', Пасьянс: 'Solitaire', Блеф: 'Bluffing', Дженга: 'Jenga', Дуель: 'Duel',
+  'Кооперативний горор-бойовик': 'Cooperative horror', Соло: 'Solo', Амерітреш: 'Ameritrash', Трилер: 'Thriller',
+};
 const STRINGS = {
   uk: {
     brand: 'Настілки', played: 'Грав', own: 'Маю', shows: { all: 'Усі', played: 'Грав', unplayed: 'Не грав', own: 'Маю', notOwn: 'Не маю' }, search: 'Назва гри', sort: 'Порядок', budget: 'Ціна до', any: 'Будь-яка',
     sorts: { rating: 'Рейтинг BGG', new: 'Спершу нові', price: 'Спершу дорогі', cheap: 'Спершу дешеві', hard: 'Спершу складні', title: 'За назвою' },
     none: 'Такої гри в списку немає.', folk: 'Не зовсім настілки', folkHint: 'Народні й класичні ігри.', top: 'Мій топ 10', figures: 'У цифрах', min: 'хв', bestFor: 'найкраще',
-    weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', added: 'У списку з', price: 'Ціна', time: 'Тривалість', players: 'Гравців', free: 'безкоштовно', bc: 'до н. е.',
+    weight: 'Складність', of5: 'з 5', rank: 'Місце на BGG', year: 'Рік', added: 'У списку з', price: 'Ціна', genre: 'Жанр', time: 'Тривалість', players: 'Гравців', free: 'безкоштовно', bc: 'до н. е.',
     isOwn: 'є в мене', isPlayed: 'грав', notPlayed: 'ще не грав', wished: 'у вішлісті', boxes: (n) => `Мої коробки: ${n}`, noBoxes: (n) => `Чого ще немає: ${n}`, custom: 'кастом', soon: (y) => `вийде у ${y}`, ownBadge: 'маю', close: 'Закрити', link: 'Відкрити на BoardGameGeek', other: 'Докладніше про гру', collection: 'Моя колекція на BGG',
     worth: 'Коштує моя колекція', wishWorth: 'Коштує вішліст', hundred: 'Зіграно з топ-100 BGG', average: 'Середній рейтинг BGG', dear: 'Найдорожчі в колекції', heavy: 'Найскладніші, у які грав', best: 'Найвищий рейтинг BGG', old: 'Найдавніші',
     updated: 'Оновлено', data: 'Рейтинги й коробки: BoardGameGeek. Ціни приблизні, з моєї таблиці.', failed: 'Список не завантажився. Онови сторінку.',
@@ -15,7 +28,7 @@ const STRINGS = {
     brand: 'Board games', played: 'Played', own: 'Owned', shows: { all: 'All', played: 'Played', unplayed: 'Not played', own: 'Owned', notOwn: 'Not owned' }, search: 'Game title', sort: 'Order', budget: 'Price up to', any: 'Any',
     sorts: { rating: 'BGG rating', new: 'Newest first', price: 'Most expensive first', cheap: 'Cheapest first', hard: 'Most complex first', title: 'By title' },
     none: 'No such game on the list.', folk: 'Not quite board games', folkHint: 'Folk and classic games.', top: 'My top 10', figures: 'In numbers', min: 'min', bestFor: 'best with',
-    weight: 'Complexity', of5: 'of 5', rank: 'BGG rank', year: 'Year', added: 'On the list since', price: 'Price', time: 'Playing time', players: 'Players', free: 'free', bc: 'BC',
+    weight: 'Complexity', of5: 'of 5', rank: 'BGG rank', year: 'Year', added: 'On the list since', price: 'Price', genre: 'Genre', time: 'Playing time', players: 'Players', free: 'free', bc: 'BC',
     isOwn: 'I own it', isPlayed: 'played', notPlayed: 'not played yet', wished: 'on the wishlist', boxes: (n) => `My boxes: ${n}`, noBoxes: (n) => `Not mine yet: ${n}`, custom: 'custom', soon: (y) => `out in ${y}`, ownBadge: 'owned', close: 'Close', link: 'Open on BoardGameGeek', other: 'More about the game', collection: 'My collection on BGG',
     worth: 'My collection costs', wishWorth: 'The wishlist costs', hundred: 'Played from the BGG top 100', average: 'Average BGG rating', dear: 'Most expensive I own', heavy: 'Most complex I have played', best: 'Highest on BGG', old: 'Oldest',
     updated: 'Updated', data: 'Ratings and boxes: BoardGameGeek. Prices are approximate, from my own sheet.', failed: 'The list did not load. Reload the page.',
@@ -105,11 +118,17 @@ function boxes(list) {
     <h3>${s.noBoxes(rest.length)}</h3><div class="boxes">${rest.map((b) => box(b)).join('')}</div>`;
 }
 
+function genre(g) {
+  const names = g.genre.split(/\s*,\s*/).map((n) => n.replace(/^./, (c) => c.toUpperCase()));
+  return names.map((n) => (state.lang === 'en' ? GENRES[n] ?? n : n)).join(', ');
+}
+
 function card(g) {
   const s = t();
   const status = [g.own && s.isOwn, g.played ? s.isPlayed : s.notPlayed, g.wish && !g.own && s.wished].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase());
   const best = g.best && span(g.best);
   const facts = [
+    g.genre && [s.genre, genre(g)],
     price(g) && [s.price, price(g)],
     g.players && [s.players, `${span(g.players)}${best && best !== span(g.players) ? ` (${s.bestFor} ${best})` : ''}`],
     g.time && [s.time, `${span(g.time)} ${s.min}`],
