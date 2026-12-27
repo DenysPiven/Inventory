@@ -79,4 +79,4 @@ Information courtesy of IMDb (https://www.imdb.com). Used with permission. Ratin
 
 ## Wishlist
 
-- `node scripts/wishlist.mjs` writes `.local/wishlist/site.json` into `data/wishlist.json`. The Board games filter of the wishlist shows the wanted board games from `data/games.json`.
+- `node scripts/wishlist.mjs` writes `.local/wishlist/site.json` into `data/wishlist.json`. The Board games filter of the wishlist shows the wanted board games from `data/games.json`. Ticked wishes are kept in the browser and copied as text with price and link.
