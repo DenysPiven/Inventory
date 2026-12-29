@@ -106,6 +106,9 @@ export async function wikidataIds(name, matches) {
   return [...new Set(ids)].filter((id) => /^tt\d+$/.test(id));
 }
 
+// Made only in Russia; Soviet and joint productions do not count. Such titles are never suggested; watched ones stay in the log.
+export const isRussian = (origin) => origin?.countries.trim() === 'RU';
+
 // Returns { ukTitles: { imdbId: title }, next: { imdbId: [imdbId, ...] } }
 export async function fetchWikidata(ids) {
   const ukTitles = {};

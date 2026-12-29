@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
 import { Readable } from 'node:stream';
 import { createGunzip } from 'node:zlib';
-import { fetchWikidata, pool, sparql } from './sources.mjs';
+import { fetchWikidata, isRussian, pool, sparql } from './sources.mjs';
 
 const FILMS = 1000;
 const SERIES = 300;
@@ -87,7 +87,7 @@ await pool(chunks(ids, 150), 3, async (part) => {
   for (const r of await sparql(`SELECT ?imdb ?ru WHERE { VALUES ?imdb { ${part.map((id) => `"${id}"`).join(' ')} } ?item wdt:P345 ?imdb; rdfs:label ?ru. FILTER(lang(?ru) = "ru") }`)) ruTitles[r.imdb] ??= r.ru;
 });
 const clean = (label) => label?.replace(/ \([^)]*(фільм|серіал|аніме|фильм|сериал|аниме)[^)]*\)$/, '');
-const titles = [...chosen].map(({ votes, score, ...x }) => {
+const titles = [...chosen].filter((x) => !isRussian(origin[x.id])).map(({ votes, score, ...x }) => {
   const { countries = '', languages = '' } = origin[x.id] ?? {};
   const anime = x.genres.includes('Animation') && /JP/.test(countries) && (!languages || /\bja\b/.test(languages));
   return { ...x, uk: overrides[x.id]?.uk ?? clean(ukTitles[x.id]), ru: clean(ruTitles[x.id]), anime: anime || undefined, actors: cast[x.id] };

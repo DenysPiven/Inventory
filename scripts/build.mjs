@@ -2,7 +2,7 @@
 // Matches found once are kept in data/matches.json, so a title never silently changes.
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseLog } from './parse-log.mjs';
-import { pool, resolveTitle, fetchMeta, fetchWikidata } from './sources.mjs';
+import { pool, resolveTitle, fetchMeta, fetchWikidata, isRussian } from './sources.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const path = (name) => new URL(`../data/${name}`, import.meta.url);
@@ -196,7 +196,8 @@ for (const [id, after] of sequelIds) {
   const m = await fetchMeta(id, false).catch(() => null);
   sequels.push({ ...s, after, rating: m?.rating ?? s.rating, released: m?.released ?? s.released ?? (s.year && s.year <= Number(today.slice(0, 4)) ? String(s.year) : null) });
 }
-const { ukTitles: ukSequels } = await fetchWikidata(sequels.map((s) => s.id));
+const { ukTitles: ukSequels, origin: sequelOrigin } = await fetchWikidata(sequels.map((s) => s.id));
+sequels.splice(0, sequels.length, ...sequels.filter((s) => !isRussian(sequelOrigin[s.id])));
 for (const s of sequels) s.uk = overrides[s.id]?.uk ?? cleanLabel(ukSequels[s.id]) ?? s.uk;
 
 // Suggestions from data/recommendations.json. A title leaves the list once it is in the log.
