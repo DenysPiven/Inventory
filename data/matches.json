@@ -1616,6 +1616,13 @@
   "kind": "movie",
   "poster": "https://m.media-amazon.com/images/M/MV5BNGI0MDI4NjEtOWU3ZS00ODQyLWFhYTgtNGYxM2ZkM2Q2YjE3XkEyXkFqcGc@._V1_.jpg"
  },
+ "FX Fighter Kurumi-chan (2026) [series] tt43119470": {
+  "id": "tt43119470",
+  "name": "FX Fighter Kurumi-chan",
+  "year": 2026,
+  "kind": "tvSeries",
+  "poster": "https://m.media-amazon.com/images/M/MV5BY2IwMmY0YWYtMmE5YS00OGMyLWE2NTEtNWQ4YThjOTVkNjU4XkEyXkFqcGc@._V1_.jpg"
+ },
  "Fahrenheit 451 (2018)": {
   "id": "tt0360556",
   "name": "Fahrenheit 451",
