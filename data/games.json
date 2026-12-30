@@ -1,8 +1,8 @@
 {
  "channel": "BoardGamesDP",
- "lastId": 375,
+ "lastId": 376,
  "sheet": "1yBBgPMi_hLSuXr6w9Hrp9aC8QxbmMwyHGi9jPvNoCjA",
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "aliases": {
   "Bananya": "344177",
   "Oltree": "293835",
@@ -6422,6 +6422,31 @@
    ],
    "played": true,
    "price": 950
+  },
+  {
+   "id": "460124",
+   "name": "Don't Buy This Cringe!",
+   "added": "2026-12-30",
+   "genre": "Карткова",
+   "bgg": "Не купуй цей КРИНЖ! (Don't buy this CRINGE!)",
+   "year": 2025,
+   "players": [
+    2,
+    6
+   ],
+   "time": [
+    10,
+    20
+   ],
+   "image": "https://cf.geekdo-images.com/0MvBEJuIdO9hrh1TOP7klQ__previewthumb/img/d0JO-BKIlOSOvQlE7p8guTALfZ8=/fit-in/300x320/filters:strip_icc()/pic9278695.png",
+   "rating": 8.5,
+   "weight": 1,
+   "best": [
+    4,
+    5
+   ],
+   "played": true,
+   "price": 600
   }
  ]
 }
