@@ -1433,7 +1433,6 @@ The Misfit of Demon King Academy (2020) tt12432936 S1-2
 Lanterns (2026) tt26545992 S1
 Harry Potter and the Philosopher's Stone (2026) tt13918446 S1
 The Mentalist (2008) tt1196946 S1-7
-FX Fighter Kurumi-chan (2026) tt43119470 S1
 # 2026-12-24
 Rick and Morty (2013) tt2861424 S9
 # 2026-12-26
@@ -1442,3 +1441,5 @@ Good Omens (2019) tt1869454 S3
 Frieren: Beyond Journey's End (2023) tt22248376 S2 ?
 # 2026-12-27
 Legion (2017) tt5114356 S3
+# 2026-12-30
+FX Fighter Kurumi-chan (2026) tt43119470 S1
