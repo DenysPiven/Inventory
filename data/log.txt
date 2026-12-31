@@ -1445,3 +1445,5 @@ Frieren: Beyond Journey's End (2023) tt22248376 S2 ?
 Legion (2017) tt5114356 S3
 # 2026-12-30
 FX Fighter Kurumi-chan (2026) tt43119470 S1
+# 2026-12-31
+Santa & Cie (2017) tt7018010
