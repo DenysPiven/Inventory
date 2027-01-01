@@ -83,6 +83,13 @@ export async function fetchMeta(id, series) {
   };
 }
 
+// Seasons and episodes that are already out.
+export function airedTotal(seasons = {}) {
+  const today = new Date().toISOString().slice(0, 10);
+  const aired = Object.values(seasons).map((s) => s.dates.filter((d) => d && d <= today).length).filter(Boolean);
+  return aired.length ? { seasons: aired.length, episodes: aired.reduce((a, b) => a + b, 0) } : undefined;
+}
+
 export async function sparql(query) {
   const body = new URLSearchParams({ query });
   const headers = { Accept: 'application/json', 'User-Agent': 'watch-library-build/1.0' };

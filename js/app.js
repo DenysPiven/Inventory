@@ -36,9 +36,9 @@ const month = (d) => (d.length === 4 ? d : capital(noSuffix(new Intl.DateTimeFor
 const poster = (x, width) => x.poster?.replace(/\._V1_.*$/, `._V1_QL75_UX${width}_.jpg`);
 
 // Full length: "2 год 28 хв" for a film, "132 год" for a series.
-function length(x) {
-  const total = runtime(x) * (x.series ? x.total?.episodes ?? 0 : 1);
-  if (!total || (!x.series && !x.runtime)) return '';
+function length(x, episodes = x.total?.episodes ?? 0) {
+  const total = (x.runtime ?? 0) * (x.series ? episodes : 1);
+  if (!total) return '';
   const [h, m] = (x.series && total >= 60) ? [Math.round(total / 60), 0] : [Math.floor(total / 60), total % 60];
   return [h && `${num(h)} ${t().h}`, m && `${m} ${t().min}`].filter(Boolean).join(' ');
 }
@@ -123,7 +123,7 @@ function renderShell() {
   $('#tagline').textContent = `${countTitles(seen())}, ${count(hoursOf(pairs), 'hour')}`;
   const recent = seen().sort((a, b) => sortKey(latest(b)).localeCompare(sortKey(latest(a))) || latest(b).order - latest(a).order).slice(0, 14);
   $('#reel').innerHTML = recent.map((x) => `<a href="#${x.id}" aria-label="${esc(title(x))}"><img src="${esc(poster(x, 400) ?? '')}" alt="" width="200" height="300"></a>`).join('');
-  $('#tabs').innerHTML = ['library', 'top', 'next', 'stats', 'recommendations']
+  $('#tabs').innerHTML = ['library', 'top', 'next', 'recommendations', 'stats']
     .map((id) => `<a href="#${id}"${state.tab === id ? ' aria-current="page"' : ''}>${s[id]}</a>`).join('');
   $('#footer').innerHTML = `<p>${s.updated}: ${date(data.updated)}. ${s.ratings}</p>${moreProjects(state.lang)}`;
 }
@@ -217,6 +217,10 @@ function release(x, f) {
   return finale(f) ? s.finale(date(finale(f), true)) : s.noFinale;
 }
 
+// Time needed for the episodes that are out and not watched yet.
+const lengthLeft = (x, fresh = []) => length(x, fresh.reduce((sum, f) => sum + (f.left ?? 0), 0));
+const timeLine = (text) => (text ? `<span class="size">${text}</span>` : '');
+
 function renderNext() {
   const s = t();
   const out = [];
@@ -238,7 +242,7 @@ function renderNext() {
   const complete = out.filter(([, f]) => !airing(f.at(-1)));
   const season = ([x, f]) => {
     const label = f.length > 1 ? `${s.seasons} ${ranges(f.map((i) => i.season))}` : s.newEpisodes(f[0].season, count(f[0].left, 'episode'));
-    return tile(x, `<span class="hot">${label}</span>${star(x.rating)}`);
+    return tile(x, `<span class="hot">${label}</span>${star(x.rating)}${timeLine(lengthLeft(x, f))}`);
   };
 
   $('#main').innerHTML = [
@@ -247,14 +251,14 @@ function renderNext() {
     block(s.airing, s.airingHint, out.filter(([, f]) => airing(f.at(-1)))
       .map(([x, f]) => {
         const last = f.at(-1);
-        return tile(x, `<span class="hot">${s.newEpisodes(last.season, progress(last))}</span><span>${release(x, last)}</span>${star(x.rating)}`);
+        return tile(x, `<span class="hot">${s.newEpisodes(last.season, progress(last))}</span><span>${release(x, last)}</span>${star(x.rating)}${timeLine(lengthLeft(x, [last]))}`);
       })),
     block(s.soon, '', [
-      ...soon.map(([x, f]) => [f.soon, x, s.premieres(f.season, date(f.soon))]),
-      ...coming.map((x) => [x.released, x, date(x.released)]),
-    ].sort((a, b) => byRating(a[1], b[1]) || a[0].localeCompare(b[0])).map(([, x, label]) => tile(x, `<span class="hot">${label}</span>${star(x.rating)}`))),
-    block(s.sequels, '', sequels.map((x) => tile(x, `<span>${x.year}. ${s.after}: ${esc(title(byId.get(x.after)))}</span>${star(x.rating)}`))),
-    block(s.planned, '', plans.map((x) => tile(x, `<span>${x.planned.length ? `${x.planned.length > 1 ? s.seasons : s.season} ${ranges(x.planned)}` : x.year}</span>${x.fresh?.some((f) => f.left) ? `<span>${release(x, x.fresh.findLast((f) => f.left))}</span>` : ''}${star(x.rating)}`))),
+      ...soon.map(([x, f]) => [f.soon, x, s.premieres(f.season, date(f.soon)), f.total > 1 ? length(x, f.total) : '']),
+      ...coming.map((x) => [x.released, x, date(x.released), length(x)]),
+    ].sort((a, b) => byRating(a[1], b[1]) || a[0].localeCompare(b[0])).map(([, x, label, time]) => tile(x, `<span class="hot">${label}</span>${star(x.rating)}${timeLine(time)}`))),
+    block(s.sequels, '', sequels.map((x) => tile(x, `<span>${x.year}. ${s.after}: ${esc(title(byId.get(x.after)))}</span>${star(x.rating)}${timeLine(length(x))}`))),
+    block(s.planned, '', plans.map((x) => tile(x, `<span>${x.planned.length ? `${x.planned.length > 1 ? s.seasons : s.season} ${ranges(x.planned)}` : x.year}</span>${x.fresh?.some((f) => f.left) ? `<span>${release(x, x.fresh.findLast((f) => f.left))}</span>` : ''}${star(x.rating)}${timeLine(lengthLeft(x, x.fresh?.filter((f) => x.planned.includes(f.season))))}`))),
   ].join('') || `<p class="empty">${s.empty}</p>`;
 }
 
@@ -340,7 +344,7 @@ function renderRecommended() {
     (!state.recStudio || x.studio === state.recStudio) &&
     (!state.recActor || x.actors?.includes(Number(state.recActor))) &&
     (!q || x.search.includes(q)));
-  const make = (x) => `<div class="pick">${tile(x, `<span>${x.year}</span>${star(x.rating)}
+  const make = (x) => `<div class="pick">${tile(x, `<span>${x.year}</span>${star(x.rating)}${timeLine(size(x))}
     <span class="size">${names(x).filter((n) => n !== title(x)).map(esc).join('<br>')}</span>${x.why ? `<span class="size why">${esc(x.why[state.lang])}</span>` : ''}`)}
     <button type="button" class="tick" data-pick="${x.id}" aria-pressed="${picks.has(x.id)}" aria-label="${esc(s.pick(title(x)))}"></button></div>`;
   $('#results').innerHTML = ['films', 'series', 'cartoons', 'anime'].map((key) => {

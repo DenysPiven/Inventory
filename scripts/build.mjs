@@ -2,7 +2,7 @@
 // Matches found once are kept in data/matches.json, so a title never silently changes.
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseLog } from './parse-log.mjs';
-import { pool, resolveTitle, fetchMeta, fetchWikidata, isRussian } from './sources.mjs';
+import { airedTotal, pool, resolveTitle, fetchMeta, fetchWikidata, isRussian } from './sources.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const path = (name) => new URL(`../data/${name}`, import.meta.url);
@@ -147,10 +147,7 @@ function build(t) {
     times,
     views,
   };
-  if (t.series) {
-    const aired = Object.values(seasons).map((s) => s.dates.filter((d) => d && d <= today).length).filter(Boolean);
-    if (aired.length) out.total = { seasons: aired.length, episodes: aired.reduce((a, b) => a + b, 0) };
-  }
+  if (t.series) out.total = airedTotal(seasons);
   if (t.log.some(isPlan)) out.planned = t.log.filter(isPlan).flatMap((e) => e.seasons ?? []);
 
   if (t.series && (views.length || out.planned)) {
@@ -194,7 +191,7 @@ for (const [id, after] of sequelIds) {
     s = { id, en: found.name, year: found.year, poster: found.poster };
   }
   const m = await fetchMeta(id, false).catch(() => null);
-  sequels.push({ ...s, after, rating: m?.rating ?? s.rating, released: m?.released ?? s.released ?? (s.year && s.year <= Number(today.slice(0, 4)) ? String(s.year) : null) });
+  sequels.push({ ...s, after, rating: m?.rating ?? s.rating, runtime: m?.runtime ?? s.runtime, released: m?.released ?? s.released ?? (s.year && s.year <= Number(today.slice(0, 4)) ? String(s.year) : null) });
 }
 const { ukTitles: ukSequels, origin: sequelOrigin } = await fetchWikidata(sequels.map((s) => s.id));
 sequels.splice(0, sequels.length, ...sequels.filter((s) => !isRussian(sequelOrigin[s.id])));
@@ -209,7 +206,6 @@ const recommendations = (await pool(suggested, 3, async (r) => {
   const found = old.poster ? old : await resolveTitle({ id: r.id }).catch(() => null);
   const m = await fetchMeta(r.id, r.series).catch(() => null);
   if (!found && !m) return console.warn(`NO DATA   ${r.id} ${r.en}`);
-  const aired = Object.values(m?.seasons ?? {}).map((s) => s.dates.filter((d) => d && d <= today).length).filter(Boolean);
   const genres = m?.genres?.length ? m.genres : old.genres ?? [];
   return {
     ...r,
@@ -219,7 +215,7 @@ const recommendations = (await pool(suggested, 3, async (r) => {
     runtime: r.runtime ?? m?.runtime ?? old.runtime,
     genres,
     anime: (r.anime ?? (m ? genres.includes('Animation') && isAnime(r.id, m) : old.anime)) || undefined,
-    total: aired.length ? { seasons: aired.length, episodes: aired.reduce((a, b) => a + b, 0) } : old.total,
+    total: airedTotal(m?.seasons) ?? old.total,
   };
 })).filter(Boolean);
 
